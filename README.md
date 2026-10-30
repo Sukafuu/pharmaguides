@@ -26,6 +26,12 @@ Inhalt in Markdown …
 fehlertolerant, ignoriert Umlaute/Akzente, mehrere Wörter = alle müssen vorkommen.
 Labels werden UND-verknüpft gefiltert. Suche, Filter und Sortierung stehen in der URL und sind teilbar.
 
+## Design
+
+Orientiert an Apples Human Interface Guidelines: Systemschrift, gruppierte Listen, Kapsel-Labels,
+helles und dunkles Erscheinungsbild nach Systemeinstellung, erhöhter Kontrast und reduzierte
+Transparenz werden berücksichtigt. Alle Farb-Tokens stehen mit Kontrastwerten in `assets/css/style.css`.
+
 ## Lokal testen (optional)
 
 Ruby installieren, dann `gem install bundler jekyll` und `jekyll serve` → http://localhost:4000/pharmaguides/

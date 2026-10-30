@@ -1,26 +1,21 @@
 ---
 layout: default
 ---
-<section class="hero">
-  <h1>{{ site.title }}</h1>
-  <p>{{ site.description }}</p>
-  <form class="search" action="{{ '/guides/' | relative_url }}" method="get" role="search">
-    <label class="sr-only" for="home-q">Guides durchsuchen</label>
-    <input id="home-q" type="search" name="q" placeholder="z. B. Lagerung, Erkältung, Kühlkette …" autocomplete="off">
-    <button type="submit">Suchen</button>
-  </form>
-</section>
+<h1 class="large-title">Pharmazie-Wissen, schnell gefunden.</h1>
+<p class="intro">{{ site.description }}</p>
 
-<section>
-  <h2>Themen</h2>
-  <div class="labels">{% include all-labels.html %}</div>
-</section>
+<form class="search" action="{{ '/guides/' | relative_url }}" method="get" role="search">
+  {% include search-icon.html %}
+  <label class="sr-only" for="home-q">Guides durchsuchen</label>
+  <input id="home-q" type="search" name="q" placeholder="Guides durchsuchen" enterkeyhint="search" autocomplete="off">
+</form>
 
-<section>
-  <h2>Neueste Guides</h2>
-  {% assign latest = site.guides | sort: "date" | reverse %}
-  <ul class="cards">
-    {% for guide in latest limit: 6 %}{% include guide-card.html guide=guide %}{% endfor %}
-  </ul>
-  <p><a href="{{ '/guides/' | relative_url }}">Alle {{ site.guides.size }} Guides ansehen →</a></p>
-</section>
+<h2 class="section-title">Themen</h2>
+<div class="tokens">{% include all-labels.html %}</div>
+
+<h2 class="section-title">Neueste Guides</h2>
+{% assign latest = site.guides | sort: "date" | reverse %}
+<ul class="list">
+  {% for guide in latest limit: 6 %}{% include guide-row.html guide=guide %}{% endfor %}
+</ul>
+<p class="list-footer"><a href="{{ '/guides/' | relative_url }}">Alle {{ site.guides.size }} Guides</a></p>

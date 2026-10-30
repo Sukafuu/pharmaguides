@@ -1,12 +1,10 @@
 ---
 layout: default
 ---
-<article class="guide">
-  <a class="back" href="{{ '/guides/' | relative_url }}">← Alle Guides</a>
-  <h1>{{ page.title }}</h1>
-  <p class="meta">
-    {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>{% endif %}
-  </p>
+<article>
+  <a class="back" href="{{ '/guides/' | relative_url }}"><svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Guides</a>
+  <h1 class="large-title">{{ page.title }}</h1>
+  {% if page.date %}<p class="guide-meta">Stand: <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time></p>{% endif %}
   {% include labels.html labels=page.labels %}
   {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
   <div class="content">

@@ -69,12 +69,10 @@
     for (const chip of chips) {
       chip.setAttribute('aria-pressed', String(selected.has(chip.dataset.label)));
     }
-    for (const link of list.querySelectorAll('.label[data-label]')) {
-      link.classList.toggle('active', selected.has(link.dataset.label));
-    }
-    resetButton.hidden = selected.size === 0 && !input.value;
     emptyEl.hidden = visible.length > 0;
-    countEl.textContent = `${visible.length} von ${cards.length} Guides`;
+    countEl.textContent = visible.length === cards.length
+      ? `${cards.length} Guides`
+      : `${visible.length} von ${cards.length} Guides`;
 
     syncUrl();
   }
@@ -105,17 +103,11 @@
   });
   sortSelect.addEventListener('change', render);
   for (const chip of chips) chip.addEventListener('click', () => toggleLabel(chip.dataset.label));
-  // Labels in den Karten filtern direkt, statt die Seite neu zu laden.
-  list.addEventListener('click', (e) => {
-    const link = e.target.closest('.label[data-label]');
-    if (!link) return;
-    e.preventDefault();
-    toggleLabel(link.dataset.label);
-  });
   resetButton.addEventListener('click', () => {
     selected.clear();
     input.value = '';
     render();
+    input.focus();
   });
 
   render();

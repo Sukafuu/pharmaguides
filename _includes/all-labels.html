@@ -1,8 +1,8 @@
 {%- assign all_labels = site.guides | map: "labels" | join: "|" | split: "|" | uniq | sort_natural -%}
 {%- for label in all_labels -%}{%- if label != "" -%}
 {%- if include.buttons -%}
-<button type="button" class="label" data-label="{{ label | escape }}" aria-pressed="false">{{ label }}</button>
+<button type="button" class="token" data-label="{{ label | escape }}" aria-pressed="false">{{ label }}</button>
 {%- else -%}
-<a class="label" href="{{ '/guides/' | relative_url }}?labels={{ label | uri_escape }}">{{ label }}</a>
+<a class="token" href="{{ '/guides/' | relative_url }}?labels={{ label | uri_escape }}">{{ label }}</a>
 {%- endif -%}
 {%- endif -%}{%- endfor -%}

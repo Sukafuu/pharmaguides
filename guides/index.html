@@ -1,33 +1,39 @@
 ---
 layout: default
-title: Alle Guides
+title: Guides
 ---
-<h1>Alle Guides</h1>
+<h1 class="large-title">Guides</h1>
 
 <form class="search" action="" method="get" role="search" id="search-form">
+  {% include search-icon.html %}
   <label class="sr-only" for="q">Guides durchsuchen</label>
-  <input id="q" type="search" name="q" placeholder="Suchen – Tippfehler sind okay, mehrere Wörter möglich" autocomplete="off">
-  <label class="sr-only" for="sort">Sortierung</label>
-  <select id="sort">
-    <option value="relevance">Relevanz / Neueste</option>
-    <option value="newest">Neueste zuerst</option>
-    <option value="oldest">Älteste zuerst</option>
-    <option value="title">Titel A–Z</option>
-  </select>
+  <input id="q" type="search" name="q" placeholder="Titel, Thema oder Stichwort" enterkeyhint="search" autocomplete="off">
 </form>
 
-<div class="labels label-filter" role="group" aria-label="Nach Labels filtern">
+<div class="tokens label-filter" role="group" aria-label="Nach Labels filtern">
   {% include all-labels.html buttons=true %}
-  <button type="button" class="reset" id="reset" hidden>Filter zurücksetzen</button>
 </div>
 
-<p id="result-count" class="result-count" aria-live="polite"></p>
+<div class="toolbar">
+  <span id="result-count" aria-live="polite">{{ site.guides.size }} Guides</span>
+  <label>Sortieren
+    <select id="sort">
+      <option value="relevance">Relevanz</option>
+      <option value="newest">Neueste</option>
+      <option value="oldest">Älteste</option>
+      <option value="title">A–Z</option>
+    </select>
+  </label>
+</div>
 
 {% assign guides = site.guides | sort: "date" | reverse %}
-<ul class="cards" id="guide-list" data-index="{{ '/search.json' | relative_url }}">
-  {% for guide in guides %}{% include guide-card.html guide=guide %}{% endfor %}
+<ul class="list" id="guide-list" data-index="{{ '/search.json' | relative_url }}">
+  {% for guide in guides %}{% include guide-row.html guide=guide %}{% endfor %}
 </ul>
-<p id="empty" class="empty" hidden>Keine passenden Guides gefunden.</p>
+<div id="empty" class="empty" hidden>
+  <p><strong>Keine Treffer</strong>Andere Begriffe probieren oder Filter entfernen.</p>
+  <button type="button" class="text-button" id="reset">Suche und Filter zurücksetzen</button>
+</div>
 
 <script src="{{ '/assets/vendor/fuse-7.1.0.min.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/search.js' | relative_url }}"></script>
