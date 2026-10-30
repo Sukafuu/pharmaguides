@@ -2,16 +2,21 @@
 layout: default
 title: Guides
 ---
-<h1 class="large-title">Guides</h1>
+<div class="page-header">
+  <h1 class="large-title">Guides</h1>
+  <p class="intro">Alle Fachleitfäden, Beratungsstrukturen und Arzneimittel-Guides im praktischen Überblick.</p>
+</div>
 
 <form class="search" action="" method="get" role="search" id="search-form">
   {% include search-icon.html %}
   <label class="sr-only" for="q">Guides durchsuchen</label>
-  <input id="q" type="search" name="q" placeholder="Titel, Thema oder Stichwort" enterkeyhint="search" autocomplete="off">
+  <input id="q" type="search" name="q" placeholder="Titel, Thema oder Stichwort eingeben …" enterkeyhint="search" autocomplete="off">
 </form>
 
-<div class="tokens label-filter" role="group" aria-label="Nach Labels filtern">
-  {% include all-labels.html buttons=true %}
+<div class="filter-section">
+  <div class="tokens label-filter" role="group" aria-label="Nach Labels filtern">
+    {% include all-labels.html buttons=true %}
+  </div>
 </div>
 
 <div class="toolbar">
@@ -31,7 +36,10 @@ title: Guides
   {% for guide in guides %}{% include guide-row.html guide=guide %}{% endfor %}
 </ul>
 <div id="empty" class="empty" hidden>
-  <p><strong>Keine Treffer</strong>Andere Begriffe probieren oder Filter entfernen.</p>
+  <div class="empty-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </div>
+  <p><strong>Keine Treffer gefunden</strong>Andere Suchbegriffe ausprobieren oder gesetzte Filter entfernen.</p>
   <button type="button" class="text-button" id="reset">Suche und Filter zurücksetzen</button>
 </div>
 

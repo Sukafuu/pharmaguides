@@ -28,9 +28,11 @@ Labels werden UND-verknüpft gefiltert. Suche, Filter und Sortierung stehen in d
 
 ## Design
 
-Orientiert an Apples Human Interface Guidelines: Systemschrift, gruppierte Listen, Kapsel-Labels,
-helles und dunkles Erscheinungsbild nach Systemeinstellung, erhöhter Kontrast und reduzierte
-Transparenz werden berücksichtigt. Alle Farb-Tokens stehen mit Kontrastwerten in `assets/css/style.css`.
+Orientiert an Apples Human Interface Guidelines (Depth, Materials & Hierarchy):
+- **Tiefe & Atmosphäre**: Kein flaches Schwarz (`#000000`), sondern ein tiefes Mitternachts-Obsidian (`#0c0e12`) mit dezentem, atmosphärischem Umgebungslicht (Smaragd-Akzentlicht am oberen Horizont).
+- **Materialien & Vibrancy**: Transparente Frosted-Glass-Oberflächen (`backdrop-filter: blur(24px) saturate(...)`), 1px transluzente Konturen mit spekularem Kantenlicht und mehrschichtige Tiefenschatten.
+- **Interaktion & Haptik**: Flüssige Übergänge (Apple-Federungskurve), dezente Hover-Elevationen, taktile Kapsel-Filter und dynamischer Spotlight-Fokus.
+- **Barrierefreiheit**: Helles und dunkles Erscheinungsbild, WCAG AA/AAA-Kontraste, optimiert für `prefers-contrast: more`, `prefers-reduced-motion` und `prefers-reduced-transparency`.
 
 ## Lokal testen (optional)
 

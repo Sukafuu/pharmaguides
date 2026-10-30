@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c0e12" media="(prefers-color-scheme: dark)">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
@@ -15,7 +15,7 @@
     <div class="wrap">
       <a class="brand" href="{{ '/' | relative_url }}">
         <svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(45 12 12)"><path d="M7 12V7a5 5 0 0 1 10 0v5z" style="fill: var(--accent)"/><path d="M7 12v5a5 5 0 0 0 10 0v-5z" style="fill: var(--secondary)"/></g></svg>
-        {{ site.title }}
+        <span>{{ site.title }}</span>
       </a>
       <nav aria-label="Hauptnavigation">
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Start</a>
@@ -27,7 +27,7 @@
     {{ content }}
   </main>
   <footer class="site-footer">
-    <div class="wrap">© {{ site.time | date: "%Y" }} {{ site.title }}</div>
+    <div class="wrap">© {{ site.time | date: "%Y" }} {{ site.title }} · Evidenzbasierte Leitfäden</div>
   </footer>
 </body>
 </html>
