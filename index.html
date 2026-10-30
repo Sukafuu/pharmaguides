@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<section class="hero">
+  <h1>{{ site.title }}</h1>
+  <p>{{ site.description }}</p>
+  <form class="search" action="{{ '/guides/' | relative_url }}" method="get" role="search">
+    <label class="sr-only" for="home-q">Guides durchsuchen</label>
+    <input id="home-q" type="search" name="q" placeholder="z. B. Lagerung, Erkältung, Kühlkette …" autocomplete="off">
+    <button type="submit">Suchen</button>
+  </form>
+</section>
+
+<section>
+  <h2>Themen</h2>
+  <div class="labels">{% include all-labels.html %}</div>
+</section>
+
+<section>
+  <h2>Neueste Guides</h2>
+  {% assign latest = site.guides | sort: "date" | reverse %}
+  <ul class="cards">
+    {% for guide in latest limit: 6 %}{% include guide-card.html guide=guide %}{% endfor %}
+  </ul>
+  <p><a href="{{ '/guides/' | relative_url }}">Alle {{ site.guides.size }} Guides ansehen →</a></p>
+</section>

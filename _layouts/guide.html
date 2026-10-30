@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="guide">
+  <a class="back" href="{{ '/guides/' | relative_url }}">← Alle Guides</a>
+  <h1>{{ page.title }}</h1>
+  <p class="meta">
+    {% if page.date %}<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d.%m.%Y" }}</time>{% endif %}
+  </p>
+  {% include labels.html labels=page.labels %}
+  {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+  <div class="content">
+    {{ content }}
+  </div>
+</article>

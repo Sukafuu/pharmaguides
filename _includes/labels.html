@@ -1,0 +1,1 @@
+{% if include.labels.size > 0 %}<ul class="labels">{% for label in include.labels %}<li><a class="label" href="{{ '/guides/' | relative_url }}?labels={{ label | uri_escape }}" data-label="{{ label | escape }}">{{ label }}</a></li>{% endfor %}</ul>{% endif %}

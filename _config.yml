@@ -1,0 +1,22 @@
+title: PharmaGuides
+description: Praxisnahe Guides rund um Pharmazie – durchsuchbar und nach Labels sortierbar.
+lang: de
+url: https://sukafuu.github.io
+baseurl: /pharmaguides
+
+markdown: kramdown
+
+collections:
+  guides:
+    output: true
+    permalink: /guides/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: guides
+    values:
+      layout: guide
+
+exclude:
+  - README.md

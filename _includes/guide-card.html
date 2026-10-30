@@ -1,0 +1,6 @@
+<li class="card" data-url="{{ include.guide.url | relative_url }}" data-title="{{ include.guide.title | escape }}" data-date="{{ include.guide.date | date: '%s' }}" data-labels="{{ include.guide.labels | join: '|' | escape }}">
+  <h3><a href="{{ include.guide.url | relative_url }}">{{ include.guide.title }}</a></h3>
+  {% if include.guide.date %}<time datetime="{{ include.guide.date | date_to_xmlschema }}">{{ include.guide.date | date: "%d.%m.%Y" }}</time>{% endif %}
+  {% if include.guide.description %}<p>{{ include.guide.description }}</p>{% endif %}
+  {% include labels.html labels=include.guide.labels %}
+</li>
