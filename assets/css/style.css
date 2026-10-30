@@ -180,7 +180,7 @@ main { padding: 24px 0 64px; }
 .content h2 { font-size: 1.375rem; margin: 2em 0 0.5em; }
 .content h3 { font-size: 1.0625rem; margin: 1.6em 0 0.4em; }
 .content table {
-  display: block; overflow-x: auto; border-collapse: collapse;
+  display: block; width: max-content; max-width: 100%; overflow-x: auto; border-collapse: collapse;
   background: var(--surface); border-radius: var(--radius); font-size: 0.9375rem;
 }
 .content th, .content td { padding: 10px var(--gutter); text-align: left; border-bottom: 0.5px solid var(--separator); }
