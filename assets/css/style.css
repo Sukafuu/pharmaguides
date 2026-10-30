@@ -135,7 +135,7 @@
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .row, .search input, .content table, .content pre, .hero-badge, .sidebar-box, .toolbar {
+  .row, .search input, .content table, .content pre, .hero-badge, .sidebar-box, .toolbar, .trust-item {
     background: var(--surface-opaque) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -154,9 +154,34 @@
   display: none !important;
 }
 
+::selection {
+  background-color: var(--accent-soft-hover);
+  color: var(--text);
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scrollbar-color: var(--separator-strong) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--separator-strong);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
 }
 
 body {
@@ -429,6 +454,7 @@ main.wrap {
   font: inherit;
   font-size: 1.0625rem;
   color: var(--text);
+  caret-color: var(--accent);
   background: var(--surface);
   border: 1px solid var(--card-border);
   border-radius: var(--radius-sm);
@@ -465,6 +491,75 @@ main.wrap {
 .search:focus-within svg {
   color: var(--accent);
   transform: translateY(-50%) scale(1.08);
+}
+
+/* ==========================================================================
+   Trust- & Qualitätsversprechen (Einmalig deklariert)
+   ========================================================================== */
+
+.trust-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 12px;
+  max-width: 820px;
+  margin-top: 24px;
+}
+
+.trust-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--search-shadow);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .trust-item {
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+  }
+}
+
+.trust-item:hover {
+  border-color: var(--accent-border);
+  background: var(--surface-opaque);
+}
+
+.trust-icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--accent);
+  margin-top: 1px;
+}
+
+.trust-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.trust-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.trust-text strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.trust-text span {
+  color: var(--secondary);
 }
 
 /* ==========================================================================
