@@ -7,28 +7,30 @@ title: Guides
   <p class="intro">Alle Fachleitfäden, Beratungsstrukturen und Arzneimittel-Guides im praktischen Überblick.</p>
 </div>
 
-<form class="search" action="" method="get" role="search" id="search-form">
-  {% include search-icon.html %}
-  <label class="sr-only" for="q">Guides durchsuchen</label>
-  <input id="q" type="search" name="q" placeholder="Titel, Thema oder Stichwort eingeben …" enterkeyhint="search" autocomplete="off">
-</form>
+<div class="controls-panel">
+  <form class="search" action="" method="get" role="search" id="search-form">
+    {% include search-icon.html %}
+    <label class="sr-only" for="q">Guides durchsuchen</label>
+    <input id="q" type="search" name="q" placeholder="Titel, Thema oder Stichwort eingeben …" enterkeyhint="search" autocomplete="off">
+  </form>
 
-<div class="filter-section">
-  <div class="tokens label-filter" role="group" aria-label="Nach Labels filtern">
-    {% include all-labels.html buttons=true %}
+  <div class="filter-section">
+    <div class="tokens label-filter" role="group" aria-label="Nach Labels filtern">
+      {% include all-labels.html buttons=true %}
+    </div>
   </div>
-</div>
 
-<div class="toolbar">
-  <span id="result-count" aria-live="polite">{{ site.guides.size }} Guides</span>
-  <label>Sortieren
-    <select id="sort">
-      <option value="relevance">Relevanz</option>
-      <option value="newest">Neueste</option>
-      <option value="oldest">Älteste</option>
-      <option value="title">A–Z</option>
-    </select>
-  </label>
+  <div class="toolbar">
+    <span id="result-count" aria-live="polite">{{ site.guides.size }} Guides</span>
+    <label>Sortieren
+      <select id="sort">
+        <option value="relevance">Relevanz</option>
+        <option value="newest">Neueste</option>
+        <option value="oldest">Älteste</option>
+        <option value="title">A–Z</option>
+      </select>
+    </label>
+  </div>
 </div>
 
 {% assign guides = site.guides | sort: "date" | reverse %}

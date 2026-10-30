@@ -8,21 +8,23 @@ layout: default
   </div>
   <h1 class="large-title">Pharmazie-Wissen, schnell&nbsp;gefunden.</h1>
   <p class="intro">{{ site.description }}</p>
-</div>
 
-<form class="search" action="{{ '/guides/' | relative_url }}" method="get" role="search">
-  {% include search-icon.html %}
-  <label class="sr-only" for="home-q">Guides durchsuchen</label>
-  <input id="home-q" type="search" name="q" placeholder="Guides durchsuchen (z. B. Erkältung, Lagerung …)" enterkeyhint="search" autocomplete="off">
-</form>
+  <form class="search" action="{{ '/guides/' | relative_url }}" method="get" role="search">
+    {% include search-icon.html %}
+    <label class="sr-only" for="home-q">Guides durchsuchen</label>
+    <input id="home-q" type="search" name="q" placeholder="Guides durchsuchen (z. B. Erkältung, Lagerung …)" enterkeyhint="search" autocomplete="off">
+  </form>
+</div>
 
 <div class="section-header">
   <h2 class="section-title">Themen</h2>
+  <span class="section-hint">Nach Fachgebiet filtern</span>
 </div>
 <div class="tokens">{% include all-labels.html %}</div>
 
 <div class="section-header">
   <h2 class="section-title">Neueste Guides</h2>
+  <a class="section-link" href="{{ '/guides/' | relative_url }}">Alle {{ site.guides.size }} anzeigen →</a>
 </div>
 {% assign latest = site.guides | sort: "date" | reverse %}
 <ul class="list">

@@ -1,11 +1,29 @@
-<li class="row" data-url="{{ include.guide.url | relative_url }}" data-title="{{ include.guide.title | escape }}" data-date="{{ include.guide.date | date: '%s' }}" data-labels="{{ include.guide.labels | join: '|' | escape }}">
-  <a href="{{ include.guide.url | relative_url }}">
-    <span class="row-title">{{ include.guide.title }}</span>
-    {% if include.guide.description %}<span class="row-text">{{ include.guide.description }}</span>{% endif %}
-    <span class="row-meta">
-      {% for label in include.guide.labels %}<span class="tag">{{ label }}</span>{% endfor %}
-      {% if include.guide.date %}<time datetime="{{ include.guide.date | date_to_xmlschema }}">{{ include.guide.date | date: "%d.%m.%Y" }}</time>{% endif %}
-    </span>
-    <svg class="row-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<li class="row card" data-url="{{ include.guide.url | relative_url }}" data-title="{{ include.guide.title | escape }}" data-date="{{ include.guide.date | date: '%s' }}" data-labels="{{ include.guide.labels | join: '|' | escape }}">
+  <a class="card-inner" href="{{ include.guide.url | relative_url }}">
+    <div class="card-body">
+      <div class="card-top">
+        {% if include.guide.labels.size > 0 %}
+        <span class="card-badge">{{ include.guide.labels.first }}</span>
+        {% endif %}
+        {% if include.guide.date %}
+        <time class="card-date" datetime="{{ include.guide.date | date_to_xmlschema }}">{{ include.guide.date | date: "%d.%m.%Y" }}</time>
+        {% endif %}
+      </div>
+      <h3 class="row-title">{{ include.guide.title }}</h3>
+      {% if include.guide.description %}
+      <p class="row-text">{{ include.guide.description }}</p>
+      {% endif %}
+    </div>
+    <div class="card-footer">
+      <span class="row-meta">
+        {% for label in include.guide.labels %}
+        <span class="tag">{{ label }}</span>
+        {% endfor %}
+      </span>
+      <span class="card-action">
+        <span class="action-text">Leitfaden lesen</span>
+        <svg class="row-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </div>
   </a>
 </li>
