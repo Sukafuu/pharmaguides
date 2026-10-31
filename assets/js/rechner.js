@@ -160,7 +160,8 @@
     const outputs = ["kcal-target", "kcal-bmr", "kcal-steps-out", "kcal-fidget-out", "kcal-training-out", "kcal-tef", "kcal-tdee"];
     const goalNames = { "-0.2": "Abnehmen", "0": "Halten", "0.1": "Zunehmen" };
     const KCAL_PER_KG_FAT = 7000;
-    const FAT_SHARE = 0.25;
+    const TEF_SHARE = 0.085;
+    const KCAL_PER_G = { protein: 4.1, carbs: 4.1, fat: 9.3 };
     const MACROS = { protein: "Eiweiß", carbs: "Kohlenhydrate", fat: "Fett" };
     let rowId = 0;
 
@@ -203,27 +204,26 @@
         if (minutes === null || perWeek === null) {
           valid = false;
         } else if (weight !== null) {
-          // Netto-MET (MET − 1): Der Ruheumsatz steckt bereits im Grundumsatz.
-          weeklyKcal += (met - 1) * weight * (minutes / 60) * perWeek;
+          weeklyKcal += met * weight * (minutes / 60) * perWeek;
         }
       });
       return valid ? weeklyKcal / 7 : null;
     }
 
-    // Eiweiß nach Körpergewicht, Fett als Kalorienanteil, Kohlenhydrate füllen den Rest.
-    function splitMacros(target, weight, cutting) {
-      const protein = weight * (cutting ? 2 : 1.8);
-      const fat = (target * FAT_SHARE) / 9;
-      const carbs = Math.max(target - protein * 4 - fat * 9, 0) / 4;
+    // Eiweiß und Fett nach fettfreier Masse (mit Obergrenze), Kohlenhydrate füllen den Rest.
+    function splitMacros(target, leanMass, male) {
+      const protein = Math.min(leanMass * 2.36, 200);
+      const fat = Math.min(leanMass * (male ? 1.15 : 1.25), male ? 85 : 95);
+      const carbs = Math.max(target - protein * KCAL_PER_G.protein - fat * KCAL_PER_G.fat, 0) / KCAL_PER_G.carbs;
       return { protein, carbs, fat };
     }
 
     function setMacros(macros) {
-      const kcalOf = macros && { protein: macros.protein * 4, carbs: macros.carbs * 4, fat: macros.fat * 9 };
+      const kcalOf = macros && Object.fromEntries(Object.keys(MACROS).map((name) => [name, macros[name] * KCAL_PER_G[name]]));
       const total = kcalOf && kcalOf.protein + kcalOf.carbs + kcalOf.fat;
       Object.entries(MACROS).forEach(([name, label]) => {
         const share = macros ? kcalOf[name] / total : 0;
-        const grams = macros ? fmt(Math.round(macros[name]), 0) : "–";
+        const grams = macros ? fmt(macros[name], 1) : "–";
         const percent = macros ? `${fmt(Math.round(share * 100), 0)} %` : "";
         const bar = document.getElementById(`kcal-${name}-bar`);
         bar.style.flexGrow = share;
@@ -254,35 +254,36 @@
         return false;
       }
 
-      let bmr;
-      let bmrFormula;
-      if (method === "katch") {
-        const leanMass = weight * (1 - bodyfat / 100);
-        bmr = 370 + 21.6 * leanMass;
-        bmrFormula = `370 + 21,6 × ${fmt(leanMass)} kg fettfreie Masse = ${kcalText(bmr)} kcal`;
-      } else {
-        bmr = 10 * weight + 6.25 * height - 5 * age + (male ? 5 : -161);
-        bmrFormula = `10 × ${fmt(weight)} + 6,25 × ${fmt(height, 0)} − 5 × ${fmt(age, 0)} ${male ? "+ 5" : "− 161"} = ${kcalText(bmr)} kcal`;
-      }
+      // Ohne gemessenen KFA: Schätzung über den BMI (Deurenberg, Erwachsene).
+      const bmi = method === "katch" ? 0 : weight / (height / 100) ** 2;
+      const fatPercent = method === "katch"
+        ? Math.round(bodyfat)
+        : Math.round(Math.min(Math.max(1.2 * bmi + 0.23 * age - (male ? 16.2 : 5.4), 0), 75));
+      const leanMass = weight * (1 - fatPercent / 100);
+      const bmr = Math.round(19.7 * leanMass + 413);
+      const kfaFormula = method === "katch"
+        ? ""
+        : `KFA: 1,2 × BMI ${fmt(bmi)} + 0,23 × ${fmt(age, 0)} − ${male ? "16,2" : "5,4"} ≈ ${fmt(fatPercent, 0)} % · `;
+      const bmrFormula = `19,7 × ${fmt(leanMass)} kg fettfreie Masse + 413 = ${kcalText(bmr)} kcal`;
 
-      // Netto-Kosten pro Schritt: Der Ruheumsatz steckt bereits im Grundumsatz.
-      const stepsKcal = steps * weight * 0.0004;
-      const fidgetKcal = bmr * fidgetShare;
-      const subtotal = bmr + stepsKcal + fidgetKcal + training;
-      const tdee = subtotal * 1.1;
-      const roundTen = (value) => Math.round(value / 10) * 10;
-      const delta = roundTen(tdee * Number(goal));
-      const target = roundTen(tdee) + delta;
+      const stepsKcal = Math.round(steps * weight * 0.00051);
+      const fidgetKcal = Math.round(bmr * fidgetShare);
+      const trainingKcal = Math.round(training);
+      const subtotal = bmr + stepsKcal + fidgetKcal + trainingKcal;
+      const tefKcal = Math.round(subtotal * TEF_SHARE);
+      const tdee = subtotal + tefKcal;
+      const delta = Math.round((tdee * Number(goal)) / 10) * 10;
+      const target = tdee + delta;
 
       setText("kcal-goal-label", `Kalorienbedarf zum ${goalNames[goal]}`);
       setText("kcal-target", kcalText(target));
       setText("kcal-bmr", kcalText(bmr));
       setText("kcal-steps-out", kcalText(stepsKcal));
       setText("kcal-fidget-out", kcalText(fidgetKcal));
-      setText("kcal-training-out", kcalText(training));
-      setText("kcal-tef", kcalText(tdee - subtotal));
+      setText("kcal-training-out", kcalText(trainingKcal));
+      setText("kcal-tef", kcalText(tefKcal));
       setText("kcal-tdee", kcalText(tdee));
-      setMacros(splitMacros(target, weight, Number(goal) < 0));
+      setMacros(splitMacros(target, leanMass, male));
       setText(
         "kcal-goal-sub",
         delta === 0
@@ -291,9 +292,9 @@
       );
       setText(
         "kcal-formula",
-        `Grundumsatz: ${bmrFormula} · ` +
-        `Schritte: ${fmt(steps, 0)} × ${fmt(weight)} kg × 0,0004 =${kcalText(stepsKcal)} kcal · ` +
-        `Gesamtumsatz: (${kcalText(bmr)} + ${kcalText(stepsKcal)} + ${kcalText(fidgetKcal)} + ${kcalText(training)}) × 1,1 = ${kcalText(tdee)} kcal`
+        `${kfaFormula}Grundumsatz: ${bmrFormula} · ` +
+        `Schritte: ${fmt(steps, 0)} × ${fmt(weight)} kg × 0,00051 = ${kcalText(stepsKcal)} kcal · ` +
+        `Gesamtumsatz: (${kcalText(bmr)} + ${kcalText(stepsKcal)} + ${kcalText(fidgetKcal)} + ${kcalText(trainingKcal)}) × 1,085 = ${kcalText(tdee)} kcal`
       );
 
       if (target < bmr) {
