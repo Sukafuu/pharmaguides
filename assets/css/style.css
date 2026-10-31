@@ -40,6 +40,11 @@
   --warn: #9a5700;                      /* 5.4:1 auf Weiß */
   --warn-soft: rgba(196, 116, 0, 0.1);
 
+  /* Makro-Diagramm (Kalorienrechner) */
+  --macro-protein: #2a78d6;
+  --macro-carbs: #eb6834;
+  --macro-fat: #1baf7a;
+
   /* Linien */
   --card-border: rgba(0, 0, 0, 0.09);
   --card-border-subtle: rgba(0, 0, 0, 0.06);
@@ -99,6 +104,10 @@
 
     --warn: #f0ad4e;
     --warn-soft: rgba(240, 173, 78, 0.12);
+
+    --macro-protein: #3987e5;
+    --macro-carbs: #d95926;
+    --macro-fat: #199e70;
 
     --card-border: rgba(255, 255, 255, 0.09);
     --card-border-subtle: rgba(255, 255, 255, 0.06);
@@ -1576,6 +1585,66 @@ main.wrap {
 .formula-live {
   font-variant-numeric: tabular-nums;
   color: var(--text);
+}
+
+/* Makronährstoffe: Kalorienanteile als gestapelter Balken */
+.macros {
+  margin: 22px 0 0;
+}
+
+.macro-bar {
+  display: flex;
+  gap: 2px;
+  height: 14px;
+  margin: 8px 0 4px;
+  overflow: hidden;
+  background: var(--fill);
+  border-radius: 4px;
+}
+
+.macro-segment {
+  flex: 0 1 0;
+  min-width: 0;
+  transition: flex-grow 0.2s var(--ease);
+}
+
+.macro-segment:first-child { border-radius: 4px 0 0 4px; }
+.macro-segment:last-child { border-radius: 0 4px 4px 0; }
+
+.macro-protein { background: var(--macro-protein); }
+.macro-carbs { background: var(--macro-carbs); }
+.macro-fat { background: var(--macro-fat); }
+
+.macro-list {
+  border-top: 0;
+}
+
+.macro-list dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.macro-key {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  border-radius: 3px;
+}
+
+.macro-list dd small {
+  display: inline-block;
+  min-width: 3.5ch;
+  font-weight: 400;
+  color: var(--secondary);
+}
+
+@media (forced-colors: active) {
+  .macro-segment,
+  .macro-key {
+    forced-color-adjust: none;
+    border: 1px solid CanvasText;
+  }
 }
 
 .calc-info {

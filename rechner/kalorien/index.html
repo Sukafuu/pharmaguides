@@ -115,8 +115,6 @@ description: Täglichen Kalorienbedarf aus Grundumsatz, Alltagsbewegung (Schritt
         </div>
       </fieldset>
     </fieldset>
-
-    <button class="primary-button" type="submit">Jetzt berechnen</button>
   </form>
 
   <section class="calc-card calc-result" aria-labelledby="kcal-result-heading" id="kcal-result">
@@ -125,7 +123,7 @@ description: Täglichen Kalorienbedarf aus Grundumsatz, Alltagsbewegung (Schritt
       <p class="result-primary">
         <span class="result-label" id="kcal-goal-label">Kalorienbedarf zum Halten</span>
         <span class="result-value"><output id="kcal-target">–</output> <small>kcal/Tag</small></span>
-        <span class="result-sub" id="kcal-goal-sub">Angaben ausfüllen und „Jetzt berechnen“ wählen.</span>
+        <span class="result-sub" id="kcal-goal-sub"></span>
       </p>
 
       <dl class="result-list">
@@ -140,13 +138,28 @@ description: Täglichen Kalorienbedarf aus Grundumsatz, Alltagsbewegung (Schritt
       <p class="callout" id="kcal-note" hidden></p>
     </div>
 
+    <figure class="macros" aria-labelledby="kcal-macros-heading">
+      <figcaption class="result-label" id="kcal-macros-heading">Makronährstoffe pro Tag</figcaption>
+      <div class="macro-bar" aria-hidden="true">
+        <span class="macro-segment macro-protein" id="kcal-protein-bar"></span>
+        <span class="macro-segment macro-carbs" id="kcal-carbs-bar"></span>
+        <span class="macro-segment macro-fat" id="kcal-fat-bar"></span>
+      </div>
+      <dl class="result-list macro-list">
+        <div><dt><span class="macro-key macro-protein"></span>Eiweiß</dt><dd><output id="kcal-protein">–</output>&nbsp;g <small id="kcal-protein-share"></small></dd></div>
+        <div><dt><span class="macro-key macro-carbs"></span>Kohlenhydrate</dt><dd><output id="kcal-carbs">–</output>&nbsp;g <small id="kcal-carbs-share"></small></dd></div>
+        <div><dt><span class="macro-key macro-fat"></span>Fett</dt><dd><output id="kcal-fat">–</output>&nbsp;g <small id="kcal-fat-share"></small></dd></div>
+      </dl>
+    </figure>
+
     <details class="formula">
       <summary>Rechenweg</summary>
       <p>Grundumsatz (Alter &amp; Größe, Mifflin-St&nbsp;Jeor) = 10 × kg + 6,25 × cm − 5 × Jahre + 5 (Männer) bzw. − 161 (Frauen)<br>
       Grundumsatz (KFA, Katch-McArdle) = 370 + 21,6 × fettfreie Masse (kg)<br>
-      Schritte = Schritte × kg × 0,0005 kcal<br>
+      Schritte = Schritte × kg × 0,0004 kcal<br>
       Training = (MET − 1) × kg × Stunden × Einheiten pro Woche ÷ 7<br>
-      Gesamtumsatz = (Grundumsatz + Bewegung + Training) × 1,1</p>
+      Gesamtumsatz = (Grundumsatz + Bewegung + Training) × 1,1<br>
+      Makros: Eiweiß 2,0 g/kg (Abnehmen) bzw. 1,8 g/kg · Fett 25 % der Kalorien · Kohlenhydrate = Rest (4 kcal/g Eiweiß und Kohlenhydrate, 9 kcal/g Fett)</p>
       <p class="formula-live" id="kcal-formula"></p>
     </details>
   </section>
@@ -157,15 +170,54 @@ description: Täglichen Kalorienbedarf aus Grundumsatz, Alltagsbewegung (Schritt
     <div class="field">
       <label class="field-label" data-for="type">Art</label>
       <select class="calc-input calc-select" data-name="type">
-        <option value="5">Krafttraining</option>
-        <option value="8">Joggen (ca. 8&nbsp;km/h)</option>
-        <option value="6.8">Radfahren (moderat)</option>
-        <option value="6">Schwimmen (moderat)</option>
-        <option value="8">HIIT / Zirkeltraining</option>
-        <option value="7">Ballsport</option>
-        <option value="6">Wandern</option>
-        <option value="5">Tanzen</option>
-        <option value="2.5">Yoga / Pilates</option>
+        <optgroup label="Krafttraining">
+          <option value="6">Krafttraining, hart (gesamtes Training)</option>
+          <option value="4.5">Krafttraining, mittel (gesamtes Training)</option>
+          <option value="3">Krafttraining, leicht (gesamtes Training)</option>
+          <option value="18.5">Krafttraining, hart (nur Sätze)</option>
+          <option value="15">Krafttraining, mittel (nur Sätze)</option>
+          <option value="12.5">Krafttraining, leicht (nur Sätze)</option>
+        </optgroup>
+        <optgroup label="Ausdauer">
+          <option value="7">Cardio / LISS</option>
+          <option value="20">HIIT (nur Belastung)</option>
+          <option value="10">HIIT (gesamtes Training)</option>
+          <option value="9">Stepper</option>
+          <option value="8">Joggen (8&nbsp;km/h)</option>
+          <option value="10">Joggen (9,5&nbsp;km/h)</option>
+          <option value="12.5">Joggen (12&nbsp;km/h)</option>
+          <option value="14">Joggen (14&nbsp;km/h)</option>
+          <option value="16">Joggen (16&nbsp;km/h)</option>
+          <option value="18">Joggen (17,5&nbsp;km/h)</option>
+          <option value="8">Zirkeltraining (kaum Pausen)</option>
+          <option value="5">Rudern (leicht, 50&nbsp;W)</option>
+          <option value="7">Rudern (moderat, 100&nbsp;W)</option>
+          <option value="8.5">Rudern (anstrengend, 150&nbsp;W)</option>
+          <option value="12">Rudern (sehr anstrengend, 200&nbsp;W)</option>
+          <option value="6">Radfahren (leicht, ~15&nbsp;km/h)</option>
+          <option value="8">Radfahren (moderat, ~20&nbsp;km/h)</option>
+          <option value="10">Radfahren (schnell, ~25&nbsp;km/h)</option>
+          <option value="12">Rennrad (~30&nbsp;km/h)</option>
+          <option value="16">Rennrad (&gt;&nbsp;32&nbsp;km/h)</option>
+        </optgroup>
+        <optgroup label="Spielsport">
+          <option value="7">Fußball (locker)</option>
+          <option value="10">Fußball (Wettkampf)</option>
+          <option value="8">Handball (locker)</option>
+          <option value="12">Handball (Wettkampf)</option>
+          <option value="7">Tennis</option>
+          <option value="12">Squash</option>
+          <option value="4.5">Badminton (Freizeit)</option>
+          <option value="7">Badminton (Wettkampf)</option>
+          <option value="6">Basketball (locker)</option>
+          <option value="8">Basketball (Wettkampf)</option>
+        </optgroup>
+        <optgroup label="Kampfsport">
+          <option value="12">Boxen (Wettkampf)</option>
+          <option value="6">Boxen (Sack)</option>
+          <option value="9">Boxen (Sparring)</option>
+          <option value="10">Judo</option>
+        </optgroup>
       </select>
     </div>
     <div class="field">
@@ -192,7 +244,7 @@ description: Täglichen Kalorienbedarf aus Grundumsatz, Alltagsbewegung (Schritt
   <h2>Gut zu wissen</h2>
   <ul>
     <li><strong>Grundumsatz:</strong> Die Energie, die der Körper in völliger Ruhe verbraucht. Ist der Körperfettanteil bekannt, ist die Berechnung über die fettfreie Masse meist genauer – vor allem bei sehr muskulösen oder stark übergewichtigen Personen.</li>
-    <li><strong>Alltagsbewegung (NEAT):</strong> Gehen, Stehen und Zappeln machen oft mehr aus als das Training. Schon 3&nbsp;000 Schritte mehr pro Tag entsprechen bei 70&nbsp;kg rund 100&nbsp;kcal.</li>
+    <li><strong>Alltagsbewegung (NEAT):</strong> Gehen, Stehen und Zappeln machen oft mehr aus als das Training. Schon 3&nbsp;000 Schritte mehr pro Tag entsprechen bei 70&nbsp;kg rund 85&nbsp;kcal.</li>
     <li><strong>Ziel:</strong> Zum Abnehmen rechnet der Rechner mit 20&nbsp;% unter dem Gesamtumsatz, zum Zunehmen mit 10&nbsp;% darüber. Ein Defizit von etwa 7&nbsp;000&nbsp;kcal entspricht grob einem Kilogramm Körperfett.</li>
     <li><strong>Nachjustieren:</strong> Alle Formeln sind Schätzungen mit rund ±10&nbsp;% Abweichung. Verändert sich das Gewicht nach 2–3&nbsp;Wochen nicht wie erwartet, die Zufuhr um 100–200&nbsp;kcal anpassen.</li>
   </ul>

@@ -156,13 +156,13 @@
     const trainingList = document.getElementById("kcal-trainings");
     const trainingTemplate = document.getElementById("kcal-training-row");
     const addTraining = document.getElementById("kcal-add-training");
-    const result = document.getElementById("kcal-result");
     const methodFields = kcal.querySelectorAll("[data-method]");
     const outputs = ["kcal-target", "kcal-bmr", "kcal-steps-out", "kcal-fidget-out", "kcal-training-out", "kcal-tef", "kcal-tdee"];
     const goalNames = { "-0.2": "Abnehmen", "0": "Halten", "0.1": "Zunehmen" };
     const KCAL_PER_KG_FAT = 7000;
+    const FAT_SHARE = 0.25;
+    const MACROS = { protein: "Eiweiß", carbs: "Kohlenhydrate", fat: "Fett" };
     let rowId = 0;
-    let calculated = false;
 
     const kcalText = (value) => fmt(Math.round(value), 0);
 
@@ -210,6 +210,29 @@
       return valid ? weeklyKcal / 7 : null;
     }
 
+    // Eiweiß nach Körpergewicht, Fett als Kalorienanteil, Kohlenhydrate füllen den Rest.
+    function splitMacros(target, weight, cutting) {
+      const protein = weight * (cutting ? 2 : 1.8);
+      const fat = (target * FAT_SHARE) / 9;
+      const carbs = Math.max(target - protein * 4 - fat * 9, 0) / 4;
+      return { protein, carbs, fat };
+    }
+
+    function setMacros(macros) {
+      const kcalOf = macros && { protein: macros.protein * 4, carbs: macros.carbs * 4, fat: macros.fat * 9 };
+      const total = kcalOf && kcalOf.protein + kcalOf.carbs + kcalOf.fat;
+      Object.entries(MACROS).forEach(([name, label]) => {
+        const share = macros ? kcalOf[name] / total : 0;
+        const grams = macros ? fmt(Math.round(macros[name]), 0) : "–";
+        const percent = macros ? `${fmt(Math.round(share * 100), 0)} %` : "";
+        const bar = document.getElementById(`kcal-${name}-bar`);
+        bar.style.flexGrow = share;
+        bar.title = macros ? `${label}: ${grams} g · ${percent} der Kalorien` : "";
+        setText(`kcal-${name}`, grams);
+        setText(`kcal-${name}-share`, percent);
+      });
+    }
+
     function calculate() {
       const method = checked(kcal, "bmrMethod");
       const male = checked(kcal, "sex") === "male";
@@ -224,6 +247,7 @@
 
       if ([weight, age, height, bodyfat, steps, training].includes(null)) {
         outputs.forEach((id) => setText(id, "–"));
+        setMacros(null);
         setText("kcal-goal-sub", "");
         setText("kcal-formula", "");
         showCallout("kcal-note", "Bitte die markierten Felder prüfen: Gewicht 30–300 kg, Alter 15–100 Jahre, Größe 120–230 cm, Körperfettanteil 3–60 %, Trainingsdauer und Häufigkeit größer als 0.", true);
@@ -241,7 +265,8 @@
         bmrFormula = `10 × ${fmt(weight)} + 6,25 × ${fmt(height, 0)} − 5 × ${fmt(age, 0)} ${male ? "+ 5" : "− 161"} = ${kcalText(bmr)} kcal`;
       }
 
-      const stepsKcal = steps * weight * 0.0005;
+      // Netto-Kosten pro Schritt: Der Ruheumsatz steckt bereits im Grundumsatz.
+      const stepsKcal = steps * weight * 0.0004;
       const fidgetKcal = bmr * fidgetShare;
       const subtotal = bmr + stepsKcal + fidgetKcal + training;
       const tdee = subtotal * 1.1;
@@ -257,6 +282,7 @@
       setText("kcal-training-out", kcalText(training));
       setText("kcal-tef", kcalText(tdee - subtotal));
       setText("kcal-tdee", kcalText(tdee));
+      setMacros(splitMacros(target, weight, Number(goal) < 0));
       setText(
         "kcal-goal-sub",
         delta === 0
@@ -266,7 +292,7 @@
       setText(
         "kcal-formula",
         `Grundumsatz: ${bmrFormula} · ` +
-        `Schritte: ${fmt(steps, 0)} × ${fmt(weight)} kg × 0,0005 = ${kcalText(stepsKcal)} kcal · ` +
+        `Schritte: ${fmt(steps, 0)} × ${fmt(weight)} kg × 0,0004 =${kcalText(stepsKcal)} kcal · ` +
         `Gesamtumsatz: (${kcalText(bmr)} + ${kcalText(stepsKcal)} + ${kcalText(fidgetKcal)} + ${kcalText(training)}) × 1,1 = ${kcalText(tdee)} kcal`
       );
 
@@ -280,7 +306,7 @@
 
     addTraining.addEventListener("click", () => {
       addTrainingRow().querySelector("select").focus();
-      if (calculated) calculate();
+      calculate();
     });
 
     trainingList.addEventListener("click", (event) => {
@@ -289,29 +315,15 @@
       remove.closest(".training-row").remove();
       syncTrainingEmpty();
       addTraining.focus();
-      if (calculated) calculate();
+      calculate();
     });
 
     kcal.addEventListener("change", (event) => {
       if (event.target.name === "bmrMethod") syncMethod();
     });
 
-    // Nach der ersten Berechnung folgt das Ergebnis jeder Änderung.
-    ["input", "change"].forEach((type) =>
-      kcal.addEventListener(type, () => {
-        if (calculated) calculate();
-      })
-    );
-
-    kcal.addEventListener("submit", (event) => {
-      event.preventDefault();
-      calculated = calculate() || calculated;
-      if (!window.matchMedia("(min-width: 900px)").matches) {
-        result.scrollIntoView({ block: "start" });
-      }
-    });
-
     addTrainingRow();
     syncMethod();
+    bind(kcal, calculate);
   }
 })();
