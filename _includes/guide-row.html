@@ -2,9 +2,6 @@
   <a class="card-inner" href="{{ include.guide.url | relative_url }}">
     <div class="card-body">
       <div class="card-top">
-        {% if include.guide.labels.size > 0 %}
-        <span class="card-badge">{{ include.guide.labels.first }}</span>
-        {% endif %}
         {% if include.guide.date %}
         <time class="card-date" datetime="{{ include.guide.date | date_to_xmlschema }}">{{ include.guide.date | date: "%d.%m.%Y" }}</time>
         {% endif %}

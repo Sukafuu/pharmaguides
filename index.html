@@ -5,17 +5,10 @@ layout: default
   <h1 class="large-title">Symptome verstehen, passende Lösungen&nbsp;finden.</h1>
   <p class="intro">Evidenzbasierte Leitfäden zur Selbstmedikation: Finden Sie wirksame Behandlungsmethoden, vergleichen Sie medikamentöse und nicht-medikamentöse Optionen und erkennen Sie verlässlich, wann ein Arztbesuch notwendig ist.</p>
 
-  <a class="cta-button" href="{{ '/guides/' | relative_url }}" aria-label="Alle {{ site.guides.size }} Guides entdecken">
-    <span>Guides entdecken</span>
-    <span class="cta-count">{{ site.guides.size }}</span>
-    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <a class="cta-button" href="{{ '/guides/' | relative_url }}">
+    <span>Alle Guides entdecken</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
-
-  <form class="search" action="{{ '/guides/' | relative_url }}" method="get" role="search">
-    {% include search-icon.html %}
-    <label class="sr-only" for="home-q">Nach Beschwerden, Symptomen oder Medikamenten suchen</label>
-    <input id="home-q" type="search" name="q" placeholder="Beschwerden, Symptome oder Medikamente suchen (z. B. Reizhusten, Ibuprofen …)" enterkeyhint="search" autocomplete="off">
-  </form>
 
   <div class="trust-panel" role="region" aria-label="Qualitäts- und Sicherheitsversprechen">
     <div class="trust-item">
