@@ -1,4 +1,4 @@
-/* Rechner: Peptid-Rekonstitution & Isotretinoin-Kumulativdosis */
+/* Rechner: Peptid-Rekonstitution, Isotretinoin-Kumulativdosis & Kalorienbedarf */
 (function () {
   "use strict";
 
@@ -6,10 +6,12 @@
     value.toLocaleString("de-DE", { maximumFractionDigits: digits });
 
   // Liest eine positive Zahl (Komma oder Punkt als Dezimaltrenner); markiert ungültige Felder.
-  function readNumber(input, { allowZero = false } = {}) {
-    const raw = input.value.trim().replace(/\s/g, "").replace(",", ".");
+  // `integer`: Punkte und Kommas gelten als Tausendertrenner (z. B. „7.000“ Schritte).
+  function readNumber(input, { allowZero = false, integer = false, min = -Infinity, max = Infinity } = {}) {
+    const compact = input.value.trim().replace(/\s/g, "");
+    const raw = integer ? compact.replace(/[.,]/g, "") : compact.replace(",", ".");
     const value = raw === "" ? NaN : Number(raw);
-    const valid = Number.isFinite(value) && (allowZero ? value >= 0 : value > 0);
+    const valid = Number.isFinite(value) && (allowZero ? value >= 0 : value > 0) && value >= min && value <= max;
     input.setAttribute("aria-invalid", valid ? "false" : "true");
     return valid ? value : null;
   }
@@ -146,5 +148,170 @@
         showCallout("iso-rating", "Über 1,0 mg/kg/Tag liegt oberhalb der üblichen Dosierung. Bitte Eingabe prüfen und mit der Hautarztpraxis abklären.", true);
       }
     });
+  }
+
+  /* --- Kalorienbedarfsrechner ---------------------------------------- */
+  const kcal = document.getElementById("kcal-calc");
+  if (kcal) {
+    const trainingList = document.getElementById("kcal-trainings");
+    const trainingTemplate = document.getElementById("kcal-training-row");
+    const addTraining = document.getElementById("kcal-add-training");
+    const result = document.getElementById("kcal-result");
+    const methodFields = kcal.querySelectorAll("[data-method]");
+    const outputs = ["kcal-target", "kcal-bmr", "kcal-steps-out", "kcal-fidget-out", "kcal-training-out", "kcal-tef", "kcal-tdee"];
+    const goalNames = { "-0.2": "Abnehmen", "0": "Halten", "0.1": "Zunehmen" };
+    const KCAL_PER_KG_FAT = 7000;
+    let rowId = 0;
+    let calculated = false;
+
+    const kcalText = (value) => fmt(Math.round(value), 0);
+
+    function addTrainingRow() {
+      const row = trainingTemplate.content.firstElementChild.cloneNode(true);
+      rowId += 1;
+      row.querySelectorAll("[data-name]").forEach((control) => {
+        control.id = `kcal-training-${rowId}-${control.dataset.name}`;
+        control.name = control.id;
+      });
+      row.querySelectorAll("[data-for]").forEach((label) => {
+        label.htmlFor = `kcal-training-${rowId}-${label.dataset.for}`;
+      });
+      trainingList.append(row);
+      syncTrainingEmpty();
+      return row;
+    }
+
+    function syncTrainingEmpty() {
+      document.getElementById("kcal-trainings-empty").hidden = trainingList.children.length > 0;
+    }
+
+    function syncMethod() {
+      const method = checked(kcal, "bmrMethod");
+      methodFields.forEach((field) => {
+        field.hidden = field.dataset.method !== method;
+        if (field.hidden) field.querySelectorAll("input").forEach((input) => input.removeAttribute("aria-invalid"));
+      });
+    }
+
+    function readTrainings(weight) {
+      let valid = true;
+      let weeklyKcal = 0;
+      trainingList.querySelectorAll(".training-row").forEach((row) => {
+        const met = Number(row.querySelector('[data-name="type"]').value);
+        const minutes = readNumber(row.querySelector('[data-name="minutes"]'), { integer: true, max: 600 });
+        const perWeek = readNumber(row.querySelector('[data-name="perWeek"]'), { integer: true, max: 21 });
+        if (minutes === null || perWeek === null) {
+          valid = false;
+        } else if (weight !== null) {
+          // Netto-MET (MET − 1): Der Ruheumsatz steckt bereits im Grundumsatz.
+          weeklyKcal += (met - 1) * weight * (minutes / 60) * perWeek;
+        }
+      });
+      return valid ? weeklyKcal / 7 : null;
+    }
+
+    function calculate() {
+      const method = checked(kcal, "bmrMethod");
+      const male = checked(kcal, "sex") === "male";
+      const weight = readNumber(kcal.elements.weight, { min: 30, max: 300 });
+      const age = method === "mifflin" ? readNumber(kcal.elements.age, { min: 15, max: 100 }) : 0;
+      const height = method === "mifflin" ? readNumber(kcal.elements.height, { min: 120, max: 230 }) : 0;
+      const bodyfat = method === "katch" ? readNumber(kcal.elements.bodyfat, { min: 3, max: 60 }) : 0;
+      const steps = readNumber(kcal.elements.steps, { allowZero: true, integer: true, max: 60000 });
+      const training = readTrainings(weight);
+      const fidgetShare = Number(checked(kcal, "fidget"));
+      const goal = checked(kcal, "goal");
+
+      if ([weight, age, height, bodyfat, steps, training].includes(null)) {
+        outputs.forEach((id) => setText(id, "–"));
+        setText("kcal-goal-sub", "");
+        setText("kcal-formula", "");
+        showCallout("kcal-note", "Bitte die markierten Felder prüfen: Gewicht 30–300 kg, Alter 15–100 Jahre, Größe 120–230 cm, Körperfettanteil 3–60 %, Trainingsdauer und Häufigkeit größer als 0.", true);
+        return false;
+      }
+
+      let bmr;
+      let bmrFormula;
+      if (method === "katch") {
+        const leanMass = weight * (1 - bodyfat / 100);
+        bmr = 370 + 21.6 * leanMass;
+        bmrFormula = `370 + 21,6 × ${fmt(leanMass)} kg fettfreie Masse = ${kcalText(bmr)} kcal`;
+      } else {
+        bmr = 10 * weight + 6.25 * height - 5 * age + (male ? 5 : -161);
+        bmrFormula = `10 × ${fmt(weight)} + 6,25 × ${fmt(height, 0)} − 5 × ${fmt(age, 0)} ${male ? "+ 5" : "− 161"} = ${kcalText(bmr)} kcal`;
+      }
+
+      const stepsKcal = steps * weight * 0.0005;
+      const fidgetKcal = bmr * fidgetShare;
+      const subtotal = bmr + stepsKcal + fidgetKcal + training;
+      const tdee = subtotal * 1.1;
+      const roundTen = (value) => Math.round(value / 10) * 10;
+      const delta = roundTen(tdee * Number(goal));
+      const target = roundTen(tdee) + delta;
+
+      setText("kcal-goal-label", `Kalorienbedarf zum ${goalNames[goal]}`);
+      setText("kcal-target", kcalText(target));
+      setText("kcal-bmr", kcalText(bmr));
+      setText("kcal-steps-out", kcalText(stepsKcal));
+      setText("kcal-fidget-out", kcalText(fidgetKcal));
+      setText("kcal-training-out", kcalText(training));
+      setText("kcal-tef", kcalText(tdee - subtotal));
+      setText("kcal-tdee", kcalText(tdee));
+      setText(
+        "kcal-goal-sub",
+        delta === 0
+          ? "Entspricht Ihrem Gesamtumsatz."
+          : `${delta > 0 ? "+" : "−"}${kcalText(Math.abs(delta))} kcal pro Tag ≈ ${fmt((Math.abs(delta) * 7) / KCAL_PER_KG_FAT, 2)} kg pro Woche`
+      );
+      setText(
+        "kcal-formula",
+        `Grundumsatz: ${bmrFormula} · ` +
+        `Schritte: ${fmt(steps, 0)} × ${fmt(weight)} kg × 0,0005 = ${kcalText(stepsKcal)} kcal · ` +
+        `Gesamtumsatz: (${kcalText(bmr)} + ${kcalText(stepsKcal)} + ${kcalText(fidgetKcal)} + ${kcalText(training)}) × 1,1 = ${kcalText(tdee)} kcal`
+      );
+
+      if (target < bmr) {
+        showCallout("kcal-note", "Die Zielzufuhr liegt unter dem Grundumsatz. Ein so großes Defizit sollte nicht ohne ärztliche oder ernährungsfachliche Begleitung über längere Zeit eingehalten werden.", true);
+      } else {
+        showCallout("kcal-note", "");
+      }
+      return true;
+    }
+
+    addTraining.addEventListener("click", () => {
+      addTrainingRow().querySelector("select").focus();
+      if (calculated) calculate();
+    });
+
+    trainingList.addEventListener("click", (event) => {
+      const remove = event.target.closest("[data-remove]");
+      if (!remove) return;
+      remove.closest(".training-row").remove();
+      syncTrainingEmpty();
+      addTraining.focus();
+      if (calculated) calculate();
+    });
+
+    kcal.addEventListener("change", (event) => {
+      if (event.target.name === "bmrMethod") syncMethod();
+    });
+
+    // Nach der ersten Berechnung folgt das Ergebnis jeder Änderung.
+    ["input", "change"].forEach((type) =>
+      kcal.addEventListener(type, () => {
+        if (calculated) calculate();
+      })
+    );
+
+    kcal.addEventListener("submit", (event) => {
+      event.preventDefault();
+      calculated = calculate() || calculated;
+      if (!window.matchMedia("(min-width: 900px)").matches) {
+        result.scrollIntoView({ block: "start" });
+      }
+    });
+
+    addTrainingRow();
+    syncMethod();
   }
 })();

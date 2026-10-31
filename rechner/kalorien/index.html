@@ -1,0 +1,211 @@
+---
+layout: default
+title: Kalorienbedarfsrechner
+description: Täglichen Kalorienbedarf aus Grundumsatz, Alltagsbewegung (Schritte), Training und Ziel berechnen.
+---
+<a class="back" href="{{ '/rechner/' | relative_url }}">
+  <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Alle Rechner</span>
+</a>
+
+<div class="page-header">
+  <h1 class="large-title">Kalorienbedarfsrechner</h1>
+  <p class="intro">Ihr täglicher Kalorienbedarf setzt sich aus Grundumsatz, Alltagsbewegung und Training zusammen. Geben Sie Ihre Daten ein und wählen Sie Ihr Ziel – der Rechner zeigt, wie viele Kilokalorien pro Tag dazu passen.</p>
+</div>
+
+<div class="calc-layout">
+  <form class="calc-card" id="kcal-calc" novalidate>
+    <fieldset class="calc-section">
+      <legend class="calc-section-title">Körperdaten</legend>
+
+      <fieldset class="field">
+        <legend class="field-label">Geschlecht</legend>
+        <div class="segmented">
+          <label><input type="radio" name="sex" value="female" checked><span>Weiblich</span></label>
+          <label><input type="radio" name="sex" value="male"><span>Männlich</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field">
+        <label class="field-label" for="kcal-weight">Körpergewicht</label>
+        <div class="input-unit">
+          <input class="calc-input" id="kcal-weight" name="weight" type="text" inputmode="decimal" autocomplete="off" value="70">
+          <span class="unit" aria-hidden="true">kg</span>
+        </div>
+      </div>
+
+      <fieldset class="field">
+        <legend class="field-label">Grundumsatz berechnen über</legend>
+        <div class="segmented">
+          <label><input type="radio" name="bmrMethod" value="mifflin" checked><span>Alter &amp; Größe</span></label>
+          <label><input type="radio" name="bmrMethod" value="katch"><span>Körperfettanteil</span></label>
+        </div>
+      </fieldset>
+
+      <div class="field-row" data-method="mifflin">
+        <div class="field">
+          <label class="field-label" for="kcal-age">Alter</label>
+          <div class="input-unit">
+            <input class="calc-input" id="kcal-age" name="age" type="text" inputmode="numeric" autocomplete="off" value="30">
+            <span class="unit" aria-hidden="true">Jahre</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="kcal-height">Größe</label>
+          <div class="input-unit">
+            <input class="calc-input" id="kcal-height" name="height" type="text" inputmode="numeric" autocomplete="off" value="170">
+            <span class="unit" aria-hidden="true">cm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field" data-method="katch" hidden>
+        <label class="field-label" for="kcal-bodyfat">Körperfettanteil (KFA)</label>
+        <div class="input-unit">
+          <input class="calc-input" id="kcal-bodyfat" name="bodyfat" type="text" inputmode="decimal" autocomplete="off" value="25" aria-describedby="kcal-bodyfat-hint">
+          <span class="unit" aria-hidden="true">%</span>
+        </div>
+        <span class="field-hint" id="kcal-bodyfat-hint">Z.&nbsp;B. aus Körperfettwaage, Caliper oder DEXA-Messung.</span>
+      </div>
+    </fieldset>
+
+    <fieldset class="calc-section">
+      <legend class="calc-section-title">Alltagsbewegung</legend>
+
+      <div class="field">
+        <label class="field-label" for="kcal-steps">Schritte pro Tag</label>
+        <div class="input-unit">
+          <input class="calc-input" id="kcal-steps" name="steps" type="text" inputmode="numeric" autocomplete="off" value="7000" aria-describedby="kcal-steps-hint">
+          <span class="unit" aria-hidden="true">Schritte</span>
+        </div>
+        <span class="field-hint" id="kcal-steps-hint">Durchschnitt aus Smartphone oder Fitnesstracker, ohne Training.</span>
+      </div>
+
+      <fieldset class="field">
+        <legend class="field-label">Unruhige Beine / Zappeln</legend>
+        <div class="segmented">
+          <label><input type="radio" name="fidget" value="0" checked><span>Kaum</span></label>
+          <label><input type="radio" name="fidget" value="0.05"><span>Gelegentlich</span></label>
+          <label><input type="radio" name="fidget" value="0.1"><span>Häufig</span></label>
+        </div>
+        <span class="field-hint">Wippen, Herumrutschen, häufiges Aufstehen im Sitzen.</span>
+      </fieldset>
+    </fieldset>
+
+    <fieldset class="calc-section">
+      <legend class="calc-section-title">Aktives Training</legend>
+
+      <ul class="training-list" id="kcal-trainings"></ul>
+      <p class="field-hint" id="kcal-trainings-empty" hidden>Kein Training eingetragen.</p>
+      <button class="text-button" type="button" id="kcal-add-training">
+        <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        Training hinzufügen
+      </button>
+    </fieldset>
+
+    <fieldset class="calc-section">
+      <legend class="calc-section-title">Ziel</legend>
+
+      <fieldset class="field">
+        <legend class="sr-only">Ziel</legend>
+        <div class="segmented">
+          <label><input type="radio" name="goal" value="-0.2"><span>Abnehmen</span></label>
+          <label><input type="radio" name="goal" value="0" checked><span>Halten</span></label>
+          <label><input type="radio" name="goal" value="0.1"><span>Zunehmen</span></label>
+        </div>
+      </fieldset>
+    </fieldset>
+
+    <button class="primary-button" type="submit">Jetzt berechnen</button>
+  </form>
+
+  <section class="calc-card calc-result" aria-labelledby="kcal-result-heading" id="kcal-result">
+    <h2 class="sidebar-heading" id="kcal-result-heading">Ergebnis</h2>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="result-primary">
+        <span class="result-label" id="kcal-goal-label">Kalorienbedarf zum Halten</span>
+        <span class="result-value"><output id="kcal-target">–</output> <small>kcal/Tag</small></span>
+        <span class="result-sub" id="kcal-goal-sub">Angaben ausfüllen und „Jetzt berechnen“ wählen.</span>
+      </p>
+
+      <dl class="result-list">
+        <div><dt>Grundumsatz</dt><dd><output id="kcal-bmr">–</output>&nbsp;kcal</dd></div>
+        <div><dt>Schritte</dt><dd><output id="kcal-steps-out">–</output>&nbsp;kcal</dd></div>
+        <div><dt>Unruhe / Zappeln</dt><dd><output id="kcal-fidget-out">–</output>&nbsp;kcal</dd></div>
+        <div><dt>Training (Ø pro Tag)</dt><dd><output id="kcal-training-out">–</output>&nbsp;kcal</dd></div>
+        <div><dt>Verdauung (≈&nbsp;10&nbsp;%)</dt><dd><output id="kcal-tef">–</output>&nbsp;kcal</dd></div>
+        <div class="result-total"><dt>Gesamtumsatz</dt><dd><output id="kcal-tdee">–</output>&nbsp;kcal</dd></div>
+      </dl>
+
+      <p class="callout" id="kcal-note" hidden></p>
+    </div>
+
+    <details class="formula">
+      <summary>Rechenweg</summary>
+      <p>Grundumsatz (Alter &amp; Größe, Mifflin-St&nbsp;Jeor) = 10 × kg + 6,25 × cm − 5 × Jahre + 5 (Männer) bzw. − 161 (Frauen)<br>
+      Grundumsatz (KFA, Katch-McArdle) = 370 + 21,6 × fettfreie Masse (kg)<br>
+      Schritte = Schritte × kg × 0,0005 kcal<br>
+      Training = (MET − 1) × kg × Stunden × Einheiten pro Woche ÷ 7<br>
+      Gesamtumsatz = (Grundumsatz + Bewegung + Training) × 1,1</p>
+      <p class="formula-live" id="kcal-formula"></p>
+    </details>
+  </section>
+</div>
+
+<template id="kcal-training-row">
+  <li class="training-row">
+    <div class="field">
+      <label class="field-label" data-for="type">Art</label>
+      <select class="calc-input calc-select" data-name="type">
+        <option value="5">Krafttraining</option>
+        <option value="8">Joggen (ca. 8&nbsp;km/h)</option>
+        <option value="6.8">Radfahren (moderat)</option>
+        <option value="6">Schwimmen (moderat)</option>
+        <option value="8">HIIT / Zirkeltraining</option>
+        <option value="7">Ballsport</option>
+        <option value="6">Wandern</option>
+        <option value="5">Tanzen</option>
+        <option value="2.5">Yoga / Pilates</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="field-label" data-for="minutes">Dauer</label>
+      <div class="input-unit">
+        <input class="calc-input" data-name="minutes" type="text" inputmode="numeric" autocomplete="off" value="60">
+        <span class="unit" aria-hidden="true">min</span>
+      </div>
+    </div>
+    <div class="field">
+      <label class="field-label" data-for="perWeek">Pro Woche</label>
+      <div class="input-unit">
+        <input class="calc-input" data-name="perWeek" type="text" inputmode="numeric" autocomplete="off" value="3">
+        <span class="unit" aria-hidden="true">×</span>
+      </div>
+    </div>
+    <button class="icon-button" type="button" data-remove aria-label="Training entfernen">
+      <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </li>
+</template>
+
+<div class="content calc-info">
+  <h2>Gut zu wissen</h2>
+  <ul>
+    <li><strong>Grundumsatz:</strong> Die Energie, die der Körper in völliger Ruhe verbraucht. Ist der Körperfettanteil bekannt, ist die Berechnung über die fettfreie Masse meist genauer – vor allem bei sehr muskulösen oder stark übergewichtigen Personen.</li>
+    <li><strong>Alltagsbewegung (NEAT):</strong> Gehen, Stehen und Zappeln machen oft mehr aus als das Training. Schon 3&nbsp;000 Schritte mehr pro Tag entsprechen bei 70&nbsp;kg rund 100&nbsp;kcal.</li>
+    <li><strong>Ziel:</strong> Zum Abnehmen rechnet der Rechner mit 20&nbsp;% unter dem Gesamtumsatz, zum Zunehmen mit 10&nbsp;% darüber. Ein Defizit von etwa 7&nbsp;000&nbsp;kcal entspricht grob einem Kilogramm Körperfett.</li>
+    <li><strong>Nachjustieren:</strong> Alle Formeln sind Schätzungen mit rund ±10&nbsp;% Abweichung. Verändert sich das Gewicht nach 2–3&nbsp;Wochen nicht wie erwartet, die Zufuhr um 100–200&nbsp;kcal anpassen.</li>
+  </ul>
+  <blockquote>
+    <p><strong>Wichtig:</strong> Der Rechner liefert eine Orientierung für gesunde Erwachsene. In Schwangerschaft und Stillzeit, bei Essstörungen, Diabetes, Nieren- oder Schilddrüsenerkrankungen sollte der Energiebedarf ärztlich oder mit einer Ernährungsfachkraft festgelegt werden.</p>
+  </blockquote>
+  <h2>Quellen</h2>
+  <ul>
+    <li>Mifflin M.&nbsp;D. et al.: A new predictive equation for resting energy expenditure in healthy individuals. Am J Clin Nutr 1990; 51(2): 241–247.</li>
+    <li>McArdle W.&nbsp;D., Katch F.&nbsp;I., Katch V.&nbsp;L.: Exercise Physiology: Nutrition, Energy, and Human Performance. Lippincott Williams &amp; Wilkins.</li>
+    <li>Ainsworth B.&nbsp;E. et al.: 2011 Compendium of Physical Activities. Med Sci Sports Exerc 2011; 43(8): 1575–1581.</li>
+    <li>Levine J.&nbsp;A.: Non-exercise activity thermogenesis (NEAT). Best Pract Res Clin Endocrinol Metab 2002; 16(4): 679–702.</li>
+  </ul>
+</div>
+
+<script src="{{ '/assets/js/rechner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
