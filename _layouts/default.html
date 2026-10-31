@@ -20,6 +20,7 @@
       <nav aria-label="Hauptnavigation">
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Start</a>
         <a href="{{ '/guides/' | relative_url }}"{% if page.url == "/guides/" %} aria-current="page"{% endif %}>Guides</a>
+        <a href="{{ '/rechner/' | relative_url }}"{% if page.url contains "/rechner/" %} aria-current="page"{% endif %}>Rechner</a>
       </nav>
     </div>
   </header>
@@ -34,6 +35,7 @@
       <div class="footer-links">
         <a href="{{ '/' | relative_url }}">Start</a>
         <a href="{{ '/guides/' | relative_url }}">Guides</a>
+        <a href="{{ '/rechner/' | relative_url }}">Rechner</a>
         <a href="#top" class="back-to-top">Nach oben ↑</a>
       </div>
     </div>

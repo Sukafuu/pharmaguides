@@ -36,6 +36,10 @@
   --accent-glow: rgba(0, 117, 74, 0.22);
   --on-accent: #ffffff;
 
+  /* Warnhinweise (Rechner) */
+  --warn: #9a5700;                      /* 5.4:1 auf Weiß */
+  --warn-soft: rgba(196, 116, 0, 0.1);
+
   /* Ambient Canvas Lighting (Widescreen) */
   --ambient-1: rgba(0, 117, 74, 0.06);
   --ambient-2: rgba(43, 138, 98, 0.04);
@@ -98,6 +102,9 @@
     --accent-glow: rgba(63, 214, 143, 0.35);
     --on-accent: #0c0e12;
 
+    --warn: #ffb44d;
+    --warn-soft: rgba(255, 180, 77, 0.12);
+
     --ambient-1: rgba(63, 214, 143, 0.09);
     --ambient-2: rgba(30, 95, 65, 0.07);
 
@@ -135,7 +142,7 @@
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .row, .search input, .content table, .content pre, .hero-badge, .sidebar-box, .toolbar, .trust-item {
+  .row, .search input, .content table, .content pre, .hero-badge, .sidebar-box, .calc-card, .calc-input, .toolbar, .trust-item {
     background: var(--surface-opaque) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
@@ -328,6 +335,29 @@ main.wrap {
   color: var(--text);
   font-weight: 600;
   background: var(--fill);
+}
+
+/* Kompakte Navigation auf schmalen Smartphones */
+@media (max-width: 480px) {
+  .bar nav {
+    gap: 2px;
+  }
+
+  .bar nav a {
+    padding: 6px 10px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 
 /* ==========================================================================
@@ -1362,6 +1392,338 @@ main.wrap {
 .sidebar-all-link:hover {
   text-decoration: underline;
   transform: translateX(2px);
+}
+
+/* ==========================================================================
+   Rechner (Formular links, Ergebnis rechts – auf Mobilgeräten untereinander)
+   ========================================================================== */
+
+.calc-layout {
+  display: grid;
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .calc-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .calc-result {
+    position: sticky;
+    top: 88px;
+  }
+}
+
+.calc-card {
+  min-width: 0;
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--card-shadow), var(--card-highlight);
+  padding: clamp(20px, 2.5vw, 28px);
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .calc-card {
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    backdrop-filter: blur(20px) saturate(170%);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.field:last-child {
+  margin-bottom: 0;
+}
+
+.field-label {
+  padding: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.field .segmented {
+  margin-top: 0;
+}
+
+.optional {
+  font-weight: 400;
+  color: var(--tertiary);
+}
+
+.field-hint {
+  font-size: 0.8125rem;
+  color: var(--secondary);
+}
+
+.input-unit {
+  position: relative;
+}
+
+.calc-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 84px 12px 16px;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  caret-color: var(--accent);
+  background: var(--fill);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  transition: all 0.22s var(--ease);
+}
+
+.calc-input:hover {
+  background: var(--fill-hover);
+}
+
+.calc-input:focus {
+  outline: none;
+  background: var(--fill-focus);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-focus-ring);
+}
+
+.calc-input[aria-invalid="true"] {
+  border-color: var(--warn);
+  box-shadow: 0 0 0 3px var(--warn-soft);
+}
+
+.unit {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--secondary);
+  pointer-events: none;
+}
+
+/* Segmentierte Auswahl (Radio-Gruppe) */
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--card-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--fill);
+}
+
+.segmented label {
+  position: relative;
+  flex: 1 1 auto;
+  display: flex;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.segmented span {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--secondary);
+  text-align: center;
+  white-space: nowrap;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s var(--ease);
+}
+
+.segmented span:hover {
+  color: var(--text);
+}
+
+.segmented input:checked + span {
+  color: var(--text);
+  font-weight: 600;
+  background: var(--surface-opaque);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 0 0 1px var(--card-border);
+}
+
+.segmented input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Ergebnis */
+.result-primary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0 0 20px;
+}
+
+.result-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.result-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-value small {
+  font-size: 0.45em;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--secondary);
+}
+
+.result-sub {
+  font-size: 0.9375rem;
+  color: var(--secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter {
+  margin: 0 0 22px;
+}
+
+.meter-track {
+  position: relative;
+  height: 14px;
+  overflow: hidden;
+  background: var(--fill);
+  border: 1px solid var(--card-border-subtle);
+  border-radius: var(--radius-pill);
+}
+
+/* Skalenstriche wie auf einer Insulinspritze (alle 10 %) */
+.meter-track.syringe {
+  height: 22px;
+  border-radius: 6px;
+  background-image: repeating-linear-gradient(to right, transparent 0 calc(10% - 1px), var(--separator-strong) calc(10% - 1px) 10%);
+}
+
+.meter-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  opacity: 0.85;
+  transition: width 0.35s var(--ease), background-color 0.2s ease;
+}
+
+.meter-fill.is-over {
+  background: var(--warn);
+  box-shadow: none;
+}
+
+.meter-scale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.result-list {
+  margin: 0;
+  border-top: 1px solid var(--separator);
+}
+
+.result-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--separator);
+}
+
+.result-list dt {
+  font-size: 0.9375rem;
+  color: var(--secondary);
+}
+
+.result-list dd {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.callout {
+  margin: 18px 0 0;
+  padding: 12px 16px;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+}
+
+.callout-warn {
+  background: var(--warn-soft);
+  border-color: var(--warn);
+}
+
+.formula {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--separator);
+  font-size: 0.875rem;
+  color: var(--secondary);
+}
+
+.formula summary {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.formula p {
+  margin: 10px 0 0;
+  line-height: 1.7;
+}
+
+.formula-live {
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.calc-info {
+  margin-top: clamp(24px, 4vw, 40px);
 }
 
 /* ==========================================================================

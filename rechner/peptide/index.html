@@ -1,0 +1,106 @@
+---
+layout: default
+title: Peptid-Rechner
+description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehendes Volumen und Einheiten auf der U-100-Insulinspritze.
+---
+<a class="back" href="{{ '/rechner/' | relative_url }}">
+  <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Alle Rechner</span>
+</a>
+
+<div class="page-header">
+  <h1 class="large-title">Peptid-Rechner</h1>
+  <p class="intro">Geben Sie die Peptidmenge im Vial, das zugegebene bakteriostatische Wasser und Ihre Zieldosis ein. Der Rechner zeigt, wie viele Einheiten Sie auf einer U-100-Insulinspritze aufziehen.</p>
+</div>
+
+<div class="calc-layout">
+  <form class="calc-card" id="peptide-calc" novalidate>
+    <h2 class="sidebar-heading">Angaben</h2>
+
+    <div class="field">
+      <label class="field-label" for="pep-amount">Peptidmenge im Vial</label>
+      <div class="input-unit">
+        <input class="calc-input" id="pep-amount" name="amount" type="text" inputmode="decimal" autocomplete="off" value="5" aria-describedby="pep-amount-hint">
+        <span class="unit" aria-hidden="true">mg</span>
+      </div>
+      <span class="field-hint" id="pep-amount-hint">Steht auf dem Etikett, z.&nbsp;B. 2, 5 oder 10&nbsp;mg.</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="pep-water">Bakteriostatisches Wasser</label>
+      <div class="input-unit">
+        <input class="calc-input" id="pep-water" name="water" type="text" inputmode="decimal" autocomplete="off" value="2" aria-describedby="pep-water-hint">
+        <span class="unit" aria-hidden="true">ml</span>
+      </div>
+      <span class="field-hint" id="pep-water-hint">Menge, mit der das Pulver aufgelöst wird (üblich: 1–3&nbsp;ml).</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="pep-dose">Gewünschte Einzeldosis</label>
+      <div class="input-unit">
+        <input class="calc-input" id="pep-dose" name="dose" type="text" inputmode="decimal" autocomplete="off" value="250">
+        <span class="unit" aria-hidden="true" data-dose-unit>mcg</span>
+      </div>
+      <fieldset class="segmented" aria-label="Einheit der Dosis">
+        <label><input type="radio" name="doseUnit" value="mcg" checked><span>mcg</span></label>
+        <label><input type="radio" name="doseUnit" value="mg"><span>mg</span></label>
+      </fieldset>
+    </div>
+
+    <fieldset class="field">
+      <legend class="field-label">Spritzengröße (U-100)</legend>
+      <div class="segmented">
+        <label><input type="radio" name="syringe" value="30"><span>0,3&nbsp;ml · 30&nbsp;IE</span></label>
+        <label><input type="radio" name="syringe" value="50"><span>0,5&nbsp;ml · 50&nbsp;IE</span></label>
+        <label><input type="radio" name="syringe" value="100" checked><span>1&nbsp;ml · 100&nbsp;IE</span></label>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="calc-card calc-result" aria-labelledby="pep-result-heading">
+    <h2 class="sidebar-heading" id="pep-result-heading">Ergebnis</h2>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="result-primary">
+        <span class="result-label">Aufziehen bis</span>
+        <span class="result-value"><output id="pep-units">–</output> <small>IE</small></span>
+        <span class="result-sub"><output id="pep-volume">–</output>&nbsp;ml auf der U-100-Spritze</span>
+      </p>
+
+      <div class="meter" aria-hidden="true">
+        <div class="meter-track syringe"><div class="meter-fill" id="pep-meter"></div></div>
+        <div class="meter-scale"><span>0</span><span id="pep-meter-max">100 IE</span></div>
+      </div>
+
+      <dl class="result-list">
+        <div><dt>Konzentration</dt><dd><output id="pep-conc">–</output>&nbsp;mg/ml</dd></div>
+        <div><dt>Pro Einheit (IE)</dt><dd><output id="pep-per-unit">–</output>&nbsp;mcg</dd></div>
+        <div><dt>Dosen pro Vial</dt><dd><output id="pep-doses">–</output></dd></div>
+      </dl>
+
+      <p class="callout callout-warn" id="pep-warning" hidden></p>
+    </div>
+
+    <details class="formula">
+      <summary>Rechenweg</summary>
+      <p>Konzentration = Peptidmenge ÷ Wasser<br>
+      Volumen (ml) = Dosis ÷ Konzentration<br>
+      Einheiten (IE) = Volumen × 100</p>
+      <p class="formula-live" id="pep-formula"></p>
+    </details>
+  </section>
+</div>
+
+<div class="content calc-info">
+  <h2>Gut zu wissen</h2>
+  <ul>
+    <li><strong>U-100-Spritze:</strong> 100 Einheiten (IE) entsprechen genau 1&nbsp;ml. Der Rechner gilt nur für U-100-Insulinspritzen, nicht für U-40.</li>
+    <li><strong>Zu wenige Einheiten?</strong> Mehr Wasser verdünnt die Lösung – die Dosis verteilt sich dann auf mehr Einheiten und lässt sich genauer abmessen.</li>
+    <li><strong>Zu viele Einheiten?</strong> Weniger Wasser oder eine größere Spritze verwenden.</li>
+    <li><strong>Hygiene:</strong> Gummistopfen vor jedem Einstich mit Alkohol desinfizieren, Wasser langsam an der Glaswand entlang einlaufen lassen, nicht schütteln. Rekonstituierte Peptide in der Regel gekühlt (2–8&nbsp;°C) lagern.</li>
+  </ul>
+  <blockquote>
+    <p><strong>Wichtig:</strong> Dieser Rechner rechnet nur Mengen um und ersetzt keine ärztliche oder pharmazeutische Beratung. Viele als „Research Peptides“ verkaufte Substanzen sind keine zugelassenen Arzneimittel – Qualität, Reinheit und Sicherheit sind dann nicht geprüft.</p>
+  </blockquote>
+</div>
+
+<script src="{{ '/assets/js/rechner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

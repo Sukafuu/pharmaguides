@@ -1,0 +1,115 @@
+---
+layout: default
+title: Isotretinoin-Dosisrechner
+description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezogene Tagesdosis und voraussichtliche Therapiedauer berechnen.
+---
+<a class="back" href="{{ '/rechner/' | relative_url }}">
+  <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Alle Rechner</span>
+</a>
+
+<div class="page-header">
+  <h1 class="large-title">Isotretinoin-Dosisrechner</h1>
+  <p class="intro">Bei der Aknetherapie mit Isotretinoin orientiert sich die Behandlungsdauer häufig an einer kumulativen Gesamtdosis von 120–150&nbsp;mg pro Kilogramm Körpergewicht. Der Rechner zeigt, wie lange Ihre aktuelle Tagesdosis bis dahin reicht.</p>
+</div>
+
+<div class="calc-layout">
+  <form class="calc-card" id="iso-calc" novalidate>
+    <h2 class="sidebar-heading">Angaben</h2>
+
+    <div class="field">
+      <label class="field-label" for="iso-weight">Körpergewicht</label>
+      <div class="input-unit">
+        <input class="calc-input" id="iso-weight" name="weight" type="text" inputmode="decimal" autocomplete="off" value="70">
+        <span class="unit" aria-hidden="true">kg</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="iso-daily">Tagesdosis</label>
+      <div class="input-unit">
+        <input class="calc-input" id="iso-daily" name="daily" type="text" inputmode="decimal" autocomplete="off" value="20" aria-describedby="iso-daily-hint">
+        <span class="unit" aria-hidden="true">mg/Tag</span>
+      </div>
+      <span class="field-hint" id="iso-daily-hint">Summe aller Kapseln pro Tag, z.&nbsp;B. 2&nbsp;×&nbsp;10&nbsp;mg = 20&nbsp;mg.</span>
+    </div>
+
+    <fieldset class="field">
+      <legend class="field-label">Kumulative Zieldosis</legend>
+      <div class="segmented">
+        <label><input type="radio" name="target" value="120" checked><span>120&nbsp;mg/kg</span></label>
+        <label><input type="radio" name="target" value="135"><span>135&nbsp;mg/kg</span></label>
+        <label><input type="radio" name="target" value="150"><span>150&nbsp;mg/kg</span></label>
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <label class="field-label" for="iso-taken">Bereits eingenommen <span class="optional">(optional)</span></label>
+      <div class="input-unit">
+        <input class="calc-input" id="iso-taken" name="taken" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="iso-taken-hint">
+        <span class="unit" aria-hidden="true">mg</span>
+      </div>
+      <span class="field-hint" id="iso-taken-hint">Bisherige Gesamtmenge, z.&nbsp;B. 60&nbsp;Tage × 20&nbsp;mg = 1&nbsp;200&nbsp;mg.</span>
+    </div>
+  </form>
+
+  <section class="calc-card calc-result" aria-labelledby="iso-result-heading">
+    <h2 class="sidebar-heading" id="iso-result-heading">Ergebnis</h2>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="result-primary">
+        <span class="result-label" id="iso-duration-label">Voraussichtliche Therapiedauer</span>
+        <span class="result-value"><output id="iso-months">–</output> <small>Monate</small></span>
+        <span class="result-sub"><output id="iso-days">–</output>&nbsp;Tage bei gleichbleibender Dosis</span>
+      </p>
+
+      <div class="meter" aria-hidden="true">
+        <div class="meter-track"><div class="meter-fill" id="iso-meter"></div></div>
+        <div class="meter-scale"><span>0&nbsp;mg</span><span id="iso-meter-max">–</span></div>
+      </div>
+
+      <dl class="result-list">
+        <div><dt>Kumulative Zieldosis</dt><dd><output id="iso-total">–</output>&nbsp;mg</dd></div>
+        <div><dt>Noch einzunehmen</dt><dd><output id="iso-remaining">–</output>&nbsp;mg</dd></div>
+        <div><dt>Tagesdosis pro kg</dt><dd><output id="iso-mgkg">–</output>&nbsp;mg/kg</dd></div>
+        <div><dt>Leitlinienbereich 0,3–0,5&nbsp;mg/kg</dt><dd><output id="iso-range">–</output>&nbsp;mg/Tag</dd></div>
+      </dl>
+
+      <p class="callout" id="iso-rating" hidden></p>
+    </div>
+
+    <details class="formula">
+      <summary>Rechenweg</summary>
+      <p>Zieldosis (mg) = Körpergewicht × Zieldosis pro kg<br>
+      Dauer (Tage) = (Zieldosis − bereits eingenommen) ÷ Tagesdosis<br>
+      Tagesdosis pro kg = Tagesdosis ÷ Körpergewicht</p>
+      <p class="formula-live" id="iso-formula"></p>
+    </details>
+  </section>
+</div>
+
+<div class="content calc-info">
+  <h2>Einordnung</h2>
+  <table>
+    <thead><tr><th>Tagesdosis</th><th>Einordnung</th></tr></thead>
+    <tbody>
+      <tr><td>unter 0,3&nbsp;mg/kg</td><td>Niedrigdosis – häufig bei mittelschwerer Akne, gut verträglich, längere Therapiedauer</td></tr>
+      <tr><td>0,3–0,5&nbsp;mg/kg</td><td>Empfohlener Bereich der S3-Leitlinie für schwere papulopustulöse und mittelschwere noduläre Akne</td></tr>
+      <tr><td>0,5–1,0&nbsp;mg/kg</td><td>Klassische Standarddosis, z.&nbsp;B. bei schwerer nodulärer Akne oder Acne conglobata</td></tr>
+      <tr><td>über 1,0&nbsp;mg/kg</td><td>Oberhalb der üblichen Dosierung – mehr Nebenwirkungen</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Kumulative Dosis:</strong> Eine Gesamtdosis von 120–150&nbsp;mg/kg ist mit einem geringeren Rückfallrisiko verbunden. Bei Niedrigdosis-Schemata ist das Konzept umstritten – oft wird zusätzlich bis einige Wochen nach Abheilung weiterbehandelt.</li>
+    <li><strong>Einnahme:</strong> Isotretinoin mit einer fetthaltigen Mahlzeit einnehmen – das verbessert die Aufnahme deutlich.</li>
+  </ul>
+  <blockquote>
+    <p><strong>Wichtig:</strong> Isotretinoin ist verschreibungspflichtig und stark fruchtschädigend. Für gebärfähige Personen gilt ein Schwangerschaftsverhütungsprogramm mit Schwangerschaftstests vor, während und nach der Therapie. Dosis und Dauer legt immer die behandelnde Hautarztpraxis fest – der Rechner dient nur der Orientierung.</p>
+  </blockquote>
+  <h2>Quellen</h2>
+  <ul>
+    <li>Nast A. et al.: European evidence-based (S3) guideline for the treatment of acne. J Eur Acad Dermatol Venereol 2016; 30(8): 1261–1268.</li>
+    <li>Fachinformationen Isotretinoin-haltiger Arzneimittel sowie Schwangerschaftsverhütungsprogramm (BfArM).</li>
+  </ul>
+</div>
+
+<script src="{{ '/assets/js/rechner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
