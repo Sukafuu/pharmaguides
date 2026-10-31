@@ -5,6 +5,12 @@ layout: default
   <h1 class="large-title">Symptome verstehen, passende Lösungen&nbsp;finden.</h1>
   <p class="intro">Evidenzbasierte Leitfäden zur Selbstmedikation: Finden Sie wirksame Behandlungsmethoden, vergleichen Sie medikamentöse und nicht-medikamentöse Optionen und erkennen Sie verlässlich, wann ein Arztbesuch notwendig ist.</p>
 
+  <a class="cta-button" href="{{ '/guides/' | relative_url }}" aria-label="Alle {{ site.guides.size }} Guides entdecken">
+    <span>Guides entdecken</span>
+    <span class="cta-count">{{ site.guides.size }}</span>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+
   <form class="search" action="{{ '/guides/' | relative_url }}" method="get" role="search">
     {% include search-icon.html %}
     <label class="sr-only" for="home-q">Nach Beschwerden, Symptomen oder Medikamenten suchen</label>
@@ -39,24 +45,3 @@ layout: default
     </div>
   </div>
 </div>
-
-<div class="section-header">
-  <h2 class="section-title">Themen & Problemzonen</h2>
-  <span class="section-hint">Nach Anwendungsbereich filtern</span>
-</div>
-<div class="tokens">{% include all-labels.html %}</div>
-
-<div class="section-header">
-  <h2 class="section-title">Aktuelle Leitfäden</h2>
-  <a class="section-link" href="{{ '/guides/' | relative_url }}">Alle {{ site.guides.size }} Leitfäden anzeigen →</a>
-</div>
-{% assign latest = site.guides | sort: "date" | reverse %}
-<ul class="list">
-  {% for guide in latest limit: 6 %}{% include guide-row.html guide=guide %}{% endfor %}
-</ul>
-<p class="list-footer">
-  <a class="more-link" href="{{ '/guides/' | relative_url }}">
-    <span>Alle {{ site.guides.size }} Leitfäden entdecken</span>
-    <svg viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </a>
-</p>
