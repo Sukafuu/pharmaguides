@@ -1,0 +1,78 @@
+---
+layout: default
+title: Compounds
+description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwendungsweg.
+---
+<div class="page-header">
+  <h1 class="large-title">Compounds</h1>
+  <p class="intro">Wirkstoffe gezielt einordnen: Filtern Sie nach dem medizinischen Einsatzgebiet, der Wirkstoffgruppe oder dem Anwendungsweg. Die Einträge verweisen auf passende Guides und Rechner.</p>
+</div>
+
+<section class="controls-panel" aria-label="Compounds durchsuchen und filtern">
+  <form class="search" role="search" id="compound-search">
+    {% include search-icon.html %}
+    <label class="sr-only" for="compound-query">Compounds durchsuchen</label>
+    <input id="compound-query" type="search" placeholder="Wirkstoff oder Anwendungsgebiet eingeben …" autocomplete="off">
+  </form>
+  <div class="compound-facets">
+    <div class="compound-facet">
+      <h2 class="facet-heading">Anwendungsgebiet</h2>
+      <div class="tokens" role="group" aria-label="Nach Anwendungsgebiet filtern">
+        <button class="token" type="button" data-filter="Dermatologie" aria-pressed="false">Dermatologie</button>
+        <button class="token" type="button" data-filter="Akne" aria-pressed="false">Akne</button>
+        <button class="token" type="button" data-filter="Haarausfall" aria-pressed="false">Haarausfall</button>
+      </div>
+    </div>
+    <div class="compound-facet">
+      <h2 class="facet-heading">Wirkstoffgruppe</h2>
+      <div class="tokens" role="group" aria-label="Nach Wirkstoffgruppe filtern">
+        <button class="token" type="button" data-filter="Retinoid" aria-pressed="false">Retinoid</button>
+        <button class="token" type="button" data-filter="Vasodilatator" aria-pressed="false">Vasodilatator</button>
+      </div>
+    </div>
+    <div class="compound-facet">
+      <h2 class="facet-heading">Anwendungsweg</h2>
+      <div class="tokens" role="group" aria-label="Nach Anwendungsweg filtern">
+        <button class="token" type="button" data-filter="Systemisch" aria-pressed="false">Systemisch</button>
+        <button class="token" type="button" data-filter="Topisch" aria-pressed="false">Topisch</button>
+      </div>
+    </div>
+  </div>
+  <div class="toolbar">
+    <span id="compound-count" aria-live="polite">2 Wirkstoffe</span>
+    <button type="button" class="text-button" id="compound-reset">Filter zurücksetzen</button>
+  </div>
+</section>
+
+<ul class="list" id="compound-list">
+  <li class="row card compound-entry" data-name="Isotretinoin" data-labels="Dermatologie|Akne|Retinoid|Systemisch">
+    <article class="card-inner">
+      <div class="card-body">
+        <h2 class="row-title">Isotretinoin</h2>
+        <p class="row-text">Oral angewendetes Retinoid zur ärztlich begleiteten Behandlung schwerer Akne. Verschreibungspflichtig; besondere Sicherheitsanforderungen, insbesondere zur Schwangerschaftsverhütung.</p>
+      </div>
+      <div class="card-footer">
+        <span class="row-meta"><span class="tag">Dermatologie</span><span class="tag">Akne</span><span class="tag">Retinoid</span><span class="tag">Systemisch</span></span>
+        <a class="card-action" href="{{ '/rechner/isotretinoin/' | relative_url }}"><span class="action-text">Dosisrechner</span><svg class="row-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+  </li>
+  <li class="row card compound-entry" data-name="Minoxidil" data-labels="Dermatologie|Haarausfall|Vasodilatator|Topisch">
+    <article class="card-inner">
+      <div class="card-body">
+        <h2 class="row-title">Minoxidil</h2>
+        <p class="row-text">Topisch angewendeter Wirkstoff bei Haarausfall. Die vorhandenen Inhalte behandeln das Verdünnen einer Lösung; sie sind keine individuelle Therapieempfehlung.</p>
+      </div>
+      <div class="card-footer">
+        <span class="row-meta"><span class="tag">Dermatologie</span><span class="tag">Haarausfall</span><span class="tag">Vasodilatator</span><span class="tag">Topisch</span></span>
+        <a class="card-action" href="{{ '/guides/minoxidil-verduennung/' | relative_url }}"><span class="action-text">Guide lesen</span><svg class="row-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </article>
+  </li>
+</ul>
+<div id="compound-empty" class="empty" hidden>
+  <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <p><strong>Keine Wirkstoffe gefunden</strong>Ändern Sie den Suchbegriff oder entfernen Sie einen Filter.</p>
+  <button type="button" class="text-button" id="compound-empty-reset">Suche und Filter zurücksetzen</button>
+</div>
+<script src="{{ '/assets/js/compounds.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

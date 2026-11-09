@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Isotretinoin-Dosisrechner
-description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezogene Tagesdosis und voraussichtliche Therapiedauer berechnen.
+description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezogene Tagesdosis, Therapiedauer und voraussichtliches Enddatum berechnen.
 ---
 <a class="back" href="{{ '/rechner/' | relative_url }}">
   <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -51,6 +51,12 @@ description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezo
       </div>
       <span class="field-hint" id="iso-taken-hint">Geben Sie die bisherige Anzahl an Einnahmetagen ein. Die Gesamtmenge wird mit der Tagesdosis oben berechnet.</span>
     </div>
+
+    <div class="field">
+      <label class="field-label" for="iso-start-date">Berechnung ab</label>
+      <input class="calc-input" id="iso-start-date" name="startDate" type="date" aria-describedby="iso-start-date-hint">
+      <span class="field-hint" id="iso-start-date-hint">Voreingestellt ist heute. Das Datum der voraussichtlichen Zielerreichung wird ab diesem Tag berechnet.</span>
+    </div>
   </form>
 
   <section class="calc-card calc-result" aria-labelledby="iso-result-heading">
@@ -60,6 +66,7 @@ description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezo
         <span class="result-label" id="iso-duration-label">Voraussichtliche Therapiedauer</span>
         <span class="result-value"><output id="iso-months">–</output> <small>Monate</small></span>
         <span class="result-sub"><output id="iso-days">–</output>&nbsp;Tage bei gleichbleibender Dosis</span>
+        <span class="result-sub">Voraussichtliches Therapieende: <strong><time id="iso-end-date">–</time></strong></span>
       </p>
 
       <div class="meter" aria-hidden="true">

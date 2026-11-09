@@ -21,6 +21,7 @@
         <a href="{{ '/' | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>Start</a>
         <a href="{{ '/guides/' | relative_url }}"{% if page.url == "/guides/" %} aria-current="page"{% endif %}>Guides</a>
         <a href="{{ '/rechner/' | relative_url }}"{% if page.url contains "/rechner/" %} aria-current="page"{% endif %}>Rechner</a>
+        <a href="{{ '/compounds/' | relative_url }}"{% if page.url contains "/compounds/" %} aria-current="page"{% endif %}>Compounds</a>
       </nav>
     </div>
   </header>
@@ -36,6 +37,7 @@
         <a href="{{ '/' | relative_url }}">Start</a>
         <a href="{{ '/guides/' | relative_url }}">Guides</a>
         <a href="{{ '/rechner/' | relative_url }}">Rechner</a>
+        <a href="{{ '/compounds/' | relative_url }}">Compounds</a>
         <a href="#top" class="back-to-top">Nach oben ↑</a>
       </div>
     </div>

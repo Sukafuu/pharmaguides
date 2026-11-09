@@ -18,6 +18,13 @@
 
   const checked = (form, name) => form.querySelector(`input[name="${name}"]:checked`).value;
 
+  const localDateString = (date) => {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+  };
+
   function setText(id, text) {
     document.getElementById(id).textContent = text;
   }
@@ -100,6 +107,8 @@
   /* --- Isotretinoin-Rechner ------------------------------------------ */
   const iso = document.getElementById("iso-calc");
   if (iso) {
+    const startDateInput = iso.elements.startDate;
+    startDateInput.value = localDateString(new Date());
     bind(iso, function () {
       const weight = readNumber(iso.elements.weight);
       const daily = readNumber(iso.elements.daily);
@@ -108,12 +117,17 @@
       const takenDays = takenDaysValue !== null && Number.isInteger(takenDaysValue) ? takenDaysValue : null;
       if (takenDaysValue !== null && takenDays === null) takenDaysInput.setAttribute("aria-invalid", "true");
       const targetPerKg = Number(checked(iso, "target"));
+      const startDate = startDateInput.value ? new Date(`${startDateInput.value}T00:00:00`) : null;
+      const validStartDate = startDate && Number.isFinite(startDate.getTime());
 
-      if (weight === null || daily === null || takenDays === null) {
+      if (weight === null || daily === null || takenDays === null || !validStartDate) {
         ["iso-months", "iso-days", "iso-total", "iso-taken-mg", "iso-remaining", "iso-mgkg", "iso-range", "iso-meter-max"].forEach((id) => setText(id, "–"));
+        const endDateOutput = document.getElementById("iso-end-date");
+        endDateOutput.removeAttribute("datetime");
+        endDateOutput.textContent = "–";
         setText("iso-formula", "");
         setMeter("iso-meter", 0);
-        showCallout("iso-rating", "Bitte Körpergewicht und Tagesdosis größer als 0 sowie bisherige Einnahmetage als ganze Zahl ab 0 eingeben.", true);
+        showCallout("iso-rating", "Bitte Körpergewicht und Tagesdosis größer als 0, bisherige Einnahmetage als ganze Zahl ab 0 und ein gültiges Berechnungsdatum eingeben.", true);
         return;
       }
 
@@ -123,9 +137,14 @@
       const days = Math.ceil(remaining / daily);
       const months = days / 30.44;
       const mgPerKg = daily / weight;
+      const endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + days);
 
       setText("iso-months", fmt(months));
       setText("iso-days", fmt(days, 0));
+      const endDateOutput = document.getElementById("iso-end-date");
+      endDateOutput.dateTime = localDateString(endDate);
+      endDateOutput.textContent = new Intl.DateTimeFormat("de-DE", { dateStyle: "long" }).format(endDate);
       setText("iso-total", fmt(total, 0));
       setText("iso-taken-mg", fmt(taken, 0));
       setText("iso-remaining", fmt(remaining, 0));
