@@ -44,12 +44,12 @@ description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezo
     </fieldset>
 
     <div class="field">
-      <label class="field-label" for="iso-taken">Bereits eingenommen <span class="optional">(optional)</span></label>
+      <label class="field-label" for="iso-taken">Bisherige Einnahmetage <span class="optional">(optional)</span></label>
       <div class="input-unit">
-        <input class="calc-input" id="iso-taken" name="taken" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="iso-taken-hint">
-        <span class="unit" aria-hidden="true">mg</span>
+        <input class="calc-input" id="iso-taken" name="taken" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="iso-taken-hint">
+        <span class="unit" aria-hidden="true">Tage</span>
       </div>
-      <span class="field-hint" id="iso-taken-hint">Bisherige Gesamtmenge, z.&nbsp;B. 60&nbsp;Tage × 20&nbsp;mg = 1&nbsp;200&nbsp;mg.</span>
+      <span class="field-hint" id="iso-taken-hint">Geben Sie die bisherige Anzahl an Einnahmetagen ein. Die Gesamtmenge wird mit der Tagesdosis oben berechnet.</span>
     </div>
   </form>
 
@@ -69,6 +69,7 @@ description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezo
 
       <dl class="result-list">
         <div><dt>Kumulative Zieldosis</dt><dd><output id="iso-total">–</output>&nbsp;mg</dd></div>
+        <div><dt>Bereits eingenommen</dt><dd><output id="iso-taken-mg">–</output>&nbsp;mg</dd></div>
         <div><dt>Noch einzunehmen</dt><dd><output id="iso-remaining">–</output>&nbsp;mg</dd></div>
         <div><dt>Tagesdosis pro kg</dt><dd><output id="iso-mgkg">–</output>&nbsp;mg/kg</dd></div>
         <div><dt>Leitlinienbereich 0,3–0,5&nbsp;mg/kg</dt><dd><output id="iso-range">–</output>&nbsp;mg/Tag</dd></div>

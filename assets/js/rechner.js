@@ -103,18 +103,22 @@
     bind(iso, function () {
       const weight = readNumber(iso.elements.weight);
       const daily = readNumber(iso.elements.daily);
-      const taken = readNumber(iso.elements.taken, { allowZero: true });
+      const takenDaysInput = iso.elements.taken;
+      const takenDaysValue = readNumber(takenDaysInput, { allowZero: true });
+      const takenDays = takenDaysValue !== null && Number.isInteger(takenDaysValue) ? takenDaysValue : null;
+      if (takenDaysValue !== null && takenDays === null) takenDaysInput.setAttribute("aria-invalid", "true");
       const targetPerKg = Number(checked(iso, "target"));
 
-      if (weight === null || daily === null || taken === null) {
-        ["iso-months", "iso-days", "iso-total", "iso-remaining", "iso-mgkg", "iso-range", "iso-meter-max"].forEach((id) => setText(id, "–"));
+      if (weight === null || daily === null || takenDays === null) {
+        ["iso-months", "iso-days", "iso-total", "iso-taken-mg", "iso-remaining", "iso-mgkg", "iso-range", "iso-meter-max"].forEach((id) => setText(id, "–"));
         setText("iso-formula", "");
         setMeter("iso-meter", 0);
-        showCallout("iso-rating", "Bitte Körpergewicht und Tagesdosis mit einer Zahl größer als 0 ausfüllen.", true);
+        showCallout("iso-rating", "Bitte Körpergewicht und Tagesdosis größer als 0 sowie bisherige Einnahmetage als ganze Zahl ab 0 eingeben.", true);
         return;
       }
 
       const total = weight * targetPerKg;
+      const taken = takenDays * daily;
       const remaining = Math.max(total - taken, 0);
       const days = Math.ceil(remaining / daily);
       const months = days / 30.44;
@@ -123,15 +127,17 @@
       setText("iso-months", fmt(months));
       setText("iso-days", fmt(days, 0));
       setText("iso-total", fmt(total, 0));
+      setText("iso-taken-mg", fmt(taken, 0));
       setText("iso-remaining", fmt(remaining, 0));
       setText("iso-mgkg", fmt(mgPerKg, 2));
       setText("iso-range", `${fmt(weight * 0.3, 0)}–${fmt(weight * 0.5, 0)}`);
       setText("iso-meter-max", `${fmt(total, 0)} mg`);
-      setText("iso-duration-label", taken > 0 ? "Verbleibende Therapiedauer" : "Voraussichtliche Therapiedauer");
+      setText("iso-duration-label", takenDays > 0 ? "Verbleibende Therapiedauer" : "Voraussichtliche Therapiedauer");
       setMeter("iso-meter", taken / total);
       setText(
         "iso-formula",
         `${fmt(weight)} kg × ${targetPerKg} mg/kg = ${fmt(total, 0)} mg · ` +
+        `${fmt(takenDays, 0)} Tage × ${fmt(daily)} mg/Tag = ${fmt(taken, 0)} mg eingenommen · ` +
         `(${fmt(total, 0)} mg − ${fmt(taken, 0)} mg) ÷ ${fmt(daily)} mg/Tag = ${fmt(days, 0)} Tage · ` +
         `${fmt(daily)} mg ÷ ${fmt(weight)} kg = ${fmt(mgPerKg, 2)} mg/kg`
       );
