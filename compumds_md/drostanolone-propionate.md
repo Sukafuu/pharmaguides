@@ -1,0 +1,10 @@
+---
+title: Drostanolone Propionate (Masteron P)
+description: Kurz wirksames DHT-Derivat für Muskelhärte, ZNS-Kraft und anti-östrogene Eigenschaften.
+date: 2026-10-30
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+---
+
+# Drostanolone Propionate (Masteron P)
+
+Drostanolone Propionate wird alle 1–2 Tage **intramuskulär** injiziert und wirkt **systemisch** stark androgen, senkt SHBG und sorgt ohne jede Wassereinlagerung für eine trockene Optik.

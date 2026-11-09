@@ -1,0 +1,10 @@
+---
+title: N-Acetyl Epitalon Amidate
+description: Modifizierte, stabilisierte Form des Peptids Epitalon mit erhöhter Bioverfügbarkeit.
+date: 2026-10-30
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Anti-Aging]
+---
+
+# N-Acetyl Epitalon Amidate
+
+N-Acetyl Epitalon Amidate wird **subkutan** oder **intranasal** verabreicht und wirkt **systemisch** auf zellulärer Ebene, wobei Acetylierung und Amidierung das Peptid vor schnellem Abbau schützen und die Telomerase-Aktivierung unterstützen.

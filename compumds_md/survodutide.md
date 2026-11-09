@@ -1,0 +1,10 @@
+---
+title: Survodutide
+description: Dualer Glucagon/GLP-1-Rezeptor-Agonist zur Behandlung von Adipositas und Fettleber.
+date: 2026-10-30
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
+---
+
+# Survodutide
+
+Survodutide wird einmal wöchentlich **subkutan** injiziert und wirkt **systemisch**, indem es über GLP-1-Rezeptoren den Appetit zügelt und über Glucagon-Rezeptoren den direkten Fettabbau in der Leber und den Energieverbrauch erhöht.

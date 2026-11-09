@@ -1,0 +1,10 @@
+---
+title: 5-Amino-1MQ
+description: Kleinmolekularer NNMT-Inhibitor zur Steigerung des zellulären NAD+-Spiegels und Fettstoffwechsels.
+date: 2026-10-30
+labels: [Systemisch, Oral, Subkutan, Stoffwechsel]
+---
+
+# 5-Amino-1MQ
+
+5-Amino-1MQ wirkt **systemisch** (meist **oral** als Kapsel/Tablette oder **subkutan**), indem es das Enzym Nicotinamid-N-Methyltransferase (NNMT) in Fett- und Muskelzellen hemmt und so den Grundumsatz erhöht.

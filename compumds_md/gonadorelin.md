@@ -1,0 +1,10 @@
+---
+title: Gonadorelin (GnRH)
+description: Synthetisches Gonadotropin-Releasing-Hormon zur Stimulation von LH und FSH.
+date: 2026-10-30
+labels: [Systemisch, Subkutan, Peptid, Hormonachse]
+---
+
+# Gonadorelin (GnRH)
+
+Gonadorelin wird **subkutan** injiziert und wirkt **systemisch** auf die Hypophyse, um bei pulsatiler Gabe die Ausschüttung von LH und FSH und damit die körpereigene Testosteronproduktion und Fruchtbarkeit anzuregen.

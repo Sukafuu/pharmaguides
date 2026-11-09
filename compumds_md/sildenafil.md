@@ -1,0 +1,10 @@
+---
+title: Sildenafil (Viagra)
+description: Kurz wirksamer PDE-5-Hemmer zur Förderung der erektilen Funktion und Durchblutung.
+date: 2026-10-30
+labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung]
+---
+
+# Sildenafil (Viagra)
+
+Sildenafil wird **oral** eingenommen und wirkt **systemisch** auf die glatte Gefäßmuskulatur (insbesondere im Schwellkörper und der Lunge), indem es das Enzym PDE-5 hemmt und so über erhöhtes cGMP die Gefäße für ca. 4–6 Stunden weitet.

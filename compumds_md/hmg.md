@@ -1,0 +1,10 @@
+---
+title: HMG (Human Menopausal Gonadotropin)
+description: Hormonpräparat mit FSH- und LH-Aktivität zur Stimulation der Keimdrüsen.
+date: 2026-10-30
+labels: [Systemisch, Subkutan, Intramuskulär, Hormonachse]
+---
+
+# HMG (Human Menopausal Gonadotropin)
+
+HMG wird **subkutan** oder **intramuskulär** injiziert und wirkt **systemisch** direkt auf die Hoden bzw. Eierstöcke, um die Spermatogenese (durch den FSH-Anteil) sowie die Steroidhormonproduktion anzuregen.
