@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Oral, Peptid, Atemwege]
 # Bronchogen
 
 Bronchogen wirkt **systemisch** (nach **subkutaner** oder **oraler** Verabreichung) als gewebe-spezifischer Bioregulator auf die Epithelzellen der Bronchien und Lunge zur Förderung der Schleimhautregeneration.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Bronchogen wirkt **systemisch** (nach **subkutaner** oder **oraler** Verabreichung) als gewebe-spezifischer Bioregulator auf die Epithelzellen der Bronchien und Lunge zur Förderung der Schleimhautregeneration.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Atemwege
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

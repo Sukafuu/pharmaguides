@@ -8,3 +8,16 @@ labels: [Systemisch, Oral, ZNS, Libido]
 # Dapoxetine
 
 Dapoxetine wird bei Bedarf 1–3 Stunden vorab **oral** eingenommen und wirkt **systemisch** im zentralen Nervensystem durch einen schnellen Serotonin-Anstieg, der den Ejakulationsreflex hinauszögert.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Dapoxetine wird bei Bedarf 1–3 Stunden vorab **oral** eingenommen und wirkt **systemisch** im zentralen Nervensystem durch einen schnellen Serotonin-Anstieg, der den Ejakulationsreflex hinauszögert.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): ZNS, Libido
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

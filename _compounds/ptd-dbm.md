@@ -8,3 +8,16 @@ labels: [Topisch, Lokal, Peptid, Haut & Haare]
 # PTD-DBM
 
 PTD-DBM wird **topisch** auf die Kopfhaut aufgetragen und wirkt **lokal** an den Haarfollikeln, indem es die Interaktion von CXXC5 und Dishevelled blockiert und so die Neubildung von Haarfollikeln anregt.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: PTD-DBM wird **topisch** auf die Kopfhaut aufgetragen und wirkt **lokal** an den Haarfollikeln, indem es die Interaktion von CXXC5 und Dishevelled blockiert und so die Neubildung von Haarfollikeln anregt.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

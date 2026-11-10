@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, Subkutan, Vitamine]
 # Vitamin B12 (Cobalamin)
 
 Vitamin B12 wird **intramuskulär** oder **subkutan** injiziert und wirkt **systemisch** als essentieller Cofaktor für die DNA-Synthese, die Bildung roter Blutkörperchen und die Myelinscheiden der Nerven.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Vitamin B12 wird **intramuskulär** oder **subkutan** injiziert und wirkt **systemisch** als essentieller Cofaktor für die DNA-Synthese, die Bildung roter Blutkörperchen und die Myelinscheiden der Nerven.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nicht spezifiziert.
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

@@ -8,3 +8,16 @@ labels: [Systemisch, Oral, SARM, Muskelaufbau]
 # OTR-AC (MK-2866 Ester)
 
 OTR-AC wird **oral** eingenommen und wirkt **systemisch** als veresterter SARM mit deutlich verlängerter Halbwertszeit an den Androgenrezeptoren von Muskeln und Knochen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: OTR-AC wird **oral** eingenommen und wirkt **systemisch** als veresterter SARM mit deutlich verlängerter Halbwertszeit an den Androgenrezeptoren von Muskeln und Knochen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

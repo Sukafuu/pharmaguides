@@ -8,3 +8,16 @@ labels: [Systemisch, Oral, AAS, Muskelaufbau]
 # Methylstenbolone (M-Sten)
 
 Methylstenbolone wird **oral** eingenommen und wirkt **systemisch** stark anabol am Androgenrezeptor für rasche Masse- und Kraftzuwächse ohne östrogenbedingte Wassereinlagerung.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Methylstenbolone wird **oral** eingenommen und wirkt **systemisch** stark anabol am Androgenrezeptor für rasche Masse- und Kraftzuwächse ohne östrogenbedingte Wassereinlagerung.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

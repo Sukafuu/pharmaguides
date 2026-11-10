@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Oral, Peptid, Atemwege]
 # Chonluten
 
 Chonluten wirkt **systemisch** (**subkutan** oder **oral**), indem es die Genexpression und zelluläre Erneuerung in den Epithelzellen der Bronchien sowie der Magenschleimhaut reguliert.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Chonluten wirkt **systemisch** (**subkutan** oder **oral**), indem es die Genexpression und zelluläre Erneuerung in den Epithelzellen der Bronchien sowie der Magenschleimhaut reguliert.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Atemwege
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

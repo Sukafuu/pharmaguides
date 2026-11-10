@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Oral, Intranasal, Peptid, Nootropikum]
 # Pinealon
 
 Pinealon wirkt **systemisch** (sowohl nach **subkutaner**, **intranasaler** als auch **oraler** Gabe) direkt im Zellkern von Neuronen, wo es oxidativen Stress reduziert und kognitive Funktionen unterstützt.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Pinealon wirkt **systemisch** (sowohl nach **subkutaner**, **intranasaler** als auch **oraler** Gabe) direkt im Zellkern von Neuronen, wo es oxidativen Stress reduziert und kognitive Funktionen unterstützt.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

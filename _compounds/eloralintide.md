@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
 # Eloralintide
 
 Eloralintide wird **subkutan** injiziert und wirkt **systemisch** über zentrale Amylin-Rezeptoren zur Förderung des Sättigungsgefühls und Unterstützung der Gewichtsabnahme.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Eloralintide wird **subkutan** injiziert und wirkt **systemisch** über zentrale Amylin-Rezeptoren zur Förderung des Sättigungsgefühls und Unterstützung der Gewichtsabnahme.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

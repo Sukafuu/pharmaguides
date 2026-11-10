@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, AAS, Hormonachse]
 # Testosterone Isocaproate
 
 Testosterone Isocaproate wird **intramuskulär** injiziert und wirkt nach der enzymatischen Abspaltung des Esters **systemisch** im gesamten Körper.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Testosterone Isocaproate wird **intramuskulär** injiziert und wirkt nach der enzymatischen Abspaltung des Esters **systemisch** im gesamten Körper.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Hormonachse]
 # Kisspeptin-10
 
 Kisspeptin-10 wird **subkutan** injiziert und wirkt **systemisch** im Hypothalamus, wo es als übergeordneter Signalgeber die Freisetzung von GnRH und folglich LH, FSH und Testosteron anstößt.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Kisspeptin-10 wird **subkutan** injiziert und wirkt **systemisch** im Hypothalamus, wo es als übergeordneter Signalgeber die Freisetzung von GnRH und folglich LH, FSH und Testosteron anstößt.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

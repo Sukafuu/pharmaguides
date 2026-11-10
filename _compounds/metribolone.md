@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, Oral, AAS, Muskelaufbau]
 # Metribolone (Methyltrienolone / M3)
 
 Metribolone wird in Mikrogramm-Dosierungen **intramuskulär** injiziert oder **oral** eingenommen und wirkt **systemisch** durch eine extrem feste Bindung an den Androgenrezeptor, weist jedoch eine sehr hohe Lebertoxizität auf.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Metribolone wird in Mikrogramm-Dosierungen **intramuskulär** injiziert oder **oral** eingenommen und wirkt **systemisch** durch eine extrem feste Bindung an den Androgenrezeptor, weist jedoch eine sehr hohe Lebertoxizität auf.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse]
 # Testosterone Enanthate
 
 Testosterone Enanthate wird **intramuskulär** oder **subkutan** injiziert und gibt über mehrere Tage hinweg gleichmäßig bioidentisches Testosteron in den Blutkreislauf ab, wo es **systemisch** anabol und androgen wirkt.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Testosterone Enanthate wird **intramuskulär** oder **subkutan** injiziert und gibt über mehrere Tage hinweg gleichmäßig bioidentisches Testosteron in den Blutkreislauf ab, wo es **systemisch** anabol und androgen wirkt.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

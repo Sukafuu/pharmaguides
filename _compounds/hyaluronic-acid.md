@@ -8,3 +8,16 @@ labels: [Lokal, Topisch, Intraartikulär, Haut & Gelenke]
 # Hyaluronic Acid (Hyaluronsäure)
 
 Hyaluronsäure wirkt **lokal** – entweder **topisch** auf der Haut zur Feuchtigkeitsbindung, als subdermale Injektion (Filler) zur Gewebeunterpolsterung oder **intraartikulär** als Schmiermittel direkt im Gelenkspalt.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Hyaluronsäure wirkt **lokal** – entweder **topisch** auf der Haut zur Feuchtigkeitsbindung, als subdermale Injektion (Filler) zur Gewebeunterpolsterung oder **intraartikulär** als Schmiermittel direkt im Gelenkspalt.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Gelenke
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

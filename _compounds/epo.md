@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Intravenös, Peptid, Blutbildung]
 # EPO (Erythropoetin)
 
 EPO wird **subkutan** oder **intravenös** injiziert und wirkt **systemisch** auf die Vorläuferzellen im Knochenmark, um die Erythropoese (Bildung von Erythrozyten) und damit die Sauerstofftransportkapazität des Blutes zu steigern.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: EPO wird **subkutan** oder **intravenös** injiziert und wirkt **systemisch** auf die Vorläuferzellen im Knochenmark, um die Erythropoese (Bildung von Erythrozyten) und damit die Sauerstofftransportkapazität des Blutes zu steigern.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Blutbildung
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

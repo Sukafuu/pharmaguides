@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Immunsystem]
 # Thymosin Alpha-1
 
 Thymosin Alpha-1 wird **subkutan** injiziert und wirkt **systemisch** als starker Modulator des Immunsystems, indem es dendritische Zellen und T-Zellen aktiviert, um virale, bakterielle oder chronische Belastungen zu bekämpfen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Thymosin Alpha-1 wird **subkutan** injiziert und wirkt **systemisch** als starker Modulator des Immunsystems, indem es dendritische Zellen und T-Zellen aktiviert, um virale, bakterielle oder chronische Belastungen zu bekämpfen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

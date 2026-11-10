@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
 # Drostanolone Enanthate (Masteron E)
 
 Drostanolone Enanthate wird **intramuskulär** injiziert und wirkt über mehrere Tage hinweg **systemisch** exakt wie Masteron Propionat (androgen, SHBG-senkend, nicht-aromatisierend).
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Drostanolone Enanthate wird **intramuskulär** injiziert und wirkt über mehrere Tage hinweg **systemisch** exakt wie Masteron Propionat (androgen, SHBG-senkend, nicht-aromatisierend).
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

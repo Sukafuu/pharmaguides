@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Muskelaufbau]
 # PEG-MGF (Pegylierter Mechano Growth Factor)
 
 PEG-MGF wird **subkutan** oder **intramuskulär** injiziert und wirkt dank der Polyethylenglykol-Bindung tagelang **systemisch** im gesamten Körper, um Muskel-Satellitenzellen zur Regeneration und zum Wachstum anzuregen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: PEG-MGF wird **subkutan** oder **intramuskulär** injiziert und wirkt dank der Polyethylenglykol-Bindung tagelang **systemisch** im gesamten Körper, um Muskel-Satellitenzellen zur Regeneration und zum Wachstum anzuregen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

@@ -8,3 +8,16 @@ labels: [Topisch, Lokal, Peptid, Haut & Haare]
 # Matrixyl (Palmitoyl Pentapeptide-4)
 
 Matrixyl wird **topisch** in Cremes oder Seren aufgetragen und wirkt **lokal** in der Dermis, wo es Fibroblasten dazu anregt, neues Kollagen und Hyaluronsäure zur Faltenreduktion zu bilden.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Matrixyl wird **topisch** in Cremes oder Seren aufgetragen und wirkt **lokal** in der Dermis, wo es Fibroblasten dazu anregt, neues Kollagen und Hyaluronsäure zur Faltenreduktion zu bilden.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

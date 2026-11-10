@@ -8,3 +8,16 @@ labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum]
 # N-Acetyl Semax Amidate
 
 N-Acetyl Semax Amidate wird **intranasal** oder **subkutan** appliziert und wirkt **systemisch** im zentralen Nervensystem mit einer längeren Wirkdauer als klassisches Semax zur Steigerung der geistigen Leistungsfähigkeit.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: N-Acetyl Semax Amidate wird **intranasal** oder **subkutan** appliziert und wirkt **systemisch** im zentralen Nervensystem mit einer längeren Wirkdauer als klassisches Semax zur Steigerung der geistigen Leistungsfähigkeit.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

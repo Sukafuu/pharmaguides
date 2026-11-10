@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse]
 # Triptorelin
 
 Triptorelin wird **subkutan** oder **intramuskulär** injiziert und wirkt **systemisch** auf die Hypophyse: Eine einmalige Mikrodosis löst einen starken LH/FSH-Schub aus, während hohe oder wiederholte Dosen die Achse komplett herunterregulieren.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Triptorelin wird **subkutan** oder **intramuskulär** injiziert und wirkt **systemisch** auf die Hypophyse: Eine einmalige Mikrodosis löst einen starken LH/FSH-Schub aus, während hohe oder wiederholte Dosen die Achse komplett herunterregulieren.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

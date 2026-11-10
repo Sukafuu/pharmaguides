@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
 # HGH Fragment 176-191
 
 HGH Fragment 176-191 wird **subkutan** injiziert und wirkt **systemisch** auf das Fettgewebe, indem es die Lipolyse fördert und die Neubildung von Fett hemmt, ohne an den klassischen GH-Rezeptor für Wachstum zu binden.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: HGH Fragment 176-191 wird **subkutan** injiziert und wirkt **systemisch** auf das Fettgewebe, indem es die Lipolyse fördert und die Neubildung von Fett hemmt, ohne an den klassischen GH-Rezeptor für Wachstum zu binden.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

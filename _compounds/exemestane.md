@@ -8,3 +8,16 @@ labels: [Systemisch, Oral, Aromatasehemmer, Hormonachse]
 # Exemestane (Aromasin)
 
 Exemestane wird **oral** eingenommen und wirkt **systemisch**, indem es dauerhaft (irreversibel) an das Aromatase-Enzym bindet und es deaktiviert, was einen Östrogen-Rebound nach dem Absetzen verhindert.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Exemestane wird **oral** eingenommen und wirkt **systemisch**, indem es dauerhaft (irreversibel) an das Aromatase-Enzym bindet und es deaktiviert, was einen Östrogen-Rebound nach dem Absetzen verhindert.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Aromatasehemmer, Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

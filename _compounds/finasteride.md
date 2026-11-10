@@ -8,3 +8,16 @@ labels: [Systemisch, Topisch, Oral, Haut & Haare, Hormonachse]
 # Finasteride
 
 Finasteride wird meist **oral** eingenommen (oder **topisch** auf der Kopfhaut angewendet) und wirkt **systemisch** bzw. lokal, indem es die Umwandlung von Testosteron in Dihydrotestosteron (DHT) blockiert.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Finasteride wird meist **oral** eingenommen (oder **topisch** auf der Kopfhaut angewendet) und wirkt **systemisch** bzw. lokal, indem es die Umwandlung von Testosteron in Dihydrotestosteron (DHT) blockiert.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

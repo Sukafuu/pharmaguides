@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Hormonachse]
 # Gonadorelin (GnRH)
 
 Gonadorelin wird **subkutan** injiziert und wirkt **systemisch** auf die Hypophyse, um bei pulsatiler Gabe die Ausschüttung von LH und FSH und damit die körpereigene Testosteronproduktion und Fruchtbarkeit anzuregen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Gonadorelin wird **subkutan** injiziert und wirkt **systemisch** auf die Hypophyse, um bei pulsatiler Gabe die Ausschüttung von LH und FSH und damit die körpereigene Testosteronproduktion und Fruchtbarkeit anzuregen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
