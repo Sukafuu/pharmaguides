@@ -65,3 +65,5 @@ GitHub Pages kann HTML-Dateien nicht vor direkten Requests schützen. Für den W
 4. `ACCESS_DATA_FILE` auf einen persistenten, nur für den Server lesbaren Speicher zeigen lassen.
 
 Der Proxy speichert nur gesalzene scrypt-Hashes, verwendet HttpOnly-Sitzungscookies und prüft jede HTML-/Asset-Anfrage serverseitig. Ohne gültige Sitzung wird der Inhalt nicht vom Origin abgerufen.
+
+Wird die Seite weiterhin direkt über GitHub Pages geöffnet, verwendet das Admin-Panel automatisch einen Browser-Fallback. Dieser verhindert die normale Navigation ohne Passwort und behebt den API-Fehler, kann aber wegen der statischen Auslieferung keine direkten Downloads oder Requests absichern. Dafür ist der oben beschriebene Proxy zwingend erforderlich.

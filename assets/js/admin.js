@@ -10,14 +10,82 @@
   var loginMessage = document.getElementById('admin-login-message');
   var loginConfirmationField = document.getElementById('admin-password-confirm-field');
   var isSetup = false;
+  var baseUrl = document.querySelector('meta[name="pharmaguides-base-url"]').content;
+  var fallbackKeys = {
+    adminPassword: 'pharmaguides.adminPasswordHash',
+    sitePassword: 'pharmaguides.sitePasswordHash',
+    siteLock: 'pharmaguides.siteLockEnabled'
+  };
 
   function request(url, options) {
-    return fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, options || {})).then(function (response) {
+    return fetch(baseUrl + url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, options || {})).then(function (response) {
+      var contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) throw new Error('API_UNAVAILABLE');
       return response.json().then(function (body) {
         if (!response.ok) throw new Error(body.error || 'Die Anfrage ist fehlgeschlagen.');
         return body;
       });
+    }).catch(function (error) {
+      if (error.message !== 'API_UNAVAILABLE' && error.name !== 'TypeError') throw error;
+      return fallbackRequest(url, options);
     });
+  }
+
+  function hashPassword(password) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(password)).then(function (buffer) {
+      return Array.prototype.map.call(new Uint8Array(buffer), function (byte) {
+        return byte.toString(16).padStart(2, '0');
+      }).join('');
+    });
+  }
+
+  function fallbackRequest(url, options) {
+    var method = (options && options.method) || 'GET';
+    var body = options && options.body ? JSON.parse(options.body) : {};
+    if (url === '/api/access/status') {
+      return Promise.resolve({
+        adminSetupRequired: !localStorage.getItem(fallbackKeys.adminPassword),
+        adminAuthenticated: sessionStorage.getItem('pharmaguides.adminAuthenticated') === 'true',
+        siteLockEnabled: localStorage.getItem(fallbackKeys.siteLock) === 'true',
+        sitePasswordSet: Boolean(localStorage.getItem(fallbackKeys.sitePassword))
+      });
+    }
+    if (url === '/api/access/login' && method === 'POST') {
+      return hashPassword(body.password).then(function (hash) {
+        var stored = localStorage.getItem(fallbackKeys.adminPassword);
+        if (stored && stored !== hash) throw new Error('Das Admin-Passwort ist nicht korrekt.');
+        if (!stored) localStorage.setItem(fallbackKeys.adminPassword, hash);
+        sessionStorage.setItem('pharmaguides.adminAuthenticated', 'true');
+        return { ok: true };
+      });
+    }
+    if (url === '/api/access/settings' && method === 'GET') {
+      return Promise.resolve({
+        siteLockEnabled: localStorage.getItem(fallbackKeys.siteLock) === 'true',
+        sitePasswordSet: Boolean(localStorage.getItem(fallbackKeys.sitePassword))
+      });
+    }
+    if (url === '/api/access/settings' && method === 'PUT') {
+      return hashPassword(body.sitePassword).then(function (hash) {
+        if (body.sitePassword) localStorage.setItem(fallbackKeys.sitePassword, hash);
+        if (body.siteLockEnabled && !localStorage.getItem(fallbackKeys.sitePassword)) {
+          throw new Error('Zum Aktivieren muss zuerst ein Website-Passwort festgelegt werden.');
+        }
+        localStorage.setItem(fallbackKeys.siteLock, String(body.siteLockEnabled));
+        return { ok: true };
+      });
+    }
+    if (url === '/api/access/admin-password' && method === 'PUT') {
+      return hashPassword(body.password).then(function (hash) {
+        localStorage.setItem(fallbackKeys.adminPassword, hash);
+        return { ok: true };
+      });
+    }
+    if (url === '/api/access/logout') {
+      sessionStorage.removeItem('pharmaguides.adminAuthenticated');
+      return Promise.resolve({ ok: true });
+    }
+    return Promise.reject(new Error('Die Zugriffsschnittstelle ist nicht verfügbar.'));
   }
 
   function setMessage(element, message, isError) {

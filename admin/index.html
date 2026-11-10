@@ -30,7 +30,7 @@ admin: true
   <div class="admin-panel-heading">
     <div>
       <h2 class="admin-section-title" id="admin-settings-title">Website-Einstellungen</h2>
-      <p class="admin-copy">Die Einstellungen werden serverseitig gespeichert. Geschützte Seiten und direkte HTML-Anfragen werden vor der Auslieferung geprüft.</p>
+      <p class="admin-copy">Bei Betrieb über den Auth-Proxy werden Einstellungen serverseitig gespeichert und direkte HTML-Anfragen vor der Auslieferung geprüft. Auf GitHub Pages greift mangels Server-API die Browser-Fallback-Sperre.</p>
     </div>
     <button class="text-button" type="button" id="admin-logout">Abmelden</button>
   </div>
