@@ -8,3 +8,16 @@ labels: [Systemisch, Intranasal, Subkutan, Peptid, Entzündungshemmung]
 # VIP (Vasoactive Intestinal Peptide)
 
 VIP wird meist **intranasal** oder **subkutan** verabreicht und wirkt **systemisch**, indem es glatte Muskulatur entspannt (Gefäße, Atemwege) und überschießende Entzündungsreaktionen des Immunsystems reguliert.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: VIP wird meist **intranasal** oder **subkutan** verabreicht und wirkt **systemisch**, indem es glatte Muskulatur entspannt (Gefäße, Atemwege) und überschießende Entzündungsreaktionen des Immunsystems reguliert.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Entzündungshemmung
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

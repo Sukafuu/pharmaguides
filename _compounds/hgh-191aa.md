@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse]
 # HGH 191AA (Somatropin)
 
 Somatropin (HGH) wird **subkutan** oder **intramuskulär** injiziert und wirkt **systemisch** auf den gesamten Stoffwechsel, indem es das Zellwachstum, die Regeneration, die Lipolyse und die Bildung von IGF-1 in der Leber stimuliert.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Somatropin (HGH) wird **subkutan** oder **intramuskulär** injiziert und wirkt **systemisch** auf den gesamten Stoffwechsel, indem es das Zellwachstum, die Regeneration, die Lipolyse und die Bildung von IGF-1 in der Leber stimuliert.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

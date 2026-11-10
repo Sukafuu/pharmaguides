@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Hormonachse]
 # Hexarelin
 
 Hexarelin wird **subkutan** verabreicht und wirkt **systemisch** über den Ghrelin-Rezeptor an der Hypophyse, um eine starke Wachstumshormon-Freisetzung zu bewirken, führt jedoch bei Dauergebrauch schneller zu einer Rezeptor-Desensibilisierung.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Hexarelin wird **subkutan** verabreicht und wirkt **systemisch** über den Ghrelin-Rezeptor an der Hypophyse, um eine starke Wachstumshormon-Freisetzung zu bewirken, führt jedoch bei Dauergebrauch schneller zu einer Rezeptor-Desensibilisierung.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

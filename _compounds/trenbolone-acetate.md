@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
 # Trenbolone Acetate
 
 Trenbolone Acetate wird alle 1–2 Tage **intramuskulär** injiziert und wirkt **systemisch** mit sehr hoher Bindungsaffinität am Androgen- und Progesteronrezeptor sowie durch eine starke Senkung kataboler Glukokortikoide.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Trenbolone Acetate wird alle 1–2 Tage **intramuskulär** injiziert und wirkt **systemisch** mit sehr hoher Bindungsaffinität am Androgen- und Progesteronrezeptor sowie durch eine starke Senkung kataboler Glukokortikoide.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

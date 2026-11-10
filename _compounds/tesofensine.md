@@ -8,3 +8,16 @@ labels: [Systemisch, Oral, Stoffwechsel, ZNS]
 # Tesofensine
 
 Tesofensine wird **oral** eingenommen und wirkt **systemisch** im zentralen Nervensystem durch die Wiederaufnahmehemmung von Dopamin, Noradrenalin und Serotonin, was das Hungergefühl stark dämpft und den Grundumsatz erhöht.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Tesofensine wird **oral** eingenommen und wirkt **systemisch** im zentralen Nervensystem durch die Wiederaufnahmehemmung von Dopamin, Noradrenalin und Serotonin, was das Hungergefühl stark dämpft und den Grundumsatz erhöht.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, ZNS
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

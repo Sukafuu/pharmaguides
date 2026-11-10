@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
 # Liraglutide
 
 Liraglutide wird einmal täglich **subkutan** injiziert und wirkt **systemisch** über den GLP-1-Rezeptor, um das Sättigungsgefühl zu erhöhen und die glukoseabhängige Insulinausschüttung zu verbessern.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Liraglutide wird einmal täglich **subkutan** injiziert und wirkt **systemisch** über den GLP-1-Rezeptor, um das Sättigungsgefühl zu erhöhen und die glukoseabhängige Insulinausschüttung zu verbessern.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

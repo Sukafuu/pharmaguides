@@ -8,3 +8,16 @@ labels: [Topisch, Systemisch, Subkutan, Peptid, Regeneration]
 # GHK-Cu (Kupferpeptid)
 
 GHK-Cu wirkt bei äußerlicher Anwendung **topisch** und **lokal** auf die Kollagensynthese der Haut, kann aber auch **subkutan** injiziert werden, um **systemisch** Gewebeheilung und Entzündungshemmung zu unterstützen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: GHK-Cu wirkt bei äußerlicher Anwendung **topisch** und **lokal** auf die Kollagensynthese der Haut, kann aber auch **subkutan** injiziert werden, um **systemisch** Gewebeheilung und Entzündungshemmung zu unterstützen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Regeneration
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

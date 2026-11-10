@@ -8,3 +8,16 @@ labels: [Systemisch, Oral, Stoffwechsel]
 # SLU-PP-332
 
 SLU-PP-332 wirkt nach **oraler** Einnahme **systemisch** als Trainings-Mimetikum, indem es über ERR-Rezeptoren die mitochondriale Funktion, die Ausdauerleistung und die Fettverbrennung in der Skelettmuskulatur steigert.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: SLU-PP-332 wirkt nach **oraler** Einnahme **systemisch** als Trainings-Mimetikum, indem es über ERR-Rezeptoren die mitochondriale Funktion, die Ausdauerleistung und die Fettverbrennung in der Skelettmuskulatur steigert.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

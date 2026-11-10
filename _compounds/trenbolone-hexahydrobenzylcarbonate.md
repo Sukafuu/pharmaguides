@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
 # Trenbolone Hexahydrobenzylcarbonate (Parabolan / Tren Hex)
 
 Trenbolone Hex (Parabolan) wird **intramuskulär** injiziert und wirkt über einen langen Zeitraum **systemisch** stark anabol und muskelhärtend.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Trenbolone Hex (Parabolan) wird **intramuskulär** injiziert und wirkt über einen langen Zeitraum **systemisch** stark anabol und muskelhärtend.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

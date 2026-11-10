@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
 # MOTS-c
 
 MOTS-c wird **subkutan** injiziert und wirkt **systemisch** auf die Skelettmuskulatur und Mitochondrien, indem es den AMPK-Signalweg aktiviert, die Insulinsensitivität verbessert und die körperliche Ausdauer unterstützt.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: MOTS-c wird **subkutan** injiziert und wirkt **systemisch** auf die Skelettmuskulatur und Mitochondrien, indem es den AMPK-Signalweg aktiviert, die Insulinsensitivität verbessert und die körperliche Ausdauer unterstützt.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

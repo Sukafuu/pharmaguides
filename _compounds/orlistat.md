@@ -8,3 +8,16 @@ labels: [Lokal, Oral, Stoffwechsel]
 # Orlistat
 
 Orlistat wird zu den Mahlzeiten **oral** eingenommen und wirkt rein **lokal** im Lumen von Magen und Dünndarm, wo es fettspaltende Enzyme (Lipasen) blockiert, sodass ca. 30 % der Nahrungsfette unverdaut ausgeschieden werden.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Orlistat wird zu den Mahlzeiten **oral** eingenommen und wirkt rein **lokal** im Lumen von Magen und Dünndarm, wo es fettspaltende Enzyme (Lipasen) blockiert, sodass ca. 30 % der Nahrungsfette unverdaut ausgeschieden werden.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

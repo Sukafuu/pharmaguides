@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Hormonachse]
 # GHRP-6 Acetate
 
 GHRP-6 wird **subkutan** verabreicht und wirkt **systemisch** als Ghrelin-Mimetikum, das neben einem deutlichen Wachstumshormon-Ausstoß auch ein starkes Hungergefühl über zentrale Rezeptoren auslöst.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: GHRP-6 wird **subkutan** verabreicht und wirkt **systemisch** als Ghrelin-Mimetikum, das neben einem deutlichen Wachstumshormon-Ausstoß auch ein starkes Hungergefühl über zentrale Rezeptoren auslöst.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

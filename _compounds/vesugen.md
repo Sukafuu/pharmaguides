@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Oral, Peptid, Herz-Kreislauf]
 # Vesugen
 
 Vesugen wirkt **systemisch** (**subkutan** oder **oral**) auf die Endothelzellen der Blutgefäße und Kapillaren, um deren Elastizität und die lokale Mikrozirkulation im Körper zu unterstützen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Vesugen wirkt **systemisch** (**subkutan** oder **oral**) auf die Endothelzellen der Blutgefäße und Kapillaren, um deren Elastizität und die lokale Mikrozirkulation im Körper zu unterstützen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Herz-Kreislauf
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

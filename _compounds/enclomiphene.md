@@ -8,3 +8,16 @@ labels: [Systemisch, Oral, SERM, Hormonachse]
 # Enclomiphene (Androxal)
 
 Enclomiphene wird **oral** eingenommen und wirkt **systemisch** als reiner Östrogenrezeptor-Antagonist an der Hypophyse und dem Hypothalamus, um ohne das langlebige, östrogene Zuclomifen-Isomer die eigene Testosteronachse stark anzuregen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Enclomiphene wird **oral** eingenommen und wirkt **systemisch** als reiner Östrogenrezeptor-Antagonist an der Hypophyse und dem Hypothalamus, um ohne das langlebige, östrogene Zuclomifen-Isomer die eigene Testosteronachse stark anzuregen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

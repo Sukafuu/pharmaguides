@@ -8,3 +8,16 @@ labels: [Systemisch, Subkutan, Peptid, Hormonachse]
 # Sermorelin Acetate
 
 Sermorelin wird **subkutan** injiziert und wirkt **systemisch** an den GHRH-Rezeptoren der Hypophyse, um die physiologische, pulsatile Ausschüttung von eigenem Wachstumshormon anzuregen.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Sermorelin wird **subkutan** injiziert und wirkt **systemisch** an den GHRH-Rezeptoren der Hypophyse, um die physiologische, pulsatile Ausschüttung von eigenem Wachstumshormon anzuregen.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

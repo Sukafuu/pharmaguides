@@ -8,3 +8,16 @@ labels: [Lokal, Intrakavernös, Topisch, Durchblutung]
 # Alprostadil (Prostaglandin E1)
 
 Alprostadil wirkt primär **lokal** (meist durch **intrakavernöse** Injektion oder intraurethrale/topische Applikation), indem es die glatte Gefäßmuskulatur direkt entspannt und den Blutfluss massiv erhöht.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Alprostadil wirkt primär **lokal** (meist durch **intrakavernöse** Injektion oder intraurethrale/topische Applikation), indem es die glatte Gefäßmuskulatur direkt entspannt und den Blutfluss massiv erhöht.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Durchblutung
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.

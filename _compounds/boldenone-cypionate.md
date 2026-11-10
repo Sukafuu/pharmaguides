@@ -8,3 +8,16 @@ labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
 # Boldenone Cypionate
 
 Boldenone Cypionate wird **intramuskulär** injiziert und wirkt **systemisch** durch die schnellere Abspaltung des Cypionat-Esters rascher als das klassische Undecylenat.
+
+## Signalwege
+
+- Aus dem aktuellen Einleitungstext ableitbar: Boldenone Cypionate wird **intramuskulär** injiziert und wirkt **systemisch** durch die schnellere Abspaltung des Cypionat-Esters rascher als das klassische Undecylenat.
+
+## Off-Label-Use
+
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+
+## Studienjahre
+
+- Klinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
+- Präklinische Studienjahre: Derzeit nicht einheitlich in dieser Datei hinterlegt.
