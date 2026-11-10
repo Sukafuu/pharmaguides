@@ -51,8 +51,29 @@ Orientiert an Apples Human Interface Guidelines (Depth, Materials & Hierarchy):
 
 Ruby installieren, dann `gem install bundler jekyll` und `jekyll serve` → http://localhost:4000/pharmaguides/
 
-## Admin-Bereich
+## Passwortschutz auf GitHub Pages (Build-Zeit-Verschlüsselung)
 
-Unter `/admin/` kann beim ersten Besuch ein Admin-Passwort festgelegt werden. Danach lassen sich dort das Admin-Passwort ändern und ein Website-Passwort aktivieren oder deaktivieren.
+Da GitHub Pages nur statische Dateien ausliefert, schützt der Workflow `.github/workflows/pages.yml` die gebaute Website beim Deploy über `scripts/encrypt-site.js` mit **AES-256-GCM** (PBKDF2-SHA256, 600.000 Iterationen):
 
-Die Einstellungen werden ausschließlich im `localStorage` des jeweiligen Browsers gespeichert. Der Website-Schutz ist deshalb nur eine clientseitige Zugriffssperre für diese statische GitHub-Pages-Seite und kein Ersatz für serverseitige Authentifizierung: Die HTML-Dateien bleiben technisch öffentlich erreichbar.
+1. Unter GitHub **Settings → Pages → Build and deployment** als Quelle **GitHub Actions** auswählen.
+2. Unter **Settings → Secrets and variables → Actions** das Secret **`SITE_PASSWORD`** (mindestens 8 Zeichen) anlegen.
+3. Optional: Die Repository-Variable **`SITE_LOCK_ENABLED`** steuert, ob verschlüsselt wird (Standard: `true`, also eingeschaltet). Über `/admin/` lässt sich dieser Schalter auch direkt per GitHub-Token umstellen und ein neuer Build anstoßen.
+
+Alle geschützten HTML-Seiten (`index.html`, `/guides/`, `/compounds/`, `/rechner/`) sowie `search.json` liegen auf GitHub Pages ausschließlich verschlüsselt vor. Direkte HTTP-Abrufe (`fetch`, `curl`) oder direkte Links liefern ohne Passwort nur Chiffretext. Nach dem Entsperren wird ausschließlich der abgeleitete Sitzungsschlüssel in einem Browser-Sitzungscookie gespeichert (gültig bis zum Schließen des Browsers).
+
+**Wichtiger Hinweis zu GitHub-Repositories:** Solange das GitHub-Repository selbst *Public* ist, sind die Quelldateien unter `_guides/` und `_compounds/` im Repository einsehbar. Für vollständige Vertraulichkeit muss das Repository auf *Private* gestellt sein (bzw. hinter dem Node.js-Proxy betrieben werden).
+
+## Admin-Bereich (`/admin/`)
+
+- **Auf GitHub Pages:** Zeigt den Live-Verschlüsselungsstatus, ermöglicht das sofortige Sperren der aktuellen Browser-Sitzung und das Ein-/Ausschalten des Schutzes über die GitHub-Actions-Variable `SITE_LOCK_ENABLED`.
+- **Hinter dem Node.js-Proxy (`server.js`):** Vollständige serverseitige Verwaltung von Admin-Passwort, Website-Passwort und dem Schalter für den Website-Schutz (standardmäßig eingeschaltet).
+
+## Optional: Betrieb hinter dem Node.js-Proxy (`server.js`)
+
+Alternativ zu GitHub Pages lässt sich die Seite hinter dem enthaltenen Node.js-Server betreiben:
+
+1. Die Jekyll-Seite bauen (`_site/`) oder über einen internen Origin bereitstellen.
+2. Server mit Node.js 18 oder neuer starten (`npm start`, optional mit `UPSTREAM_URL=https://interner-origin.example`).
+3. `ACCESS_DATA_FILE` auf einen persistenten, nur für den Server lesbaren Speicher zeigen lassen.
+
+Der Proxy trennt Admin- und Besucher-Sitzungen strikt über separate `HttpOnly`-Sitzungscookies (ohne persistente Ablaufzeit, gültig bis zum Schließen des Browsers), verhindert Pfad-Traversals und setzt `Cache-Control: no-store` auf alle geschützten Antworten.

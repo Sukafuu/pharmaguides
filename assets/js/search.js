@@ -119,6 +119,12 @@
       return res.json();
     })
     .then((docs) => {
+      if (docs && !Array.isArray(docs) && docs.encrypted && window.PharmaguidesSiteAccess) {
+        return window.PharmaguidesSiteAccess.decryptJson(docs);
+      }
+      return docs;
+    })
+    .then((docs) => {
       fuse = new Fuse(docs, {
         keys: [
           { name: 'title', weight: 3 },
