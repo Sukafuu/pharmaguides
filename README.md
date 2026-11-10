@@ -51,19 +51,29 @@ Orientiert an Apples Human Interface Guidelines (Depth, Materials & Hierarchy):
 
 Ruby installieren, dann `gem install bundler jekyll` und `jekyll serve` → http://localhost:4000/pharmaguides/
 
-## Admin-Bereich
+## Passwortschutz auf GitHub Pages (Build-Zeit-Verschlüsselung)
 
-Unter `/admin/` kann beim ersten Besuch ein Admin-Passwort festgelegt werden. Danach lassen sich dort das Admin-Passwort und das Website-Passwort ändern. Der Website-Schutz ist dauerhaft aktiv und kann weder im Panel noch über die API deaktiviert werden.
+Da GitHub Pages nur statische Dateien ausliefert, schützt der Workflow `.github/workflows/pages.yml` die gebaute Website beim Deploy über `scripts/encrypt-site.js` mit **AES-256-GCM** (PBKDF2-SHA256, 600.000 Iterationen):
 
-## Serverbetrieb mit echtem Zugriffsschutz
+1. Unter GitHub **Settings → Pages → Build and deployment** als Quelle **GitHub Actions** auswählen.
+2. Unter **Settings → Secrets and variables → Actions** das Secret **`SITE_PASSWORD`** (mindestens 8 Zeichen) anlegen.
+3. Optional: Die Repository-Variable **`SITE_LOCK_ENABLED`** steuert, ob verschlüsselt wird (Standard: `true`, also eingeschaltet). Über `/admin/` lässt sich dieser Schalter auch direkt per GitHub-Token umstellen und ein neuer Build anstoßen.
 
-GitHub Pages kann HTML-Dateien nicht vor direkten Requests schützen. Für den Website-Schutz muss die Seite hinter dem enthaltenen serverseitigen Proxy betrieben werden:
+Alle geschützten HTML-Seiten (`index.html`, `/guides/`, `/compounds/`, `/rechner/`) sowie `search.json` liegen auf GitHub Pages ausschließlich verschlüsselt vor. Direkte HTTP-Abrufe (`fetch`, `curl`) oder direkte Links liefern ohne Passwort nur Chiffretext. Nach dem Entsperren wird ausschließlich der abgeleitete Sitzungsschlüssel in einem Browser-Sitzungscookie gespeichert (gültig bis zum Schließen des Browsers).
 
-1. Die Jekyll-Seite auf einem nicht öffentlich erreichbaren Origin bauen und bereitstellen.
-2. Den Proxy mit Node.js 18 oder neuer starten: `UPSTREAM_URL=https://interner-origin.example npm start`.
-3. Die öffentliche Domain ausschließlich auf den Proxy zeigen lassen. Die öffentliche GitHub-Pages-URL darf nicht als paralleler Origin bestehen bleiben.
-4. `ACCESS_DATA_FILE` auf einen persistenten, nur für den Server lesbaren Speicher zeigen lassen.
+**Wichtiger Hinweis zu GitHub-Repositories:** Solange das GitHub-Repository selbst *Public* ist, sind die Quelldateien unter `_guides/` und `_compounds/` im Repository einsehbar. Für vollständige Vertraulichkeit muss das Repository auf *Private* gestellt sein (bzw. hinter dem Node.js-Proxy betrieben werden).
 
-Der Proxy speichert niemals das Passwort selbst, sondern nur einen gesalzenen scrypt-Hash. Nach der Anmeldung wird ausschließlich ein nicht aus dem Passwort ableitbarer, session-only HttpOnly-Token verwendet; er wird nicht in `localStorage` oder `sessionStorage` gespeichert. Der Website-Schutz ist immer aktiv: Jede HTML-Anfrage wird serverseitig geprüft, bevor sie den Origin erreicht. Ohne gültige Sitzung wird der Inhalt nicht vom Origin abgerufen; direkte Fetches und aufgerufene Links umgehen diese Prüfung nicht.
+## Admin-Bereich (`/admin/`)
 
-Wird die Seite direkt über GitHub Pages geöffnet, funktioniert der Zugriffsschutz absichtlich nicht: Das Admin-Panel meldet, dass der Proxy fehlt, statt unsichere Browser-Speicherung zu verwenden. GitHub Pages darf deshalb nicht als öffentliche Alternativ-URL bestehen bleiben.
+- **Auf GitHub Pages:** Zeigt den Live-Verschlüsselungsstatus, ermöglicht das sofortige Sperren der aktuellen Browser-Sitzung und das Ein-/Ausschalten des Schutzes über die GitHub-Actions-Variable `SITE_LOCK_ENABLED`.
+- **Hinter dem Node.js-Proxy (`server.js`):** Vollständige serverseitige Verwaltung von Admin-Passwort, Website-Passwort und dem Schalter für den Website-Schutz (standardmäßig eingeschaltet).
+
+## Optional: Betrieb hinter dem Node.js-Proxy (`server.js`)
+
+Alternativ zu GitHub Pages lässt sich die Seite hinter dem enthaltenen Node.js-Server betreiben:
+
+1. Die Jekyll-Seite bauen (`_site/`) oder über einen internen Origin bereitstellen.
+2. Server mit Node.js 18 oder neuer starten (`npm start`, optional mit `UPSTREAM_URL=https://interner-origin.example`).
+3. `ACCESS_DATA_FILE` auf einen persistenten, nur für den Server lesbaren Speicher zeigen lassen.
+
+Der Proxy trennt Admin- und Besucher-Sitzungen strikt über separate `HttpOnly`-Sitzungscookies (ohne persistente Ablaufzeit, gültig bis zum Schließen des Browsers), verhindert Pfad-Traversals und setzt `Cache-Control: no-store` auf alle geschützten Antworten.
