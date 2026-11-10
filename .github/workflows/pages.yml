@@ -2,7 +2,7 @@ name: Deploy PharmaGuides to GitHub Pages
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "admin-panel"]
   workflow_dispatch:
 
 permissions:
@@ -34,6 +34,9 @@ jobs:
         with:
           source: ./
           destination: ./_site
+
+      - name: Ensure file permissions for encryption script
+        run: sudo chown -R "$(id -u):$(id -g)" ./_site
 
       - name: Encrypt built site
         env:
