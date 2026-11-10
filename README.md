@@ -64,6 +64,6 @@ GitHub Pages kann HTML-Dateien nicht vor direkten Requests schützen. Für den W
 3. Die öffentliche Domain ausschließlich auf den Proxy zeigen lassen. Die öffentliche GitHub-Pages-URL darf nicht als paralleler Origin bestehen bleiben.
 4. `ACCESS_DATA_FILE` auf einen persistenten, nur für den Server lesbaren Speicher zeigen lassen.
 
-Der Proxy speichert nur gesalzene scrypt-Hashes, verwendet HttpOnly-Sitzungscookies und prüft jede HTML-/Asset-Anfrage serverseitig. Ohne gültige Sitzung wird der Inhalt nicht vom Origin abgerufen.
+Der Proxy speichert niemals das Passwort selbst, sondern nur einen gesalzenen scrypt-Hash. Nach der Anmeldung wird ausschließlich ein nicht aus dem Passwort ableitbarer, session-only HttpOnly-Token verwendet; er wird nicht in `localStorage` oder `sessionStorage` gespeichert. Jede HTML-Anfrage wird serverseitig geprüft. Ohne gültige Sitzung wird der Inhalt nicht vom Origin abgerufen.
 
-Wird die Seite weiterhin direkt über GitHub Pages geöffnet, verwendet das Admin-Panel automatisch einen Browser-Fallback. Dieser verhindert die normale Navigation ohne Passwort und behebt den API-Fehler, kann aber wegen der statischen Auslieferung keine direkten Downloads oder Requests absichern. Dafür ist der oben beschriebene Proxy zwingend erforderlich.
+Wird die Seite direkt über GitHub Pages geöffnet, funktioniert der Zugriffsschutz absichtlich nicht: Das Admin-Panel meldet, dass der Proxy fehlt, statt unsichere Browser-Speicherung zu verwenden. GitHub Pages darf deshalb nicht als öffentliche Alternativ-URL bestehen bleiben.

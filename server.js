@@ -93,7 +93,7 @@ function hasSession(request) {
 
 function setSessionCookie(response, token) {
   const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
-  response.setHeader('Set-Cookie', `pharmaguides_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${SESSION_TTL_MS / 1000}${secure}`);
+  response.setHeader('Set-Cookie', `pharmaguides_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/${secure}`);
 }
 
 function clearSessionCookie(response) {
@@ -272,8 +272,8 @@ async function requestHandler(request, response) {
     }
     const state = await statePromise;
     const isAdminPage = url.pathname === '/admin/' || url.pathname === '/admin';
-    const isPublicAsset = url.pathname.startsWith('/assets/');
-    if (state.siteLockEnabled && !isAdminPage && !isPublicAsset && !hasSession(request)) {
+      const isPublicAsset = url.pathname.startsWith('/assets/');
+      if (state.siteLockEnabled && !isAdminPage && !isPublicAsset && !hasSession(request)) {
       response.writeHead(401, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       response.end(unauthorizedPage());
       return;
