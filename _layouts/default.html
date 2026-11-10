@@ -22,13 +22,13 @@
       </a>
       <nav aria-label="Hauptnavigation">
         <ul class="nav-list">
-          <li class="nav-item" data-label="Guides">
+          <li class="nav-item">
             <a href="{{ '/guides/' | relative_url }}"{% if page.url == "/guides/" %} aria-current="page"{% endif %}>Guides</a>
           </li>
-          <li class="nav-item" data-label="Rechner">
+          <li class="nav-item">
             <a href="{{ '/rechner/' | relative_url }}"{% if page.url contains "/rechner/" %} aria-current="page"{% endif %}>Rechner</a>
           </li>
-          <li class="nav-item" data-label="Compounds">
+          <li class="nav-item">
             <a href="{{ '/compounds/' | relative_url }}"{% if page.url contains "/compounds/" %} aria-current="page"{% endif %}>Compounds</a>
           </li>
         </ul>
