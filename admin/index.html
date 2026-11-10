@@ -1,0 +1,73 @@
+---
+layout: default
+title: Admin
+description: Einstellungen für den Zugriff auf PharmaGuides.
+admin: true
+---
+<div class="page-header">
+  <h1 class="large-title">Admin</h1>
+  <p class="intro">Verwalten Sie das Admin-Passwort und entscheiden Sie, ob Besucher ein Passwort für die Website benötigen.</p>
+</div>
+
+<section class="admin-panel" id="admin-login-panel" aria-labelledby="admin-login-title">
+  <h2 class="admin-section-title" id="admin-login-title">Admin-Zugang</h2>
+  <p class="admin-copy" id="admin-login-copy">Legen Sie beim ersten Besuch ein Admin-Passwort fest.</p>
+  <form class="admin-form" id="admin-login-form">
+    <label class="field">
+      <span class="field-label" id="admin-password-label">Admin-Passwort</span>
+      <input class="calc-input" id="admin-password" type="password" minlength="8" autocomplete="current-password" required>
+    </label>
+    <label class="field" id="admin-password-confirm-field">
+      <span class="field-label">Admin-Passwort bestätigen</span>
+      <input class="calc-input" id="admin-password-confirm" type="password" minlength="8" autocomplete="new-password" required>
+    </label>
+    <button class="primary-button" type="submit" id="admin-login-submit">Admin-Passwort festlegen</button>
+    <p class="admin-message" id="admin-login-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<section class="admin-panel" id="admin-settings-panel" aria-labelledby="admin-settings-title" hidden>
+  <div class="admin-panel-heading">
+    <div>
+      <h2 class="admin-section-title" id="admin-settings-title">Website-Einstellungen</h2>
+      <p class="admin-copy">Die Einstellungen gelten in diesem Browser. Für echten Zugriffsschutz benötigen Sie eine serverseitige Authentifizierung.</p>
+    </div>
+    <button class="text-button" type="button" id="admin-logout">Abmelden</button>
+  </div>
+
+  <form class="admin-form" id="site-lock-form">
+    <label class="admin-toggle">
+      <input type="checkbox" id="site-lock-enabled">
+      <span>
+        <strong>Website mit Passwort schützen</strong>
+        <small>Besucher müssen das Website-Passwort eingeben, bevor Inhalte angezeigt werden.</small>
+      </span>
+    </label>
+    <label class="field">
+      <span class="field-label">Website-Passwort <span class="optional">(zum Aktivieren erforderlich)</span></span>
+      <input class="calc-input" id="site-password" type="password" minlength="8" autocomplete="new-password">
+    </label>
+    <label class="field">
+      <span class="field-label">Website-Passwort bestätigen</span>
+      <input class="calc-input" id="site-password-confirm" type="password" minlength="8" autocomplete="new-password">
+    </label>
+    <button class="primary-button" type="submit">Website-Einstellungen speichern</button>
+    <p class="admin-message" id="site-lock-message" role="status" aria-live="polite"></p>
+  </form>
+
+  <form class="admin-form admin-form-separated" id="admin-password-form">
+    <h3 class="admin-subtitle">Admin-Passwort ändern</h3>
+    <label class="field">
+      <span class="field-label">Neues Admin-Passwort</span>
+      <input class="calc-input" id="new-admin-password" type="password" minlength="8" autocomplete="new-password" required>
+    </label>
+    <label class="field">
+      <span class="field-label">Neues Admin-Passwort bestätigen</span>
+      <input class="calc-input" id="new-admin-password-confirm" type="password" minlength="8" autocomplete="new-password" required>
+    </label>
+    <button class="text-button" type="submit">Admin-Passwort ändern</button>
+    <p class="admin-message" id="admin-password-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<script src="{{ '/assets/js/admin.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

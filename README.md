@@ -50,3 +50,9 @@ Orientiert an Apples Human Interface Guidelines (Depth, Materials & Hierarchy):
 ## Lokal testen (optional)
 
 Ruby installieren, dann `gem install bundler jekyll` und `jekyll serve` → http://localhost:4000/pharmaguides/
+
+## Admin-Bereich
+
+Unter `/admin/` kann beim ersten Besuch ein Admin-Passwort festgelegt werden. Danach lassen sich dort das Admin-Passwort ändern und ein Website-Passwort aktivieren oder deaktivieren.
+
+Die Einstellungen werden ausschließlich im `localStorage` des jeweiligen Browsers gespeichert. Der Website-Schutz ist deshalb nur eine clientseitige Zugriffssperre für diese statische GitHub-Pages-Seite und kein Ersatz für serverseitige Authentifizierung: Die HTML-Dateien bleiben technisch öffentlich erreichbar.
