@@ -10,11 +10,19 @@ collections:
   guides:
     output: true
     permalink: /guides/:name/
+  compounds:
+    output: true
+    permalink: /compounds/:name/
 
 defaults:
   - scope:
       path: ""
       type: guides
+    values:
+      layout: guide
+  - scope:
+      path: ""
+      type: compounds
     values:
       layout: guide
 

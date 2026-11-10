@@ -1,11 +1,20 @@
 ---
 layout: default
 ---
+{% if page.collection == "compounds" %}
+  {% assign collection_path = '/compounds/' %}
+  {% assign collection_label = 'Compounds' %}
+  {% assign collection_items = site.compounds %}
+{% else %}
+  {% assign collection_path = '/guides/' %}
+  {% assign collection_label = 'Guides' %}
+  {% assign collection_items = site.guides %}
+{% endif %}
 <div class="guide-layout">
   <article class="guide-article">
-    <a class="back" href="{{ '/guides/' | relative_url }}">
+    <a class="back" href="{{ collection_path | relative_url }}">
       <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Zurück zu allen Guides</span>
+      <span>Zurück zu allen {{ collection_label }}</span>
     </a>
 
     <header class="guide-header">
@@ -31,7 +40,7 @@ layout: default
     <footer class="guide-footer-nav">
       <a class="back" href="{{ '/guides/' | relative_url }}">
         <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Alle Guides anzeigen</span>
+        <span>Alle {{ collection_label }} anzeigen</span>
       </a>
       <button type="button" class="text-button print-button" onclick="window.print()">
         <svg viewBox="0 0 16 16" aria-hidden="true" width="15" height="15"><path d="M4 5V1h8v4M4 12v3h8v-3M2 6h12a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-2v-2H4v2H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
@@ -55,7 +64,7 @@ layout: default
           <dt>Themengebiete</dt>
           <dd class="sidebar-tags">
             {% for label in page.labels %}
-            <a class="tag" href="{{ '/guides/' | relative_url }}?labels={{ label | uri_escape }}">{{ label }}</a>
+            <a class="tag" href="{{ collection_path | relative_url }}?labels={{ label | uri_escape }}">{{ label }}</a>
             {% endfor %}
           </dd>
         </div>
@@ -69,7 +78,7 @@ layout: default
       </div>
     </div>
 
-    {% assign other_guides = site.guides | where_exp: "item", "item.url != page.url" %}
+    {% assign other_guides = collection_items | where_exp: "item", "item.url != page.url" %}
     {% if other_guides.size > 0 %}
     <div class="sidebar-box">
       <h2 class="sidebar-heading">Weitere Guides</h2>
@@ -83,7 +92,7 @@ layout: default
         </li>
         {% endfor %}
       </ul>
-      <a class="sidebar-all-link" href="{{ '/guides/' | relative_url }}">Alle Guides anzeigen →</a>
+      <a class="sidebar-all-link" href="{{ collection_path | relative_url }}">{{ collection_label | capitalize }} anzeigen →</a>
     </div>
     {% endif %}
   </aside>

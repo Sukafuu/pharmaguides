@@ -20,6 +20,19 @@ Inhalt in Markdown …
 - `labels` sind frei wählbar; alle verwendeten Labels erscheinen automatisch als Filter.
 - Commit + Push auf `main` → GitHub Pages baut die Seite neu (1–2 Minuten).
 
+## Neuen Compound anlegen
+
+Datei `_compounds/<url-name>.md` anlegen. Sie wird automatisch unter `/compounds/<url-name>/` gerendert und in der Compound-Übersicht angezeigt:
+
+```yaml
+---
+title: Wirkstoffname
+description: Ein Satz für die Übersicht.
+date: 2026-10-30
+labels: [Wirkstoffgruppe, Anwendungsweg]
+---
+```
+
 ## Suche
 
 `/guides/` durchsucht Titel, Labels, Beschreibung und Volltext (Fuse.js, lokal unter `assets/vendor/`):
