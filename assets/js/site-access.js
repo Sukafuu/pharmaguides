@@ -154,6 +154,12 @@
   }
 
   function renderDecryptedDocument(html) {
+    // document.open() während die Shell noch lädt, lässt Chrome hängen
+    // (Seite bleibt leer, Titel bleibt „Passwort erforderlich“).
+    if (document.readyState !== 'complete') {
+      window.addEventListener('load', function () { renderDecryptedDocument(html); }, { once: true });
+      return;
+    }
     document.open();
     document.write(html);
     document.close();
