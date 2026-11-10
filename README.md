@@ -53,7 +53,7 @@ Ruby installieren, dann `gem install bundler jekyll` und `jekyll serve` → http
 
 ## Admin-Bereich
 
-Unter `/admin/` kann beim ersten Besuch ein Admin-Passwort festgelegt werden. Danach lassen sich dort das Admin-Passwort ändern und ein Website-Passwort aktivieren oder deaktivieren.
+Unter `/admin/` kann beim ersten Besuch ein Admin-Passwort festgelegt werden. Danach lassen sich dort das Admin-Passwort und das Website-Passwort ändern. Der Website-Schutz ist dauerhaft aktiv und kann weder im Panel noch über die API deaktiviert werden.
 
 ## Serverbetrieb mit echtem Zugriffsschutz
 
@@ -64,6 +64,6 @@ GitHub Pages kann HTML-Dateien nicht vor direkten Requests schützen. Für den W
 3. Die öffentliche Domain ausschließlich auf den Proxy zeigen lassen. Die öffentliche GitHub-Pages-URL darf nicht als paralleler Origin bestehen bleiben.
 4. `ACCESS_DATA_FILE` auf einen persistenten, nur für den Server lesbaren Speicher zeigen lassen.
 
-Der Proxy speichert niemals das Passwort selbst, sondern nur einen gesalzenen scrypt-Hash. Nach der Anmeldung wird ausschließlich ein nicht aus dem Passwort ableitbarer, session-only HttpOnly-Token verwendet; er wird nicht in `localStorage` oder `sessionStorage` gespeichert. Jede HTML-Anfrage wird serverseitig geprüft. Ohne gültige Sitzung wird der Inhalt nicht vom Origin abgerufen.
+Der Proxy speichert niemals das Passwort selbst, sondern nur einen gesalzenen scrypt-Hash. Nach der Anmeldung wird ausschließlich ein nicht aus dem Passwort ableitbarer, session-only HttpOnly-Token verwendet; er wird nicht in `localStorage` oder `sessionStorage` gespeichert. Der Website-Schutz ist immer aktiv: Jede HTML-Anfrage wird serverseitig geprüft, bevor sie den Origin erreicht. Ohne gültige Sitzung wird der Inhalt nicht vom Origin abgerufen; direkte Fetches und aufgerufene Links umgehen diese Prüfung nicht.
 
 Wird die Seite direkt über GitHub Pages geöffnet, funktioniert der Zugriffsschutz absichtlich nicht: Das Admin-Panel meldet, dass der Proxy fehlt, statt unsichere Browser-Speicherung zu verwenden. GitHub Pages darf deshalb nicht als öffentliche Alternativ-URL bestehen bleiben.

@@ -20,11 +20,11 @@ async function loadState() {
     return {
       adminPasswordHash: data.adminPasswordHash || null,
       sitePasswordHash: data.sitePasswordHash || null,
-      siteLockEnabled: data.siteLockEnabled === true
+      siteLockEnabled: true
     };
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    return { adminPasswordHash: null, sitePasswordHash: null, siteLockEnabled: false };
+    return { adminPasswordHash: null, sitePasswordHash: null, siteLockEnabled: true };
   }
 }
 
@@ -208,8 +208,8 @@ async function handleApi(request, response, url) {
 
   if (url.pathname === '/api/access/settings' && request.method === 'PUT') {
     const body = await readJson(request);
-    if (typeof body.siteLockEnabled !== 'boolean') {
-      sendJson(response, 400, { error: 'siteLockEnabled muss boolean sein.' });
+    if (body.siteLockEnabled !== true) {
+      sendJson(response, 400, { error: 'Der Website-Schutz ist dauerhaft aktiviert.' });
       return true;
     }
     if (body.sitePassword !== undefined && body.sitePassword !== '') {
@@ -223,7 +223,7 @@ async function handleApi(request, response, url) {
       sendJson(response, 400, { error: 'Zum Aktivieren muss zuerst ein Website-Passwort festgelegt werden.' });
       return true;
     }
-    state.siteLockEnabled = body.siteLockEnabled;
+    state.siteLockEnabled = true;
     await saveState(state);
     sendJson(response, 200, { ok: true });
     return true;

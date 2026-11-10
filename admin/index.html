@@ -6,7 +6,7 @@ admin: true
 ---
 <div class="page-header">
   <h1 class="large-title">Admin</h1>
-  <p class="intro">Verwalten Sie das Admin-Passwort und entscheiden Sie, ob Besucher ein Passwort für die Website benötigen.</p>
+  <p class="intro">Verwalten Sie das Admin-Passwort und das Website-Passwort. Der Website-Schutz ist dauerhaft aktiviert.</p>
 </div>
 
 <section class="admin-panel" id="admin-login-panel" aria-labelledby="admin-login-title">
@@ -37,14 +37,14 @@ admin: true
 
   <form class="admin-form" id="site-lock-form">
     <label class="admin-toggle">
-      <input type="checkbox" id="site-lock-enabled">
+      <input type="checkbox" id="site-lock-enabled" checked disabled>
       <span>
-        <strong>Website mit Passwort schützen</strong>
-        <small>Besucher müssen das Website-Passwort eingeben, bevor Inhalte angezeigt werden.</small>
+        <strong>Website-Schutz ist aktiv</strong>
+        <small>Jede HTML-Anfrage wird vor der Auslieferung serverseitig durch den Proxy geschützt.</small>
       </span>
     </label>
     <label class="field">
-      <span class="field-label">Website-Passwort <span class="optional">(zum Aktivieren erforderlich)</span></span>
+      <span class="field-label">Website-Passwort <span class="optional">(erforderlich)</span></span>
       <input class="calc-input" id="site-password" type="password" minlength="8" autocomplete="new-password">
     </label>
     <label class="field">
