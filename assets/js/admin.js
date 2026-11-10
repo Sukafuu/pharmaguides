@@ -1,7 +1,6 @@
 (function () {
   'use strict';
 
-  var access = window.PharmaguidesAccess;
   var loginPanel = document.getElementById('admin-login-panel');
   var settingsPanel = document.getElementById('admin-settings-panel');
   var loginForm = document.getElementById('admin-login-form');
@@ -10,7 +9,16 @@
   var loginSubmit = document.getElementById('admin-login-submit');
   var loginMessage = document.getElementById('admin-login-message');
   var loginConfirmationField = document.getElementById('admin-password-confirm-field');
-  var isSetup = !access.read(access.adminPasswordKey);
+  var isSetup = false;
+
+  function request(url, options) {
+    return fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, options || {})).then(function (response) {
+      return response.json().then(function (body) {
+        if (!response.ok) throw new Error(body.error || 'Die Anfrage ist fehlgeschlagen.');
+        return body;
+      });
+    });
+  }
 
   function setMessage(element, message, isError) {
     element.textContent = message;
@@ -20,24 +28,35 @@
   function showSettings() {
     loginPanel.hidden = true;
     settingsPanel.hidden = false;
-    document.getElementById('site-lock-enabled').checked = access.read(access.siteLockKey) === 'true';
+    request('/api/access/settings').then(function (settings) {
+      document.getElementById('site-lock-enabled').checked = settings.siteLockEnabled;
+      document.getElementById('site-password').dataset.hasPassword = String(settings.sitePasswordSet);
+    }).catch(function (error) {
+      setMessage(loginMessage, error.message, true);
+    });
   }
 
   function passwordsMatch(first, second) {
     return first.length >= 8 && first === second;
   }
 
-  if (!isSetup) {
-    loginCopy.textContent = 'Melden Sie sich an, um die Website-Einstellungen zu verwalten.';
-    loginSubmit.textContent = 'Anmelden';
-    loginPassword.autocomplete = 'current-password';
-    loginConfirmationField.hidden = true;
-    document.getElementById('admin-password-confirm').required = false;
+  function configureLogin(setupRequired) {
+    isSetup = setupRequired;
+    if (!isSetup) {
+      loginCopy.textContent = 'Melden Sie sich an, um die Website-Einstellungen zu verwalten.';
+      loginSubmit.textContent = 'Anmelden';
+      loginPassword.autocomplete = 'current-password';
+      loginConfirmationField.hidden = true;
+      document.getElementById('admin-password-confirm').required = false;
+    }
   }
 
-  if (window.sessionStorage.getItem('pharmaguides.adminAuthenticated') === 'true') {
-    showSettings();
-  }
+  request('/api/access/status').then(function (status) {
+    configureLogin(status.adminSetupRequired);
+    if (status.adminAuthenticated) showSettings();
+  }).catch(function (error) {
+    setMessage(loginMessage, error.message, true);
+  });
 
   loginForm.addEventListener('submit', function (event) {
     event.preventDefault();
@@ -51,13 +70,7 @@
       }
     }
 
-    access.hashPassword(password).then(function (hash) {
-      if (!isSetup && hash !== access.read(access.adminPasswordKey)) {
-        throw new Error('Das Admin-Passwort ist nicht korrekt.');
-      }
-      return isSetup ? access.write(access.adminPasswordKey, hash) : null;
-    }).then(function () {
-      window.sessionStorage.setItem('pharmaguides.adminAuthenticated', 'true');
+    request('/api/access/login', { method: 'POST', body: JSON.stringify({ password: password }) }).then(function () {
       showSettings();
     }).catch(function (error) {
       setMessage(loginMessage, error.message, true);
@@ -71,7 +84,7 @@
     var confirmation = document.getElementById('site-password-confirm').value;
     var message = document.getElementById('site-lock-message');
 
-    if (enabled && !access.read(access.sitePasswordKey) && !passwordsMatch(password, confirmation)) {
+    if (enabled && !passwordsMatch(password, confirmation) && !document.getElementById('site-password').dataset.hasPassword) {
       setMessage(message, 'Zum Aktivieren müssen Sie ein mindestens 8 Zeichen langes Passwort zweimal eingeben.', true);
       return;
     }
@@ -80,21 +93,22 @@
         setMessage(message, 'Die Website-Passwörter stimmen nicht überein oder sind zu kurz.', true);
         return;
       }
-      access.hashPassword(password).then(function (hash) {
-        access.write(access.sitePasswordKey, hash);
-        access.write(access.siteLockKey, String(enabled));
+      request('/api/access/settings', { method: 'PUT', body: JSON.stringify({ siteLockEnabled: enabled, sitePassword: password }) }).then(function () {
         setMessage(message, enabled ? 'Website-Schutz aktiviert.' : 'Website-Schutz deaktiviert.', false);
       }).catch(function (error) {
         setMessage(message, error.message, true);
       });
       return;
     }
-    if (enabled && !access.read(access.sitePasswordKey)) {
+    if (enabled && !document.getElementById('site-password').dataset.hasPassword) {
       setMessage(message, 'Legen Sie zuerst ein Website-Passwort fest.', true);
       return;
     }
-    access.write(access.siteLockKey, String(enabled));
-    setMessage(message, enabled ? 'Website-Schutz aktiviert.' : 'Website-Schutz deaktiviert.', false);
+    request('/api/access/settings', { method: 'PUT', body: JSON.stringify({ siteLockEnabled: enabled }) }).then(function () {
+      setMessage(message, enabled ? 'Website-Schutz aktiviert.' : 'Website-Schutz deaktiviert.', false);
+    }).catch(function (error) {
+      setMessage(message, error.message, true);
+    });
   });
 
   document.getElementById('admin-password-form').addEventListener('submit', function (event) {
@@ -107,8 +121,7 @@
       setMessage(message, 'Verwenden Sie mindestens 8 Zeichen und geben Sie das Passwort zweimal identisch ein.', true);
       return;
     }
-    access.hashPassword(password).then(function (hash) {
-      access.write(access.adminPasswordKey, hash);
+    request('/api/access/admin-password', { method: 'PUT', body: JSON.stringify({ password: password }) }).then(function () {
       setMessage(message, 'Admin-Passwort geändert.', false);
       document.getElementById('admin-password-form').reset();
     }).catch(function (error) {
@@ -117,7 +130,9 @@
   });
 
   document.getElementById('admin-logout').addEventListener('click', function () {
-    window.sessionStorage.removeItem('pharmaguides.adminAuthenticated');
-    window.location.reload();
+    request('/api/access/logout', { method: 'POST' }).then(function () {
+      window.location.reload();
+    });
   });
+
 }());

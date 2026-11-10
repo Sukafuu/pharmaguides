@@ -1,0 +1,12 @@
+{
+  "name": "pharmaguides-access-proxy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Server-side access proxy for PharmaGuides",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

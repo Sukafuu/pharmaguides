@@ -55,4 +55,13 @@ Ruby installieren, dann `gem install bundler jekyll` und `jekyll serve` → http
 
 Unter `/admin/` kann beim ersten Besuch ein Admin-Passwort festgelegt werden. Danach lassen sich dort das Admin-Passwort ändern und ein Website-Passwort aktivieren oder deaktivieren.
 
-Die Einstellungen werden ausschließlich im `localStorage` des jeweiligen Browsers gespeichert. Der Website-Schutz ist deshalb nur eine clientseitige Zugriffssperre für diese statische GitHub-Pages-Seite und kein Ersatz für serverseitige Authentifizierung: Die HTML-Dateien bleiben technisch öffentlich erreichbar.
+## Serverbetrieb mit echtem Zugriffsschutz
+
+GitHub Pages kann HTML-Dateien nicht vor direkten Requests schützen. Für den Website-Schutz muss die Seite hinter dem enthaltenen serverseitigen Proxy betrieben werden:
+
+1. Die Jekyll-Seite auf einem nicht öffentlich erreichbaren Origin bauen und bereitstellen.
+2. Den Proxy mit Node.js 18 oder neuer starten: `UPSTREAM_URL=https://interner-origin.example npm start`.
+3. Die öffentliche Domain ausschließlich auf den Proxy zeigen lassen. Die öffentliche GitHub-Pages-URL darf nicht als paralleler Origin bestehen bleiben.
+4. `ACCESS_DATA_FILE` auf einen persistenten, nur für den Server lesbaren Speicher zeigen lassen.
+
+Der Proxy speichert nur gesalzene scrypt-Hashes, verwendet HttpOnly-Sitzungscookies und prüft jede HTML-/Asset-Anfrage serverseitig. Ohne gültige Sitzung wird der Inhalt nicht vom Origin abgerufen.
