@@ -35,6 +35,11 @@ jobs:
           source: ./
           destination: ./_site
 
+      - name: Fix _site permissions
+        run: |
+          sudo chown -R "$USER":"$USER" ./_site
+          chmod -R u+rwX ./_site
+
       - name: Encrypt built site
         env:
           SITE_LOCK_ENABLED: ${{ vars.SITE_LOCK_ENABLED || 'true' }}
