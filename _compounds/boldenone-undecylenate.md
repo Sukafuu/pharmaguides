@@ -2,7 +2,7 @@
 title: Boldenone Undecylenate (Equipoise)
 description: Lang wirksames Testosteron-Derivat für Ausdauer (Erythropoese) und stetigen Muskelaufbau.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Blutbildung]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Blutbildung, Ausdauer, Appetitsteigerung]
 ---
 
 # Boldenone Undecylenate (Equipoise)
@@ -15,7 +15,7 @@ Boldenone Undecylenate wird **intramuskulär** injiziert und wirkt über einen s
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Blutbildung
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Blutbildung, Ausdauer, Appetitsteigerung
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Dutasteride
 description: Dualer Hemmer der 5-Alpha-Reduktase (Typ I und II) zur fast vollständigen Senkung von DHT.
 date: 2026-10-30
-labels: [Systemisch, Oral, Topisch, Haut & Haare, Hormonachse]
+labels: [Systemisch, Oral, Topisch, Haut & Haare, Hormonachse, Prostata]
 ---
 
 # Dutasteride
@@ -15,7 +15,7 @@ Dutasteride wird meist **oral** eingenommen und wirkt **systemisch** mit sehr la
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Hormonachse, Prostata
 
 ## Studienjahre
 

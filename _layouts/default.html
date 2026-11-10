@@ -26,10 +26,13 @@
             <a href="{{ '/guides/' | relative_url }}"{% if page.url == "/guides/" %} aria-current="page"{% endif %}>Guides</a>
           </li>
           <li class="nav-item">
-            <a href="{{ '/rechner/' | relative_url }}"{% if page.url contains "/rechner/" %} aria-current="page"{% endif %}>Rechner</a>
+            <a href="{{ '/blutbild/' | relative_url }}"{% if page.url contains "/blutbild/" %} aria-current="page"{% endif %}>Blutbild</a>
           </li>
           <li class="nav-item">
             <a href="{{ '/compounds/' | relative_url }}"{% if page.url contains "/compounds/" %} aria-current="page"{% endif %}>Compounds</a>
+          </li>
+          <li class="nav-item">
+            <a href="{{ '/rechner/' | relative_url }}"{% if page.url contains "/rechner/" %} aria-current="page"{% endif %}>Rechner</a>
           </li>
         </ul>
       </nav>
@@ -46,8 +49,9 @@
       <div class="footer-links">
         <a href="{{ '/' | relative_url }}">Start</a>
         <a href="{{ '/guides/' | relative_url }}">Guides</a>
-        <a href="{{ '/rechner/' | relative_url }}">Rechner</a>
+        <a href="{{ '/blutbild/' | relative_url }}">Blutbild</a>
         <a href="{{ '/compounds/' | relative_url }}">Compounds</a>
+        <a href="{{ '/rechner/' | relative_url }}">Rechner</a>
         <a href="{{ '/admin/' | relative_url }}">Admin</a>
         <button type="button" class="footer-lock-button" id="site-lock-button" hidden>Website sperren</button>
         <a href="#top" class="back-to-top">Nach oben ↑</a>

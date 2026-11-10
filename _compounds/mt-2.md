@@ -2,7 +2,7 @@
 title: MT-2 (Melanotan 2)
 description: Nicht-selektiver Melanocortin-Rezeptor-Agonist für Hautbräunung und Libidosteigerung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intranasal, Peptid, Haut & Libido]
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Haut & Haare, Libido, Potenz]
 ---
 
 # MT-2 (Melanotan 2)
@@ -15,7 +15,7 @@ Melanotan 2 wird **subkutan** oder **intranasal** verabreicht und wirkt **system
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Libido
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Libido, Potenz
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Drostanolone Propionate (Masteron P)
 description: Kurz wirksames DHT-Derivat für Muskelhärte, ZNS-Kraft und anti-östrogene Eigenschaften.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Östrogenkontrolle]
 ---
 
 # Drostanolone Propionate (Masteron P)
@@ -15,7 +15,7 @@ Drostanolone Propionate wird alle 1–2 Tage **intramuskulär** injiziert und wi
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Östrogenkontrolle
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Tesamorelin
 description: Stabilisiertes GHRH-Analogon zur gezielten Reduktion von viszeralem Bauchfett.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Fettabbau, Leber]
 ---
 
 # Tesamorelin
@@ -15,7 +15,7 @@ Tesamorelin wird täglich **subkutan** injiziert und wirkt **systemisch** durch 
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Fettabbau, Leber
 
 ## Studienjahre
 

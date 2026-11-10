@@ -2,7 +2,7 @@
 title: Retatrutide
 description: Dreifacher Hormonrezeptor-Agonist (GLP-1, GIP, Glucagon) für den Energiestoffwechsel.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Leber]
 ---
 
 # Retatrutide
@@ -15,7 +15,7 @@ Retatrutide wird **subkutan** injiziert und wirkt **systemisch** als Triple-Agon
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Leber
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Fenbendazole (Fenbendazol)
 description: Breitband-Anthelminthikum aus der Gruppe der Benzimidazole (Mikrotubuli-Inhibitor).
 date: 2026-10-30
-labels: [Systemisch, Lokal, Oral, Infektiologie]
+labels: [Systemisch, Lokal, Oral, Infektiologie, Onkologie]
 ---
 
 # Fenbendazole (Fenbendazol)
@@ -15,7 +15,7 @@ Fenbendazole wird **oral** eingenommen, hat im Darm eine **lokale** antiparasit√
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Infektiologie
+- Typische Off-Label-Nutzungsfelder (aus Labels): Infektiologie, Onkologie
 
 ## Studienjahre
 

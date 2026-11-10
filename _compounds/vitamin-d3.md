@@ -2,7 +2,7 @@
 title: Vitamin D3 (Cholecalciferol)
 description: Fettlösliches Prohormon für Knochenstoffwechsel, Immunsystem und Hormonbalance.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Oral, Vitamine]
+labels: [Systemisch, Intramuskulär, Oral, Vitamine, Knochen, Immunsystem, Hormonachse]
 ---
 
 # Vitamin D3 (Cholecalciferol)
@@ -15,7 +15,7 @@ Hochdosiertes Vitamin D3 als Ölinjektion (D320) wird **intramuskulär** verabre
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nicht spezifiziert.
+- Typische Off-Label-Nutzungsfelder (aus Labels): Knochen, Immunsystem, Hormonachse
 
 ## Studienjahre
 

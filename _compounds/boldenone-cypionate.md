@@ -2,7 +2,7 @@
 title: Boldenone Cypionate
 description: Mittellang wirksamer Cypionat-Ester von Boldenon für schnelleres Anfluten als Equipoise.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Ausdauer, Blutbildung, Appetitsteigerung]
 ---
 
 # Boldenone Cypionate
@@ -15,7 +15,7 @@ Boldenone Cypionate wird **intramuskulär** injiziert und wirkt **systemisch** d
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Ausdauer, Blutbildung, Appetitsteigerung
 
 ## Studienjahre
 

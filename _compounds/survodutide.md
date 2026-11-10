@@ -2,7 +2,7 @@
 title: Survodutide
 description: Dualer Glucagon/GLP-1-Rezeptor-Agonist zur Behandlung von Adipositas und Fettleber.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Leber]
 ---
 
 # Survodutide
@@ -15,7 +15,7 @@ Survodutide wird einmal wöchentlich **subkutan** injiziert und wirkt **systemis
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Leber
 
 ## Studienjahre
 

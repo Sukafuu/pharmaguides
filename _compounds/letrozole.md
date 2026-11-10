@@ -2,7 +2,7 @@
 title: Letrozole
 description: Hochpotenter, nicht-steroidaler Aromatasehemmer der dritten Generation.
 date: 2026-10-30
-labels: [Systemisch, Oral, Aromatasehemmer, Hormonachse]
+labels: [Systemisch, Oral, Aromatasehemmer, Hormonachse, Östrogenkontrolle, Fruchtbarkeit, Onkologie]
 ---
 
 # Letrozole
@@ -15,7 +15,7 @@ Letrozole wird **oral** eingenommen und wirkt **systemisch**, indem es reversibe
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Aromatasehemmer, Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Östrogenkontrolle, Fruchtbarkeit, Onkologie
 
 ## Studienjahre
 

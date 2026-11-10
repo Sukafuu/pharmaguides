@@ -2,7 +2,7 @@
 title: Adipotide (FTPP)
 description: Peptidomimetikum zur gezielten Reduktion der Blutversorgung von weißem Fettgewebe.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau]
 ---
 
 # Adipotide (FTPP)
@@ -15,7 +15,7 @@ Adipotide wird **subkutan** injiziert und wirkt **systemisch**, indem es selekti
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau
 
 ## Studienjahre
 

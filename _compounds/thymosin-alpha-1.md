@@ -2,7 +2,7 @@
 title: Thymosin Alpha-1
 description: Immunmodulatorisches Peptid zur Steigerung der T-Zell-Funktion und Infektabwehr.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Immunsystem]
+labels: [Systemisch, Subkutan, Peptid, Immunsystem, Infektiologie, Onkologie]
 ---
 
 # Thymosin Alpha-1
@@ -15,7 +15,7 @@ Thymosin Alpha-1 wird **subkutan** injiziert und wirkt **systemisch** als starke
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem
+- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem, Infektiologie, Onkologie
 
 ## Studienjahre
 

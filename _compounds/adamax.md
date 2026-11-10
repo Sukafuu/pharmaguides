@@ -2,7 +2,7 @@
 title: Adamax
 description: Design-Neuropeptid auf Basis von Semax mit einer zusätzlichen Adamantan-Gruppe.
 date: 2026-10-30
-labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum]
+labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung]
 ---
 
 # Adamax
@@ -15,7 +15,7 @@ Adamax wird **intranasal** oder **subkutan** verabreicht und wirkt **systemisch*
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum, Stimmung
 
 ## Studienjahre
 

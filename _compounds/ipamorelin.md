@@ -2,7 +2,7 @@
 title: Ipamorelin
 description: Hochselektives Pentapeptid und Wachstumshormon-Sekretagogum ohne Cortisol- oder Prolaktin-Anstieg.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Schlaf]
 ---
 
 # Ipamorelin
@@ -15,7 +15,7 @@ Ipamorelin wird **subkutan** injiziert und wirkt **systemisch** an der Hypophyse
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Fettabbau, Schlaf
 
 ## Studienjahre
 

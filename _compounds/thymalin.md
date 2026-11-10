@@ -2,7 +2,7 @@
 title: Thymalin
 description: Polypeptid-Komplex des Thymus zur Regulierung und Stärkung des Immunsystems.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Immunsystem]
+labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Immunsystem, Anti-Aging]
 ---
 
 # Thymalin
@@ -15,7 +15,7 @@ Thymalin wird **subkutan** oder **intramuskulär** injiziert und wirkt **systemi
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem
+- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem, Anti-Aging
 
 ## Studienjahre
 

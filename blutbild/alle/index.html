@@ -1,0 +1,49 @@
+---
+layout: default
+title: Alle Blutwerte
+description: Sämtliche Blutwerte auf einer Seite – mit Suche nach Name oder Abkürzung, Normwerten und Ursachen für Abweichungen.
+---
+{% assign groups = site.blutbild | sort: "order" %}
+{% assign marker_count = 0 %}{% for group in groups %}{% assign marker_count = marker_count | plus: group.markers.size %}{% endfor %}
+<a class="back" href="{{ '/blutbild/' | relative_url }}">
+  <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Alle Gruppen</span>
+</a>
+
+<div class="page-header">
+  <h1 class="large-title">Alle Blutwerte</h1>
+  <p class="intro">Alle {{ marker_count }} Werte auf einer Seite. Suchen Sie nach Name oder Abkürzung oder filtern Sie nach einer oder mehreren Gruppen.</p>
+  {% include blutbild-note.html %}
+</div>
+
+<section class="controls-panel" aria-label="Blutwerte durchsuchen">
+  <form class="search" role="search" id="blood-search">
+    {% include search-icon.html %}
+    <label class="sr-only" for="blood-query">Blutwerte durchsuchen</label>
+    <input id="blood-query" type="search" placeholder="z. B. Ferritin, TSH, GPT …" autocomplete="off">
+  </form>
+  <div class="tokens blood-toc" role="group" aria-label="Nach Gruppe filtern">
+    {% for group in groups %}<button class="token" type="button" data-group="{{ group.slug }}" aria-pressed="false">{{ group.title }}</button>{% endfor %}
+  </div>
+  <div class="toolbar">
+    <span id="blood-count" aria-live="polite">{{ marker_count }} Werte</span>
+    <button type="button" class="text-button" id="blood-reset">Filter zurücksetzen</button>
+  </div>
+</section>
+
+{% for group in groups %}
+<section class="blood-group" id="{{ group.slug }}" aria-labelledby="{{ group.slug }}-title">
+  <header class="blood-group-header">
+    <h2 class="blood-group-title" id="{{ group.slug }}-title"><a href="{{ group.url | relative_url }}">{{ group.title }}</a></h2>
+    <p class="blood-group-intro">{{ group.description }}</p>
+  </header>
+  {% include blutbild-markers.html markers=group.markers %}
+</section>
+{% endfor %}
+
+<div id="blood-empty" class="empty" hidden>
+  <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <p><strong>Kein Blutwert gefunden</strong>Prüfen Sie die Schreibweise, suchen Sie nach der Abkürzung oder entfernen Sie einen Filter.</p>
+  <button type="button" class="text-button" id="blood-empty-reset">Suche und Filter zurücksetzen</button>
+</div>
+<script src="{{ '/assets/js/blutbild.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

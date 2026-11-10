@@ -2,7 +2,7 @@
 title: Hexarelin
 description: Sehr potentes Wachstumshormon-Sekretagogum aus der Gruppe der GHRPs.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Herz-Kreislauf]
 ---
 
 # Hexarelin
@@ -15,7 +15,7 @@ Hexarelin wird **subkutan** verabreicht und wirkt **systemisch** über den Ghrel
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Herz-Kreislauf
 
 ## Studienjahre
 

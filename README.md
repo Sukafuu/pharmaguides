@@ -49,7 +49,15 @@ Orientiert an Apples Human Interface Guidelines (Depth, Materials & Hierarchy):
 
 ## Lokal testen (optional)
 
-Ruby installieren, dann `gem install bundler jekyll` und `jekyll serve` → http://localhost:4000/pharmaguides/
+Voraussetzung: Ruby (Windows: RubyInstaller inkl. MSYS2-DevKit, `ridk install 2 3`).
+
+```sh
+bundle install      # einmalig
+npm run serve       # = bundle exec jekyll serve --livereload
+```
+
+→ http://localhost:4000/pharmaguides/ — Änderungen werden automatisch neu gebaut, der Browser lädt selbst neu.
+Lokal wird **nicht** verschlüsselt (das passiert nur im Deploy-Workflow). Änderungen an `_config.yml` erfordern einen Neustart.
 
 ## Passwortschutz auf GitHub Pages (Build-Zeit-Verschlüsselung)
 

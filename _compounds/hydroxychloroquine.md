@@ -2,7 +2,7 @@
 title: Hydroxychloroquine (Hydroxychloroquin)
 description: Immunmodulatorischer und antiparasitärer Wirkstoff aus der Gruppe der 4-Aminochinoline.
 date: 2026-10-30
-labels: [Systemisch, Oral, Immunsystem]
+labels: [Systemisch, Oral, Immunsystem, Entzündungshemmung, Infektiologie]
 ---
 
 # Hydroxychloroquine (Hydroxychloroquin)
@@ -15,7 +15,7 @@ Hydroxychloroquine wird **oral** eingenommen und wirkt **systemisch**, indem es 
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem
+- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem, Entzündungshemmung, Infektiologie
 
 ## Studienjahre
 

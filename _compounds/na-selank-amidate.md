@@ -2,7 +2,7 @@
 title: N-Acetyl Selank Amidate
 description: Modifizierte Form von Selank mit verlängerter Halbwertszeit und höherer ZNS-Gängigkeit.
 date: 2026-10-30
-labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum]
+labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung]
 ---
 
 # N-Acetyl Selank Amidate
@@ -15,7 +15,7 @@ N-Acetyl Selank Amidate wirkt nach **intranasaler** oder **subkutaner** Gabe **s
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum, Stimmung
 
 ## Studienjahre
 

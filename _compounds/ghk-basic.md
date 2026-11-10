@@ -2,7 +2,7 @@
 title: GHK Basic
 description: Unkomplexiertes Tripeptid zur Unterstützung von Gewebereparatur und Zellschutz.
 date: 2026-10-30
-labels: [Systemisch, Topisch, Subkutan, Peptid, Regeneration]
+labels: [Systemisch, Topisch, Subkutan, Peptid, Regeneration, Haut & Haare]
 ---
 
 # GHK Basic
@@ -15,7 +15,7 @@ GHK Basic kann sowohl **topisch** auf der Haut als auch **systemisch** via **sub
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Regeneration
+- Typische Off-Label-Nutzungsfelder (aus Labels): Regeneration, Haut & Haare
 
 ## Studienjahre
 

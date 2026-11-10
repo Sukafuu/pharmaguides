@@ -2,7 +2,7 @@
 title: 5-Amino-1MQ
 description: Kleinmolekularer NNMT-Inhibitor zur Steigerung des zellulären NAD+-Spiegels und Fettstoffwechsels.
 date: 2026-10-30
-labels: [Systemisch, Oral, Subkutan, Stoffwechsel]
+labels: [Systemisch, Oral, Subkutan, Stoffwechsel, Fettabbau, Anti-Aging]
 ---
 
 # 5-Amino-1MQ
@@ -15,7 +15,7 @@ labels: [Systemisch, Oral, Subkutan, Stoffwechsel]
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Anti-Aging
 
 ## Studienjahre
 

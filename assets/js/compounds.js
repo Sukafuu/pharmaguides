@@ -11,13 +11,17 @@
   const normalize = (text) => text.toLocaleLowerCase("de-DE").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
   function update() {
-    const selected = buttons.filter((button) => button.getAttribute("aria-pressed") === "true").map((button) => button.dataset.filter);
+    // Innerhalb einer Gruppe: ODER, zwischen Gruppen: UND
+    const groups = {};
+    buttons.filter((button) => button.getAttribute("aria-pressed") === "true")
+      .forEach((button) => (groups[button.dataset.group] ||= []).push(button.dataset.filter));
+    const selected = Object.values(groups);
     const term = normalize(query.value.trim());
     let visible = 0;
 
     cards.forEach((card) => {
       const labels = card.dataset.labels.split("|");
-      const matchesLabels = selected.every((label) => labels.includes(label));
+      const matchesLabels = selected.every((group) => group.some((label) => labels.includes(label)));
       const matchesQuery = !term || normalize(`${card.dataset.name} ${card.textContent}`).includes(term);
       const show = matchesLabels && matchesQuery;
       card.hidden = !show;

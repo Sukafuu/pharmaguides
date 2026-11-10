@@ -2,7 +2,7 @@
 title: Semaglutide
 description: GLP-1-Rezeptor-Agonist zur systemischen Regulierung von Blutzucker und Appetit.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel, Fettabbau, Herz-Kreislauf, Leber]
 ---
 
 # Semaglutide
@@ -15,7 +15,7 @@ Semaglutide wirkt **systemisch** (als subkutane Injektion oder orale Tablette) d
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Herz-Kreislauf, Leber
 
 ## Studienjahre
 

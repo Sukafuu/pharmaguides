@@ -2,7 +2,7 @@
 title: Testosterone Isocaproate
 description: Mittellang wirksamer Testosteron-Ester mit einer Halbwertszeit von ca. 4–5 Tagen.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Hormonachse]
+labels: [Systemisch, Intramuskulär, AAS, Hormonachse, Muskelaufbau, Libido]
 ---
 
 # Testosterone Isocaproate
@@ -15,7 +15,7 @@ Testosterone Isocaproate wird **intramuskulär** injiziert und wirkt nach der en
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Libido
 
 ## Studienjahre
 

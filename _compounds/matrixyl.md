@@ -2,7 +2,7 @@
 title: Matrixyl (Palmitoyl Pentapeptide-4)
 description: Signalpeptid zur Stimulation der Kollagen- und Elastinsynthese in der Haut.
 date: 2026-10-30
-labels: [Topisch, Lokal, Peptid, Haut & Haare]
+labels: [Topisch, Lokal, Peptid, Haut & Haare, Anti-Aging]
 ---
 
 # Matrixyl (Palmitoyl Pentapeptide-4)
@@ -15,7 +15,7 @@ Matrixyl wird **topisch** in Cremes oder Seren aufgetragen und wirkt **lokal** i
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Anti-Aging
 
 ## Studienjahre
 

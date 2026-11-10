@@ -2,7 +2,7 @@
 title: Trenbolone Enanthate
 description: Lang wirksamer Enanthate-Ester des potenten Steroids Trenbolon.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau]
 ---
 
 # Trenbolone Enanthate
@@ -15,7 +15,7 @@ Trenbolone Enanthate wird **intramuskulär** injiziert und wirkt aus dem Öl-Dep
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Fettabbau
 
 ## Studienjahre
 

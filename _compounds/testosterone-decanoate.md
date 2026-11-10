@@ -2,7 +2,7 @@
 title: Testosterone Decanoate
 description: Sehr lang wirksamer Testosteron-Ester mit einer Halbwertszeit von über einer Woche.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Hormonachse]
+labels: [Systemisch, Intramuskulär, AAS, Hormonachse, Muskelaufbau, Libido]
 ---
 
 # Testosterone Decanoate
@@ -15,7 +15,7 @@ Testosterone Decanoate wird **intramuskulär** in Öl gelöst injiziert und wirk
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Libido
 
 ## Studienjahre
 

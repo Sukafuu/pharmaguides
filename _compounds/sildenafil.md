@@ -2,7 +2,7 @@
 title: Sildenafil (Viagra)
 description: Kurz wirksamer PDE-5-Hemmer zur Förderung der erektilen Funktion und Durchblutung.
 date: 2026-10-30
-labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung]
+labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung, Potenz, Herz-Kreislauf]
 ---
 
 # Sildenafil (Viagra)
@@ -15,7 +15,7 @@ Sildenafil wird **oral** eingenommen und wirkt **systemisch** auf die glatte Gef
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Durchblutung
+- Typische Off-Label-Nutzungsfelder (aus Labels): Durchblutung, Potenz, Herz-Kreislauf
 
 ## Studienjahre
 

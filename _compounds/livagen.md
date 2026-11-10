@@ -2,7 +2,7 @@
 title: Livagen
 description: Bioregulator-Tetrapeptid (KEDA) zur Unterstützung der Leber und der Chromatinstruktur.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Organe]
+labels: [Systemisch, Subkutan, Oral, Peptid, Organe, Leber]
 ---
 
 # Livagen
@@ -15,7 +15,7 @@ Livagen wirkt **systemisch** (**subkutan** oder **oral**), indem es dicht gepack
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Organe
+- Typische Off-Label-Nutzungsfelder (aus Labels): Organe, Leber
 
 ## Studienjahre
 

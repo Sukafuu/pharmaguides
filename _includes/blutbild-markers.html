@@ -1,0 +1,27 @@
+{% comment %}Biomarker-Karten einer Gruppe. Parameter: markers{% endcomment %}
+<ul class="list">
+  {% for marker in include.markers %}
+  <li class="row card blood-marker" data-search="{{ marker.name | escape }} {{ marker.abbr | escape }}">
+    <article class="card-inner">
+      <div class="card-body">
+        <h3 class="row-title">{{ marker.name }}{% if marker.abbr %} <span class="tag">{{ marker.abbr }}</span>{% endif %}</h3>
+        <p class="row-text">{{ marker.meaning }}</p>
+        <dl class="blood-ranges">
+          {% for range in marker.ranges %}
+          <div class="blood-range">
+            <dt>{{ range.label | default: "Normbereich" }}</dt>
+            <dd>{{ range.value }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+      </div>
+      {% if marker.high or marker.low %}
+      <dl class="blood-causes">
+        {% if marker.high %}<div><dt>Erhöht</dt><dd>{{ marker.high }}</dd></div>{% endif %}
+        {% if marker.low %}<div><dt>Erniedrigt</dt><dd>{{ marker.low }}</dd></div>{% endif %}
+      </dl>
+      {% endif %}
+    </article>
+  </li>
+  {% endfor %}
+</ul>

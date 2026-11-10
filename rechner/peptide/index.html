@@ -47,14 +47,20 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
       </fieldset>
     </div>
 
-    <fieldset class="field">
-      <legend class="field-label">Spritzengröße (U-100)</legend>
-      <div class="segmented">
-        <label><input type="radio" name="syringe" value="40"><span>0,4&nbsp;ml · 40&nbsp;IE</span></label>
-        <label><input type="radio" name="syringe" value="50"><span>0,5&nbsp;ml · 50&nbsp;IE</span></label>
-        <label><input type="radio" name="syringe" value="100" checked><span>1&nbsp;ml · 100&nbsp;IE</span></label>
+    <div class="field">
+      <div class="field-label-row">
+        <label class="field-label" for="pep-syringe">Spritzengröße (U-100)</label>
+        <output class="field-value" id="pep-syringe-out" for="pep-syringe">100&nbsp;IE · 1&nbsp;ml</output>
       </div>
-    </fieldset>
+      <div class="glass-slider" data-glass-slider>
+        <div class="glass-slider-track" aria-hidden="true"><div class="glass-slider-fill"></div></div>
+        <input id="pep-syringe" name="syringe" type="range" min="10" max="100" step="10" value="100" aria-valuetext="100 IE, 1 ml">
+        <div class="glass-slider-thumb" aria-hidden="true"></div>
+      </div>
+      <div class="glass-slider-scale" aria-hidden="true">
+        {%- for i in (1..10) %}<span style="--r: {{ i | minus: 1 | divided_by: 9.0 }}">{{ i | times: 10 }}</span>{% endfor %}
+      </div>
+    </div>
   </form>
 
   <section class="calc-card calc-result" aria-labelledby="pep-result-heading">

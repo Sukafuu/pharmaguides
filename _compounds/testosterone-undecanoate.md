@@ -2,7 +2,7 @@
 title: Testosterone Undecanoate
 description: Extrem lang wirksamer Depot-Ester von Testosteron.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Oral, AAS, Hormonachse]
+labels: [Systemisch, Intramuskulär, Oral, AAS, Hormonachse, Muskelaufbau, Libido]
 ---
 
 # Testosterone Undecanoate
@@ -15,7 +15,7 @@ Testosterone Undecanoate wird als Öl-Depot **intramuskulär** injiziert und wir
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Libido
 
 ## Studienjahre
 

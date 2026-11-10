@@ -2,7 +2,7 @@
 title: Dapoxetine
 description: Kurz wirksamer selektiver Serotonin-Wiederaufnahmehemmer (SSRI) zur Verzögerung der Ejakulation.
 date: 2026-10-30
-labels: [Systemisch, Oral, ZNS, Libido]
+labels: [Systemisch, Oral, ZNS, Libido, Potenz]
 ---
 
 # Dapoxetine
@@ -15,7 +15,7 @@ Dapoxetine wird bei Bedarf 1–3 Stunden vorab **oral** eingenommen und wirkt **
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): ZNS, Libido
+- Typische Off-Label-Nutzungsfelder (aus Labels): ZNS, Libido, Potenz
 
 ## Studienjahre
 

@@ -1,0 +1,42 @@
+---
+layout: default
+title: Blutbild
+description: Alle gängigen Blutwerte verständlich erklärt – nach Gruppen sortiert, mit Normwerten und den häufigsten Ursachen für erhöhte oder erniedrigte Werte.
+---
+{% assign groups = site.blutbild | sort: "order" %}
+{% assign marker_count = 0 %}{% for group in groups %}{% assign marker_count = marker_count | plus: group.markers.size %}{% endfor %}
+{% capture chevron %}<svg class="row-chevron" viewBox="0 0 8 14" aria-hidden="true"><path d="M1 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>{% endcapture %}
+<div class="page-header">
+  <h1 class="large-title">Blutbild</h1>
+  <p class="intro">{{ marker_count }} Blutwerte verständlich erklärt: was jeder Biomarker aussagt, welche Normwerte für Erwachsene gelten und was hinter erhöhten oder erniedrigten Werten stecken kann. Wählen Sie eine Gruppe – oder suchen Sie in allen Werten.</p>
+  {% include blutbild-note.html %}
+</div>
+
+<ul class="list">
+  <li class="row card blood-all-card">
+    <a class="card-inner" href="{{ '/blutbild/alle/' | relative_url }}">
+      <div class="card-body">
+        <h2 class="row-title">Alle Blutwerte</h2>
+        <p class="row-text">Sämtliche {{ marker_count }} Werte auf einer Seite – mit Suche nach Name oder Abkürzung, ideal zum schnellen Nachschlagen eines bestimmten Werts.</p>
+      </div>
+      <div class="card-footer">
+        <span class="row-meta"><span class="tag">{{ groups.size }} Gruppen</span><span class="tag">{{ marker_count }} Werte</span></span>
+        <span class="card-action"><span class="action-text">Alle anzeigen</span>{{ chevron }}</span>
+      </div>
+    </a>
+  </li>
+  {% for group in groups %}
+  <li class="row card">
+    <a class="card-inner" href="{{ group.url | relative_url }}">
+      <div class="card-body">
+        <h2 class="row-title">{{ group.title }}</h2>
+        <p class="row-text">{{ group.description }}</p>
+      </div>
+      <div class="card-footer">
+        <span class="row-meta">{% for marker in group.markers limit: 4 %}<span class="tag">{{ marker.abbr | default: marker.name }}</span>{% endfor %}{% if group.markers.size > 4 %}<span class="tag">+{{ group.markers.size | minus: 4 }}</span>{% endif %}</span>
+        <span class="card-action"><span class="action-text">{{ group.markers.size }} Werte</span>{{ chevron }}</span>
+      </div>
+    </a>
+  </li>
+  {% endfor %}
+</ul>

@@ -2,7 +2,7 @@
 title: Salbutamol (Albuterol)
 description: Kurz wirksamer Beta-2-Adrenozeptor-Agonist zur Erweiterung der Bronchien und Förderung der Lipolyse.
 date: 2026-10-30
-labels: [Systemisch, Oral, Inhalativ, Atemwege, Stoffwechsel]
+labels: [Systemisch, Oral, Inhalativ, Atemwege, Stoffwechsel, Fettabbau]
 ---
 
 # Salbutamol (Albuterol)
@@ -15,7 +15,7 @@ Salbutamol wirkt bei **oraler** Einnahme (Tabletten) **systemisch** thermogen un
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Atemwege, Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Atemwege, Stoffwechsel, Fettabbau
 
 ## Studienjahre
 

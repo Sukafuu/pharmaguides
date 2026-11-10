@@ -15,11 +15,20 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
     <input id="compound-query" type="search" placeholder="Wirkstoff oder Anwendungsgebiet eingeben …" autocomplete="off">
   </form>
   <div class="compound-facets">
+    {% assign compound_labels = site.compounds | map: "labels" | join: "|" | split: "|" | uniq | sort_natural %}
+    {% assign grouped_labels = site.data.compound_facets | map: "labels" | join: "|" | split: "|" %}
+    {% for facet in site.data.compound_facets %}
     <div class="compound-facet">
-      <h2 class="facet-heading">Anwendungsgebiet</h2>
-      <div class="tokens" role="group" aria-label="Nach Anwendungsgebiet filtern">
-        {% assign compound_labels = site.compounds | map: "labels" | join: "|" | split: "|" | uniq | sort_natural %}
-        {% for label in compound_labels %}{% if label != "" %}<button class="token" type="button" data-filter="{{ label | escape }}" aria-pressed="false">{{ label }}</button>{% endif %}{% endfor %}
+      <h2 class="facet-heading">{{ facet.name }}</h2>
+      <div class="tokens" role="group" aria-label="Nach {{ facet.name }} filtern">
+        {% for label in compound_labels %}{% if facet.labels contains label %}<button class="token" type="button" data-group="{{ facet.name | escape }}" data-filter="{{ label | escape }}" aria-pressed="false">{{ label }}</button>{% endif %}{% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+    <div class="compound-facet">
+      <h2 class="facet-heading">Einsatzgebiet</h2>
+      <div class="tokens" role="group" aria-label="Nach Einsatzgebiet filtern">
+        {% for label in compound_labels %}{% if label != "" %}{% unless grouped_labels contains label %}<button class="token" type="button" data-group="Einsatzgebiet" data-filter="{{ label | escape }}" aria-pressed="false">{{ label }}</button>{% endunless %}{% endif %}{% endfor %}
       </div>
     </div>
   </div>

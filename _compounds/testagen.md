@@ -2,7 +2,7 @@
 title: Testagen
 description: Bioregulator-Tetrapeptid (KEDG) zur Unterstützung der Hodenfunktion und Hormonachse.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Oral, Peptid, Hormonachse, Fruchtbarkeit]
 ---
 
 # Testagen
@@ -15,7 +15,7 @@ Testagen wirkt **systemisch** nach **subkutaner** oder **oraler** Verabreichung 
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Fruchtbarkeit
 
 ## Studienjahre
 

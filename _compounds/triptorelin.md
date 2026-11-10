@@ -2,7 +2,7 @@
 title: Triptorelin
 description: Hochpotenter GnRH-Agonist zur Beeinflussung der Hypophysen-Gonaden-Achse.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse, Fruchtbarkeit, PCT, Onkologie, Prostata]
 ---
 
 # Triptorelin
@@ -15,7 +15,7 @@ Triptorelin wird **subkutan** oder **intramuskulär** injiziert und wirkt **syst
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Fruchtbarkeit, PCT, Onkologie, Prostata
 
 ## Studienjahre
 

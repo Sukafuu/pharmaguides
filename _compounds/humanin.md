@@ -2,7 +2,7 @@
 title: Humanin
 description: Mitochondriales Mikro-Peptid mit zellschützenden und neuroprotektiven Eigenschaften.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Zellschutz]
+labels: [Systemisch, Subkutan, Peptid, Zellschutz, Anti-Aging]
 ---
 
 # Humanin
@@ -15,7 +15,7 @@ Humanin wird **subkutan** injiziert und wirkt **systemisch** auf zellulärer und
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Zellschutz
+- Typische Off-Label-Nutzungsfelder (aus Labels): Zellschutz, Anti-Aging
 
 ## Studienjahre
 

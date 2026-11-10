@@ -2,7 +2,7 @@
 title: Vardenafil (Levitra)
 description: Selektiver und potenter PDE-5-Hemmer zur Förderung der Durchblutung und Erektionsfähigkeit.
 date: 2026-10-30
-labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung]
+labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung, Potenz]
 ---
 
 # Vardenafil (Levitra)
@@ -15,7 +15,7 @@ Vardenafil wird **oral** eingenommen und wirkt **systemisch** über ca. 4–6 St
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Durchblutung
+- Typische Off-Label-Nutzungsfelder (aus Labels): Durchblutung, Potenz
 
 ## Studienjahre
 

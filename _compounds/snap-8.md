@@ -2,7 +2,7 @@
 title: SNAP-8 (Acetyl Octapeptide-3)
 description: Topisches Anti-Falten-Peptid zur Entspannung der mimischen Gesichtsmuskulatur.
 date: 2026-10-30
-labels: [Topisch, Lokal, Peptid, Haut & Haare]
+labels: [Topisch, Lokal, Peptid, Haut & Haare, Anti-Aging]
 ---
 
 # SNAP-8 (Acetyl Octapeptide-3)
@@ -15,7 +15,7 @@ SNAP-8 wird **topisch** auf die Haut aufgetragen und wirkt **lokal**, indem es d
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Anti-Aging
 
 ## Studienjahre
 

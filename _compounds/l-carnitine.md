@@ -2,7 +2,7 @@
 title: L-Carnitine (Injektionslösung)
 description: Aminosäure-Verbindung zum Transport langkettiger Fettsäuren in die Mitochondrien.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, Stoffwechsel]
+labels: [Systemisch, Intramuskulär, Subkutan, Stoffwechsel, Fettabbau, Ausdauer]
 ---
 
 # L-Carnitine (Injektionslösung)
@@ -15,7 +15,7 @@ Injizierbares L-Carnitin (z. B. LC500) wird **intramuskulär** oder **subkutan**
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Ausdauer
 
 ## Studienjahre
 

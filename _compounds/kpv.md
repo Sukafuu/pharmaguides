@@ -2,7 +2,7 @@
 title: KPV
 description: Entzündungshemmendes Tripeptid-Fragment des Alpha-MSH.
 date: 2026-10-30
-labels: [Systemisch, Lokal, Oral, Subkutan, Topisch, Peptid, Entzündungshemmung]
+labels: [Systemisch, Lokal, Oral, Subkutan, Topisch, Peptid, Entzündungshemmung, Magen-Darm, Haut & Haare]
 ---
 
 # KPV
@@ -15,7 +15,7 @@ KPV wirkt je nach Darreichungsform **lokal** im Darm (**oral** als Kapsel), **to
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Entzündungshemmung
+- Typische Off-Label-Nutzungsfelder (aus Labels): Entzündungshemmung, Magen-Darm, Haut & Haare
 
 ## Studienjahre
 

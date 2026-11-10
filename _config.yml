@@ -14,6 +14,10 @@ collections:
   compounds:
     output: true
     permalink: /compounds/:name/
+  # Blutwerte: eine Datei je Gruppe, Biomarker stehen im Front Matter (markers)
+  blutbild:
+    output: true
+    permalink: /blutbild/:name/
 
 defaults:
   - scope:
@@ -26,6 +30,11 @@ defaults:
       type: compounds
     values:
       layout: guide
+  - scope:
+      path: ""
+      type: blutbild
+    values:
+      layout: blutbild
 
 exclude:
   - README.md

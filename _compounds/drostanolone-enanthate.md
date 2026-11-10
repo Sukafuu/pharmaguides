@@ -2,7 +2,7 @@
 title: Drostanolone Enanthate (Masteron E)
 description: Lang wirksamer Enanthate-Ester von Drostanolon für selteneres Injizieren.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Östrogenkontrolle]
 ---
 
 # Drostanolone Enanthate (Masteron E)
@@ -15,7 +15,7 @@ Drostanolone Enanthate wird **intramuskulär** injiziert und wirkt über mehrere
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Östrogenkontrolle
 
 ## Studienjahre
 

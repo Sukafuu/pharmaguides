@@ -1,0 +1,91 @@
+---
+layout: default
+title: Freies-Testosteron-Rechner
+description: Freies und bioverfügbares Testosteron aus Gesamttestosteron, SHBG und Albumin nach der Vermeulen-Formel berechnen.
+---
+<a class="back" href="{{ '/rechner/' | relative_url }}">
+  <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Alle Rechner</span>
+</a>
+
+<div class="page-header">
+  <h1 class="large-title">Freies-Testosteron-Rechner</h1>
+  <p class="intro">Nur ein kleiner Teil des Testosterons im Blut ist ungebunden und damit direkt wirksam. Der Rechner schätzt das freie und bioverfügbare Testosteron aus Gesamttestosteron, SHBG und Albumin nach der Formel von Vermeulen.</p>
+</div>
+
+<div class="calc-layout">
+  <form class="calc-card" id="ft-calc" novalidate>
+    <h2 class="sidebar-heading">Laborwerte</h2>
+
+    <div class="field">
+      <label class="field-label" for="ft-albumin">Albumin</label>
+      <div class="input-unit">
+        <input class="calc-input" id="ft-albumin" name="albumin" type="text" inputmode="decimal" autocomplete="off" value="43,0" aria-describedby="ft-albumin-hint">
+        <span class="unit" aria-hidden="true">g/l</span>
+      </div>
+      <span class="field-hint" id="ft-albumin-hint">Liegt kein aktueller Albuminwert vor, wird mit dem voreingestellten Wert von 43&nbsp;g/l gerechnet. Einen gemessenen Wert bitte hier eintragen.</span>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="ft-total">Testosteron</label>
+      <div class="input-unit">
+        <input class="calc-input" id="ft-total" name="total" type="text" inputmode="decimal" autocomplete="off" value="4,5">
+        <span class="unit" aria-hidden="true">µg/l</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="field-label" for="ft-shbg"><abbr title="Sexualhormon-bindendes Globulin">SHBG</abbr></label>
+      <div class="input-unit">
+        <input class="calc-input" id="ft-shbg" name="shbg" type="text" inputmode="decimal" autocomplete="off" value="35">
+        <span class="unit" aria-hidden="true">nmol/l</span>
+      </div>
+    </div>
+  </form>
+
+  <section class="calc-card calc-result" aria-labelledby="ft-result-heading">
+    <h2 class="sidebar-heading" id="ft-result-heading">Ergebnis</h2>
+    <div aria-live="polite" aria-atomic="true">
+      <p class="result-primary">
+        <span class="result-label">Freies Testosteron</span>
+        <span class="result-value"><output id="ft-free">–</output> <small>µg/l</small></span>
+      </p>
+
+      <dl class="result-list">
+        <div><dt>Bioverfügbares Testosteron</dt><dd><output id="ft-bio">–</output>&nbsp;µg/l</dd></div>
+      </dl>
+
+      <p class="callout" id="ft-rating" hidden></p>
+    </div>
+
+    <details class="formula">
+      <summary>Rechenweg</summary>
+      <p>TT (nmol/l) = Testosteron (µg/l) × 3,467<br>
+      N = K<sub>TA</sub> × Albumin (g/l) ÷ 69.000 + 1 (K<sub>TA</sub> = 36.000&nbsp;l/mol)<br>
+      a = K<sub>TS</sub> × N, b = SHBG − TT + N, c = −TT ÷ K<sub>TS</sub> (K<sub>TS</sub> = 10<sup>9</sup>&nbsp;l/mol)<br>
+      FT (µg/l) = (√(b² − 4ac) − b) ÷ (2a) × K<sub>TS</sub> ÷ 3,467<br>
+      Bioverfügbares Testosteron (µg/l) = N × FT<br>
+      Ergebnisse auf drei Nachkommastellen gerundet.</p>
+      <p class="formula-live" id="ft-formula"></p>
+    </details>
+  </section>
+</div>
+
+<div class="content calc-info">
+  <ul>
+    <li><strong>Bindung im Blut:</strong> Testosteron ist zu über 97&nbsp;% an Proteine gebunden – überwiegend fest an SHBG, schwächer an Albumin. Nur etwa 1–3&nbsp;% liegen frei vor. Freies und albumingebundenes Testosteron bilden zusammen das bioverfügbare Testosteron.</li>
+    <li><strong>Wann sinnvoll:</strong> Vor allem bei grenzwertigem Gesamttestosteron oder veränderter SHBG-Konzentration, z.&nbsp;B. bei Übergewicht, Diabetes, im Alter oder bei Schilddrüsen- und Lebererkrankungen.</li>
+    <li><strong>Blutentnahme:</strong> Morgens nüchtern zwischen 7 und 11&nbsp;Uhr; ein niedriger Wert sollte durch eine zweite Messung bestätigt werden.</li>
+    <li><strong>Einheiten:</strong> 1&nbsp;µg/l entspricht 1&nbsp;ng/ml bzw. 100&nbsp;ng/dl; 1&nbsp;µg/l Testosteron ≈ 3,467&nbsp;nmol/l.</li>
+  </ul>
+  <blockquote>
+    <p><strong>Wichtig:</strong> Das Ergebnis ist eine rechnerische Schätzung und ersetzt keine direkte Messung (Gleichgewichtsdialyse). Referenzbereiche sind labor- und methodenabhängig. Die Beurteilung gehört immer in ärztliche Hand.</p>
+  </blockquote>
+  <h2>Quellen</h2>
+  <ul>
+    <li>Vermeulen A., Verdonck L., Kaufman J. M.: A critical evaluation of simple methods for the estimation of free testosterone in serum. J Clin Endocrinol Metab 1999; 84(10): 3666–3672.</li>
+    <li>Bioscientia Healthcare: Rechner Medizinische Formeln – Freies Testosteron nach Vermeulen (Formel und Konstanten).</li>
+  </ul>
+</div>
+
+<script src="{{ '/assets/js/rechner.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>

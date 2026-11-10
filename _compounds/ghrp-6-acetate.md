@@ -2,7 +2,7 @@
 title: GHRP-6 Acetate
 description: Wachstumshormon-freisetzendes Peptid mit starker hungersteigernder Wirkung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Appetitsteigerung]
 ---
 
 # GHRP-6 Acetate
@@ -15,7 +15,7 @@ GHRP-6 wird **subkutan** verabreicht und wirkt **systemisch** als Ghrelin-Mimeti
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Appetitsteigerung
 
 ## Studienjahre
 

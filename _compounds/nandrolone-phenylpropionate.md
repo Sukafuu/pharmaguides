@@ -2,7 +2,7 @@
 title: Nandrolone Phenylpropionate (NPP)
 description: Kürzer wirksamer Phenylpropionat-Ester von Nandrolon für eine schnellere Steuerung.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Gelenke]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Gelenke, Knochen, Blutbildung]
 ---
 
 # Nandrolone Phenylpropionate (NPP)
@@ -15,7 +15,7 @@ NPP wird alle 2–3 Tage **intramuskulär** injiziert und entfaltet **systemisch
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Gelenke
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Gelenke, Knochen, Blutbildung
 
 ## Studienjahre
 

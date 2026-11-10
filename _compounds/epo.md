@@ -2,7 +2,7 @@
 title: EPO (Erythropoetin)
 description: Glykoprotein-Hormon zur Stimulation der Bildung roter Blutkörperchen.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intravenös, Peptid, Blutbildung]
+labels: [Systemisch, Subkutan, Intravenös, Peptid, Blutbildung, Ausdauer]
 ---
 
 # EPO (Erythropoetin)
@@ -15,7 +15,7 @@ EPO wird **subkutan** oder **intravenös** injiziert und wirkt **systemisch** au
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Blutbildung
+- Typische Off-Label-Nutzungsfelder (aus Labels): Blutbildung, Ausdauer
 
 ## Studienjahre
 

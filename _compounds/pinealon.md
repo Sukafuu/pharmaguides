@@ -2,7 +2,7 @@
 title: Pinealon
 description: Kurzkettiges Bioregulator-Tripeptid (EDR) zum Schutz von Nervenzellen.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Intranasal, Peptid, Nootropikum]
+labels: [Systemisch, Subkutan, Oral, Intranasal, Peptid, Nootropikum, Schlaf, Zellschutz]
 ---
 
 # Pinealon
@@ -15,7 +15,7 @@ Pinealon wirkt **systemisch** (sowohl nach **subkutaner**, **intranasaler** als 
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum, Schlaf, Zellschutz
 
 ## Studienjahre
 

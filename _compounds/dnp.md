@@ -2,7 +2,7 @@
 title: DNP (2,4-Dinitrophenol)
 description: Potenter zellulärer Entkoppler der oxidativen Phosphorylierung mit starker Wärmeentwicklung.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel]
+labels: [Systemisch, Oral, Stoffwechsel, Fettabbau]
 ---
 
 # DNP (2,4-Dinitrophenol)
@@ -15,7 +15,7 @@ DNP wird **oral** eingenommen und wirkt **systemisch** in den Mitochondrien, ind
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau
 
 ## Studienjahre
 

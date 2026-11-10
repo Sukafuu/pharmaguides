@@ -2,7 +2,7 @@
 title: Tirzepatide
 description: Duales GIP/GLP-1-Rezeptor-Agonist-Peptid zur Blutzucker- und Gewichtsregulierung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel, Fettabbau, Leber]
 ---
 
 # Tirzepatide
@@ -15,7 +15,7 @@ Tirzepatide wirkt **systemisch** (meist durch subkutane Injektion, teils auch al
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Leber
 
 ## Studienjahre
 

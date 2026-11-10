@@ -2,7 +2,7 @@
 title: Ovagen
 description: Bioregulator-Tripeptid (EDL) zum Schutz und zur Regeneration von Leber und Magen-Darm-Trakt.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Organe]
+labels: [Systemisch, Subkutan, Oral, Peptid, Organe, Leber, Magen-Darm]
 ---
 
 # Ovagen
@@ -15,7 +15,7 @@ Ovagen wird **subkutan** oder **oral** angewendet und wirkt **systemisch** auf d
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Organe
+- Typische Off-Label-Nutzungsfelder (aus Labels): Organe, Leber, Magen-Darm
 
 ## Studienjahre
 

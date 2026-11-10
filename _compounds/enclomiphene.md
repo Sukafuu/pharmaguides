@@ -2,7 +2,7 @@
 title: Enclomiphene (Androxal)
 description: Reines trans-Isomer von Clomifen (SERM) zur gezielten Steigerung von LH, FSH und Testosteron.
 date: 2026-10-30
-labels: [Systemisch, Oral, SERM, Hormonachse]
+labels: [Systemisch, Oral, SERM, Hormonachse, Fruchtbarkeit, PCT]
 ---
 
 # Enclomiphene (Androxal)
@@ -15,7 +15,7 @@ Enclomiphene wird **oral** eingenommen und wirkt **systemisch** als reiner Östr
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Fruchtbarkeit, PCT
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Hyaluronic Acid (Hyaluronsäure)
 description: Natürliches Polysaccharid zur Feuchtigkeitsbindung in Haut und Gelenken.
 date: 2026-10-30
-labels: [Lokal, Topisch, Intraartikulär, Haut & Gelenke]
+labels: [Lokal, Topisch, Intraartikulär, Haut & Haare, Gelenke]
 ---
 
 # Hyaluronic Acid (Hyaluronsäure)
@@ -15,7 +15,7 @@ Hyaluronsäure wirkt **lokal** – entweder **topisch** auf der Haut zur Feuchti
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Gelenke
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Gelenke
 
 ## Studienjahre
 

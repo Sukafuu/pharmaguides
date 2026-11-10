@@ -2,7 +2,7 @@
 title: Trenbolone Base (No Ester)
 description: Unverestertes Trenbolon für einen unmittelbaren Wirkungseintritt vor dem Training.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau]
 ---
 
 # Trenbolone Base (No Ester)
@@ -15,7 +15,7 @@ Trenbolone Base wird **intramuskulär** injiziert und wirkt sofort **systemisch*
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Fettabbau
 
 ## Studienjahre
 

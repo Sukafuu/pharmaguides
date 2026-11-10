@@ -2,7 +2,7 @@
 title: Cerebrolysin
 description: Neuropeptid-Präparat zur neuroprotektiven und neurotrophen Unterstützung des Gehirns.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Intravenös, Peptid, Nootropikum]
+labels: [Systemisch, Intramuskulär, Intravenös, Peptid, Nootropikum, Zellschutz]
 ---
 
 # Cerebrolysin
@@ -15,7 +15,7 @@ Cerebrolysin wird **intramuskulär** oder **intravenös** verabreicht und wirkt 
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum, Zellschutz
 
 ## Studienjahre
 

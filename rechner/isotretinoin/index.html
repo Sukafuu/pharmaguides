@@ -43,14 +43,26 @@ description: Kumulative Isotretinoin-Zieldosis nach Körpergewicht, gewichtsbezo
       </div>
     </fieldset>
 
-    <div class="field">
-      <label class="field-label" for="iso-taken">Bisherige Einnahmetage <span class="optional">(optional)</span></label>
-      <div class="input-unit">
-        <input class="calc-input" id="iso-taken" name="taken" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="iso-taken-hint">
-        <span class="unit" aria-hidden="true">Tage</span>
+    <fieldset class="field" aria-describedby="iso-taken-hint">
+      <legend class="field-label">Bisherige Einnahme <span class="optional">(optional)</span></legend>
+      <div class="field-row">
+        <div class="field">
+          <label class="field-hint" for="iso-taken">Tage</label>
+          <div class="input-unit">
+            <input class="calc-input" id="iso-taken" name="taken" type="text" inputmode="numeric" autocomplete="off" value="0">
+            <span class="unit" aria-hidden="true">Tage</span>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-hint" for="iso-taken-total">Gesamtmilligramm</label>
+          <div class="input-unit">
+            <input class="calc-input" id="iso-taken-total" name="takenTotal" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 2400">
+            <span class="unit" aria-hidden="true">mg</span>
+          </div>
+        </div>
       </div>
-      <span class="field-hint" id="iso-taken-hint">Geben Sie die bisherige Anzahl an Einnahmetagen ein. Die Gesamtmenge wird mit der Tagesdosis oben berechnet.</span>
-    </div>
+      <span class="field-hint" id="iso-taken-hint">Tage zählen jeweils mit der oben angegebenen Tagesdosis. Bei unterschiedlichen Dosen stattdessen die insgesamt eingenommenen Milligramm angeben – dann werden die Tage ignoriert.</span>
+    </fieldset>
 
     <div class="field">
       <label class="field-label" for="iso-start-date">Berechnung ab</label>

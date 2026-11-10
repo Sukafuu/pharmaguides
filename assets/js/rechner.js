@@ -1,4 +1,4 @@
-/* Rechner: Peptid-Rekonstitution, Isotretinoin-Kumulativdosis & Kalorienbedarf */
+/* Rechner: Peptid-Rekonstitution, Isotretinoin-Kumulativdosis, Kalorienbedarf & freies Testosteron */
 (function () {
   "use strict";
 
@@ -49,6 +49,99 @@
     update();
   }
 
+  /* --- Glas-Slider ---------------------------------------------------
+     Natives <input type="range"> übernimmt Wert, Rasten, Tastatur und Screenreader.
+     Darüber liegt ein Glas-Knopf, der per Feder dem Wert folgt, beim Ziehen
+     elastisch in Zugrichtung nachgibt und sich mit der Geschwindigkeit dehnt. */
+  function initGlassSlider(root) {
+    const input = root.querySelector('input[type="range"]');
+    const thumb = root.querySelector(".glass-slider-thumb");
+    const fill = root.querySelector(".glass-slider-fill");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const min = Number(input.min);
+    const max = Number(input.max);
+    const MAX_GIVE = 14; // px, so weit gibt der Knopf höchstens nach
+    let x = 0, velocity = 0, press = 0, give = 0, dragging = false, frame = 0;
+
+    const restX = () => {
+      const width = root.clientWidth;
+      const thumbWidth = thumb.offsetWidth;
+      return thumbWidth / 2 + ((input.value - min) / (max - min)) * (width - thumbWidth);
+    };
+
+    function render(stretch) {
+      const base = 1 + 0.25 * press;
+      thumb.style.transform = `translateX(${x}px) scale(${base * (1 + stretch)}, ${base * (1 - stretch * 0.45)})`;
+      fill.style.width = `${Math.max(x, 0)}px`;
+    }
+
+    function step() {
+      const target = restX() + (dragging ? give : 0);
+      const pressTarget = dragging ? 1 : 0;
+      if (reducedMotion.matches) {
+        x = target;
+        velocity = 0;
+        press = pressTarget;
+      } else {
+        velocity = (velocity + (target - x) * 0.2) * 0.7;
+        x += velocity;
+        press += (pressTarget - press) * 0.25;
+      }
+      const stretch = reducedMotion.matches ? 0 : Math.min(Math.abs(velocity) * 0.03 + Math.abs(give) / 70, 0.4);
+      render(stretch);
+
+      const settled = Math.abs(target - x) < 0.1 && Math.abs(velocity) < 0.05 && Math.abs(pressTarget - press) < 0.01;
+      if (settled) {
+        x = target;
+        press = pressTarget;
+        render(Math.abs(give) / 70);
+        frame = 0;
+      } else {
+        frame = requestAnimationFrame(step);
+      }
+    }
+
+    const kick = () => {
+      if (!frame) frame = requestAnimationFrame(step);
+    };
+
+    function onMove(event) {
+      // Abstand Zeiger ↔ eingerastete Position, weich begrenzt (Gummiband)
+      const offset = event.clientX - root.getBoundingClientRect().left - restX();
+      give = Math.sign(offset) * MAX_GIVE * (1 - Math.exp(-Math.abs(offset) / (MAX_GIVE * 2.5)));
+      kick();
+    }
+
+    function release() {
+      dragging = false;
+      give = 0;
+      root.classList.remove("is-active");
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
+      kick();
+    }
+
+    input.addEventListener("pointerdown", (event) => {
+      dragging = true;
+      root.classList.add("is-active");
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", release);
+      window.addEventListener("pointercancel", release);
+      onMove(event);
+    });
+    input.addEventListener("input", kick);
+    new ResizeObserver(() => {
+      x = restX();
+      render(0);
+    }).observe(root);
+
+    x = restX();
+    render(0);
+  }
+
+  document.querySelectorAll("[data-glass-slider]").forEach(initGlassSlider);
+
   /* --- Peptid-Rechner ------------------------------------------------ */
   const peptide = document.getElementById("peptide-calc");
   if (peptide) {
@@ -59,9 +152,13 @@
       const waterMl = readNumber(peptide.elements.water);
       const doseInput = readNumber(peptide.elements.dose);
       const doseUnit = checked(peptide, "doseUnit");
-      const syringeUnits = Number(checked(peptide, "syringe"));
+      const syringeInput = peptide.elements.syringe;
+      const syringeUnits = Number(syringeInput.value);
+      const syringeLabel = `${syringeUnits} IE · ${fmt(syringeUnits / 100, 1)} ml`;
 
       doseUnitLabel.textContent = doseUnit;
+      setText("pep-syringe-out", syringeLabel);
+      syringeInput.setAttribute("aria-valuetext", syringeLabel.replace(" ·", ","));
       setText("pep-meter-max", `${syringeUnits} IE`);
 
       if (amountMg === null || waterMl === null || doseInput === null) {
@@ -114,25 +211,32 @@
       const daily = readNumber(iso.elements.daily);
       const takenDaysInput = iso.elements.taken;
       const takenDaysValue = readNumber(takenDaysInput, { allowZero: true });
+      const takenTotalInput = iso.elements.takenTotal;
+      const useTotal = takenTotalInput.value.trim() !== "";
+      const takenTotal = useTotal ? readNumber(takenTotalInput, { allowZero: true }) : null;
+      if (!useTotal) takenTotalInput.setAttribute("aria-invalid", "false");
       const takenDays = takenDaysValue !== null && Number.isInteger(takenDaysValue) ? takenDaysValue : null;
       if (takenDaysValue !== null && takenDays === null) takenDaysInput.setAttribute("aria-invalid", "true");
+      // Gesamtmenge (Fallback bei wechselnden Dosen) hat Vorrang; Einnahmetage gelten dann nicht.
+      if (useTotal) takenDaysInput.setAttribute("aria-invalid", "false");
+      const takenValid = useTotal ? takenTotal !== null : takenDays !== null;
       const targetPerKg = Number(checked(iso, "target"));
       const startDate = startDateInput.value ? new Date(`${startDateInput.value}T00:00:00`) : null;
       const validStartDate = startDate && Number.isFinite(startDate.getTime());
 
-      if (weight === null || daily === null || takenDays === null || !validStartDate) {
+      if (weight === null || daily === null || !takenValid || !validStartDate) {
         ["iso-months", "iso-days", "iso-total", "iso-taken-mg", "iso-remaining", "iso-mgkg", "iso-range", "iso-meter-max"].forEach((id) => setText(id, "–"));
         const endDateOutput = document.getElementById("iso-end-date");
         endDateOutput.removeAttribute("datetime");
         endDateOutput.textContent = "–";
         setText("iso-formula", "");
         setMeter("iso-meter", 0);
-        showCallout("iso-rating", "Bitte Körpergewicht und Tagesdosis größer als 0, bisherige Einnahmetage als ganze Zahl ab 0 und ein gültiges Berechnungsdatum eingeben.", true);
+        showCallout("iso-rating", "Bitte Körpergewicht und Tagesdosis größer als 0, bisherige Einnahmetage als ganze Zahl ab 0 bzw. Gesamtmenge ab 0 mg und ein gültiges Berechnungsdatum eingeben.", true);
         return;
       }
 
       const total = weight * targetPerKg;
-      const taken = takenDays * daily;
+      const taken = useTotal ? takenTotal : takenDays * daily;
       const remaining = Math.max(total - taken, 0);
       const days = Math.ceil(remaining / daily);
       const months = days / 30.44;
@@ -151,12 +255,14 @@
       setText("iso-mgkg", fmt(mgPerKg, 2));
       setText("iso-range", `${fmt(weight * 0.3, 0)}–${fmt(weight * 0.5, 0)}`);
       setText("iso-meter-max", `${fmt(total, 0)} mg`);
-      setText("iso-duration-label", takenDays > 0 ? "Verbleibende Therapiedauer" : "Voraussichtliche Therapiedauer");
+      setText("iso-duration-label", taken > 0 ? "Verbleibende Therapiedauer" : "Voraussichtliche Therapiedauer");
       setMeter("iso-meter", taken / total);
       setText(
         "iso-formula",
         `${fmt(weight)} kg × ${targetPerKg} mg/kg = ${fmt(total, 0)} mg · ` +
-        `${fmt(takenDays, 0)} Tage × ${fmt(daily)} mg/Tag = ${fmt(taken, 0)} mg eingenommen · ` +
+        (useTotal
+          ? `${fmt(taken, 0)} mg eingenommen (Gesamtmenge) · `
+          : `${fmt(takenDays, 0)} Tage × ${fmt(daily)} mg/Tag = ${fmt(taken, 0)} mg eingenommen · `) +
         `(${fmt(total, 0)} mg − ${fmt(taken, 0)} mg) ÷ ${fmt(daily)} mg/Tag = ${fmt(days, 0)} Tage · ` +
         `${fmt(daily)} mg ÷ ${fmt(weight)} kg = ${fmt(mgPerKg, 2)} mg/kg`
       );
@@ -351,5 +457,47 @@
     addTrainingRow();
     syncMethod();
     bind(kcal, calculate);
+  }
+
+  /* --- Freies-Testosteron-Rechner (Vermeulen 1999) ------------------- */
+  const ft = document.getElementById("ft-calc");
+  if (ft) {
+    const KTS = 1e9; // Assoziationskonstante Testosteron–SHBG (l/mol)
+    const KTA = 36000; // Assoziationskonstante Testosteron–Albumin (l/mol)
+    const MWA = 69000; // Molekulargewicht Albumin (g/mol)
+    const UG_TO_NMOL = 3.467; // 1 µg/l Testosteron = 3,467 nmol/l
+
+    bind(ft, function () {
+      const albumin = readNumber(ft.elements.albumin);
+      const testosteron = readNumber(ft.elements.total, { allowZero: true });
+      const shbg = readNumber(ft.elements.shbg, { allowZero: true });
+
+      if (albumin === null || testosteron === null || shbg === null) {
+        ["ft-free", "ft-bio"].forEach((id) => setText(id, "–"));
+        setText("ft-formula", "");
+        showCallout("ft-rating", "Bitte die markierten Felder prüfen: Albumin größer als 0, Testosteron und SHBG ab 0.", true);
+        return;
+      }
+
+      const tNmol = testosteron * UG_TO_NMOL;
+      const n = KTA * (albumin / MWA) + 1;
+      const a = KTS * n;
+      const b = shbg - tNmol + n;
+      const c = -tNmol / KTS;
+      const freeM = (Math.sqrt(b * b - 4 * a * c) - b) / (2 * a);
+      const free = Math.round(((freeM * KTS) / UG_TO_NMOL) * 1000) / 1000;
+      const bio = Math.round(((n * freeM * KTS) / UG_TO_NMOL) * 1000) / 1000;
+
+      setText("ft-free", fmt(free, 3));
+      setText("ft-bio", fmt(bio, 3));
+      setText(
+        "ft-formula",
+        `TT = ${fmt(testosteron, 3)} µg/l × 3,467 = ${fmt(tNmol, 3)} nmol/l · ` +
+        `N = 36.000 × ${fmt(albumin, 2)} g/l ÷ 69.000 + 1 = ${fmt(n, 3)} · ` +
+        `b = ${fmt(shbg, 2)} − ${fmt(tNmol, 3)} + ${fmt(n, 3)} = ${fmt(b, 3)} · ` +
+        `FT = ${fmt(free, 3)} µg/l · BAT = ${fmt(n, 3)} × FT = ${fmt(bio, 3)} µg/l`
+      );
+      showCallout("ft-rating", "");
+    });
   }
 })();

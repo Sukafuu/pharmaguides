@@ -2,7 +2,7 @@
 title: Ivermectin
 description: Breitband-Antiparasitikum aus der Gruppe der Avermectine.
 date: 2026-10-30
-labels: [Systemisch, Topisch, Oral, Infektiologie]
+labels: [Systemisch, Topisch, Oral, Infektiologie, Onkologie]
 ---
 
 # Ivermectin
@@ -15,7 +15,7 @@ Ivermectin wird **oral** eingenommen (oder bei Hauterkrankungen wie Rosazea **to
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Infektiologie
+- Typische Off-Label-Nutzungsfelder (aus Labels): Infektiologie, Onkologie
 
 ## Studienjahre
 

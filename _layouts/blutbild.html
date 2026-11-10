@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{% assign groups = site.blutbild | sort: "order" %}
+{% for group in groups %}{% if group.url == page.url %}{% assign index = forloop.index0 %}{% endif %}{% endfor %}
+{% assign next_index = index | plus: 1 %}
+{% assign prev = nil %}{% if index > 0 %}{% assign prev_index = index | minus: 1 %}{% assign prev = groups[prev_index] %}{% endif %}
+{% assign next = groups[next_index] %}
+<a class="back" href="{{ '/blutbild/' | relative_url }}">
+  <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span>Alle Gruppen</span>
+</a>
+
+<div class="page-header">
+  <h1 class="large-title">{{ page.title }}</h1>
+  <p class="intro">{{ page.description }}</p>
+  {% include blutbild-note.html %}
+</div>
+
+{% include blutbild-markers.html markers=page.markers %}
+
+<nav class="blood-pager" aria-label="Weitere Gruppen">
+  {% if prev %}<a class="text-button" href="{{ prev.url | relative_url }}" rel="prev">← {{ prev.title }}</a>{% endif %}
+  <a class="text-button" href="{{ '/blutbild/alle/' | relative_url }}">Alle Blutwerte</a>
+  {% if next %}<a class="text-button" href="{{ next.url | relative_url }}" rel="next">{{ next.title }} →</a>{% endif %}
+</nav>

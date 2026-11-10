@@ -2,7 +2,7 @@
 title: Selank
 description: Synthetisches Tuftsin-Analogon mit anxiolytischer (angstlösender) und nootropischer Wirkung.
 date: 2026-10-30
-labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum]
+labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung, Immunsystem]
 ---
 
 # Selank
@@ -15,7 +15,7 @@ Selank wird meist **intranasal** oder **subkutan** angewendet und wirkt **system
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum, Stimmung, Immunsystem
 
 ## Studienjahre
 

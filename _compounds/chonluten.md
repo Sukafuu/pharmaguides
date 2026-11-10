@@ -2,7 +2,7 @@
 title: Chonluten
 description: Kurzkettiges Bioregulator-Tripeptid (EDG) für die Schleimhaut der Atemwege und des Magens.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Atemwege]
+labels: [Systemisch, Subkutan, Oral, Peptid, Atemwege, Magen-Darm]
 ---
 
 # Chonluten
@@ -15,7 +15,7 @@ Chonluten wirkt **systemisch** (**subkutan** oder **oral**), indem es die Genexp
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Atemwege
+- Typische Off-Label-Nutzungsfelder (aus Labels): Atemwege, Magen-Darm
 
 ## Studienjahre
 

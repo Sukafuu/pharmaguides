@@ -2,7 +2,7 @@
 title: BAM15
 description: Mitochondrialer Entkoppler zur Steigerung des zellulären Energieverbrauchs ohne Temperaturanstieg.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel]
+labels: [Systemisch, Oral, Stoffwechsel, Fettabbau]
 ---
 
 # BAM15
@@ -15,7 +15,7 @@ BAM15 wird **oral** eingenommen und wirkt **systemisch** in den Mitochondrien al
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau
 
 ## Studienjahre
 

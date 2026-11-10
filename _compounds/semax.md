@@ -2,7 +2,7 @@
 title: Semax
 description: Heptapeptid-Analogon von ACTH (4-10) zur Steigerung von Fokus, BDNF und Neuroprotektion.
 date: 2026-10-30
-labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum]
+labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung, Zellschutz]
 ---
 
 # Semax
@@ -15,7 +15,7 @@ Semax wird vorwiegend **intranasal** oder **subkutan** verabreicht und wirkt **s
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum, Stimmung, Zellschutz
 
 ## Studienjahre
 

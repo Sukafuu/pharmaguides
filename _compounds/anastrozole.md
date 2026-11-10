@@ -2,7 +2,7 @@
 title: Anastrozole (Arimidex)
 description: Nicht-steroidaler, reversibler Aromatasehemmer zur Reduktion der Östrogensynthese.
 date: 2026-10-30
-labels: [Systemisch, Oral, Aromatasehemmer, Hormonachse]
+labels: [Systemisch, Oral, Aromatasehemmer, Hormonachse, Östrogenkontrolle, Fruchtbarkeit, Onkologie]
 ---
 
 # Anastrozole (Arimidex)
@@ -15,7 +15,7 @@ Anastrozole wird **oral** eingenommen und wirkt **systemisch** durch kompetitive
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Aromatasehemmer, Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Östrogenkontrolle, Fruchtbarkeit, Onkologie
 
 ## Studienjahre
 

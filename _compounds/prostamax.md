@@ -2,7 +2,7 @@
 title: Prostamax
 description: Bioregulator-Tetrapeptid (KEDP) zur Unterstützung des Prostatagewebes.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Organe]
+labels: [Systemisch, Subkutan, Oral, Peptid, Organe, Prostata]
 ---
 
 # Prostamax
@@ -15,7 +15,7 @@ Prostamax wirkt **systemisch** nach **subkutaner** oder **oraler** Gabe, indem e
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Organe
+- Typische Off-Label-Nutzungsfelder (aus Labels): Organe, Prostata
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Cabergoline (Cabergolin)
 description: Lang wirksamer Dopamin-D2-Rezeptor-Agonist zur Senkung des Prolaktinspiegels.
 date: 2026-10-30
-labels: [Systemisch, Oral, Hormonachse]
+labels: [Systemisch, Oral, Hormonachse, Libido, Fruchtbarkeit]
 ---
 
 # Cabergoline (Cabergolin)
@@ -15,7 +15,7 @@ Cabergoline wird **oral** eingenommen und wirkt **systemisch** an den Dopamin-D2
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Libido, Fruchtbarkeit
 
 ## Studienjahre
 

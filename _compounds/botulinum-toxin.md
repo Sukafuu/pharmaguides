@@ -2,7 +2,7 @@
 title: Botulinum Toxin
 description: Neurotoxin zur temporären Hemmung der Erregungsübertragung von Nerven auf Muskeln.
 date: 2026-10-30
-labels: [Lokal, Intramuskulär, Subkutan, Haut & Muskeln]
+labels: [Lokal, Intramuskulär, Subkutan, Haut & Haare, Schmerz]
 ---
 
 # Botulinum Toxin
@@ -15,7 +15,7 @@ Botulinumtoxin wird in kleinsten Dosen direkt in die Zielmuskulatur injiziert un
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Muskeln
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Schmerz
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Trenbolone Acetate
 description: Kurz wirksames, extrem potentes 19-Nor-Steroid für Muskelhärte, Kraft und Nährstoffverteilung.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau]
 ---
 
 # Trenbolone Acetate
@@ -15,7 +15,7 @@ Trenbolone Acetate wird alle 1–2 Tage **intramuskulär** injiziert und wirkt *
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau
+- Typische Off-Label-Nutzungsfelder (aus Labels): Muskelaufbau, Fettabbau
 
 ## Studienjahre
 

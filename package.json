@@ -5,6 +5,7 @@
   "description": "Server-side access proxy for PharmaGuides",
   "scripts": {
     "start": "node server.js",
+    "serve": "bundle exec jekyll serve --livereload",
     "encrypt": "node scripts/encrypt-site.js",
     "test": "node --test tests/*.test.js"
   },

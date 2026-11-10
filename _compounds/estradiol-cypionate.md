@@ -2,7 +2,7 @@
 title: Estradiol Cypionate
 description: Lang wirksamer Ester des wichtigsten natürlichen Östrogens (17-Beta-Östradiol).
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, Hormonachse]
+labels: [Systemisch, Intramuskulär, Subkutan, Hormonachse, Knochen]
 ---
 
 # Estradiol Cypionate
@@ -15,7 +15,7 @@ Estradiol Cypionate wird **intramuskulär** oder **subkutan** injiziert und wirk
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Knochen
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Gonadorelin (GnRH)
 description: Synthetisches Gonadotropin-Releasing-Hormon zur Stimulation von LH und FSH.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Fruchtbarkeit, PCT]
 ---
 
 # Gonadorelin (GnRH)
@@ -15,7 +15,7 @@ Gonadorelin wird **subkutan** injiziert und wirkt **systemisch** auf die Hypophy
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Fruchtbarkeit, PCT
 
 ## Studienjahre
 

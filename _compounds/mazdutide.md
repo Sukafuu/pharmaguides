@@ -2,7 +2,7 @@
 title: Mazdutide
 description: Dualer GLP-1- und Glucagon-Rezeptor-Agonist zur Gewichtsreduktion.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau]
 ---
 
 # Mazdutide
@@ -15,7 +15,7 @@ Mazdutide wird **subkutan** injiziert und wirkt **systemisch**, indem es durch G
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau
 
 ## Studienjahre
 

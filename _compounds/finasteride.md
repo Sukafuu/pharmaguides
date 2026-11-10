@@ -2,7 +2,7 @@
 title: Finasteride
 description: Spezifischer Hemmer der 5-Alpha-Reduktase (Typ II und III) zur Senkung von DHT.
 date: 2026-10-30
-labels: [Systemisch, Topisch, Oral, Haut & Haare, Hormonachse]
+labels: [Systemisch, Topisch, Oral, Haut & Haare, Hormonachse, Prostata]
 ---
 
 # Finasteride
@@ -15,7 +15,7 @@ Finasteride wird meist **oral** eingenommen (oder **topisch** auf der Kopfhaut a
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Haut & Haare, Hormonachse, Prostata
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: GHRP-2 Acetate
 description: Potentes Wachstumshormon-Sekretagogum und Ghrelin-Rezeptor-Agonist.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Appetitsteigerung]
 ---
 
 # GHRP-2 Acetate
@@ -15,7 +15,7 @@ GHRP-2 wird **subkutan** injiziert und wirkt **systemisch** an der Hypophyse sow
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Appetitsteigerung
 
 ## Studienjahre
 

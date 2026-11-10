@@ -2,7 +2,7 @@
 title: Testosterone Base / Suspension (No Ester)
 description: Unverestertes, reines Testosteron für eine sofortige Wirkung innerhalb weniger Stunden.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse]
+labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido]
 ---
 
 # Testosterone Base / Suspension (No Ester)
@@ -15,7 +15,7 @@ Testosterone Base (in Öl oder als wässrige Suspension) wird meist vor dem Trai
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Muskelaufbau, Libido
 
 ## Studienjahre
 

@@ -1,0 +1,8 @@
+# Gruppierung der Compound-Labels für die Filter auf /compounds/.
+# Labels, die hier fehlen, landen automatisch in „Einsatzgebiet“.
+- name: Anwendungsweg
+  labels: [Oral, Subkutan, Intramuskulär, Intravenös, Intranasal, Inhalativ, Topisch, Intraartikulär, Intrakavernös]
+- name: Wirkort
+  labels: [Systemisch, Lokal]
+- name: Wirkstoffklasse
+  labels: [AAS, SARM, SERM, Aromatasehemmer, PDE-5-Hemmer, Peptid, Nootropikum, Antioxidans, Vitamine]

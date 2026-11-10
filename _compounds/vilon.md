@@ -2,7 +2,7 @@
 title: Vilon
 description: Immunmodulatorisches Bioregulator-Dipeptid (KE) zur Geweberegeneration.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Immunsystem]
+labels: [Systemisch, Subkutan, Oral, Peptid, Immunsystem, Anti-Aging, Regeneration]
 ---
 
 # Vilon
@@ -15,7 +15,7 @@ Vilon ist das kürzeste Bioregulator-Peptid und wirkt **systemisch** (**subkutan
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem
+- Typische Off-Label-Nutzungsfelder (aus Labels): Immunsystem, Anti-Aging, Regeneration
 
 ## Studienjahre
 

@@ -2,7 +2,7 @@
 title: Eloralintide
 description: Selektiver Amylin-Rezeptor-Agonist zur Regulierung des Energiestoffwechsels.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau]
 ---
 
 # Eloralintide
@@ -15,7 +15,7 @@ Eloralintide wird **subkutan** injiziert und wirkt **systemisch** über zentrale
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau
 
 ## Studienjahre
 

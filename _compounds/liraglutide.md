@@ -2,7 +2,7 @@
 title: Liraglutide
 description: Täglich zu verabreichender GLP-1-Rezeptor-Agonist zur Blutzucker- und Gewichtskontrolle.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Herz-Kreislauf]
 ---
 
 # Liraglutide
@@ -15,7 +15,7 @@ Liraglutide wird einmal täglich **subkutan** injiziert und wirkt **systemisch**
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Herz-Kreislauf
 
 ## Studienjahre
 

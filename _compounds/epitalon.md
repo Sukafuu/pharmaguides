@@ -2,7 +2,7 @@
 title: Epitalon (Epithalon)
 description: Synthetisches Tetrapeptid der Zirbeldrüse zur Aktivierung der Telomerase.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Anti-Aging]
+labels: [Systemisch, Subkutan, Peptid, Anti-Aging, Schlaf]
 ---
 
 # Epitalon (Epithalon)
@@ -15,7 +15,7 @@ Epitalon wird **subkutan** oder **intramuskulär** injiziert und wirkt **systemi
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Anti-Aging
+- Typische Off-Label-Nutzungsfelder (aus Labels): Anti-Aging, Schlaf
 
 ## Studienjahre
 

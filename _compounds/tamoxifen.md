@@ -2,7 +2,7 @@
 title: Tamoxifen (Nolvadex)
 description: Selektiver Östrogenrezeptor-Modulator (SERM) zur Blockade von Östrogenrezeptoren im Brustgewebe.
 date: 2026-10-30
-labels: [Systemisch, Oral, SERM, Hormonachse]
+labels: [Systemisch, Oral, SERM, Hormonachse, Östrogenkontrolle, Onkologie, PCT, Fruchtbarkeit]
 ---
 
 # Tamoxifen (Nolvadex)
@@ -15,7 +15,7 @@ Tamoxifen wird **oral** eingenommen und wirkt **systemisch** als Östrogen-Antag
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Östrogenkontrolle, Onkologie, PCT, Fruchtbarkeit
 
 ## Studienjahre
 

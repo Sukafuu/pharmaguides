@@ -2,7 +2,7 @@
 title: SLU-PP-332
 description: Agonist der Estrogen-Related Receptors (ERR alpha/beta/gamma) zur Förderung der Fettsäureoxidation.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel]
+labels: [Systemisch, Oral, Stoffwechsel, Fettabbau, Ausdauer]
 ---
 
 # SLU-PP-332
@@ -15,7 +15,7 @@ SLU-PP-332 wirkt nach **oraler** Einnahme **systemisch** als Trainings-Mimetikum
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel
+- Typische Off-Label-Nutzungsfelder (aus Labels): Stoffwechsel, Fettabbau, Ausdauer
 
 ## Studienjahre
 

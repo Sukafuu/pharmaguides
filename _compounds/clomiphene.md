@@ -2,7 +2,7 @@
 title: Clomiphene (Clomid)
 description: Selektiver Östrogenrezeptor-Modulator (SERM) zur Stimulation der körpereigenen LH/FSH-Achse.
 date: 2026-10-30
-labels: [Systemisch, Oral, SERM, Hormonachse]
+labels: [Systemisch, Oral, SERM, Hormonachse, Fruchtbarkeit, PCT]
 ---
 
 # Clomiphene (Clomid)
@@ -15,7 +15,7 @@ Clomiphene wird **oral** eingenommen und wirkt **systemisch**, indem es im Hypot
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse
+- Typische Off-Label-Nutzungsfelder (aus Labels): Hormonachse, Fruchtbarkeit, PCT
 
 ## Studienjahre
 

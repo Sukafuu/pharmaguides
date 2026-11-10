@@ -2,7 +2,7 @@
 title: Oxytocin Acetate
 description: Neuropeptid und Hormon zur Förderung sozialer Bindung und Entspannung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum]
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum, Stimmung, Libido]
 ---
 
 # Oxytocin Acetate
@@ -15,7 +15,7 @@ Oxytocin wird **intranasal** (für direkten ZNS-Übertritt) oder **subkutan** an
 
 ## Off-Label-Use
 
-- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum
+- Typische Off-Label-Nutzungsfelder (aus Labels): Nootropikum, Stimmung, Libido
 
 ## Studienjahre
 
