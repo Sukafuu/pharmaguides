@@ -160,7 +160,11 @@
 
   function layout() {
     const random = seeded(237);
-    const ring = Math.sqrt(nodes.length) * 22;
+    // Abstandsfaktor: skaliert alle Längen, Knotengrößen bleiben – mehr Luft zwischen den Knoten.
+    // Abstoßung wächst mit SPACING³, damit das Kräfteverhältnis gleich bleibt; die Rasterdichte
+    // (und damit die Rechenzeit) ändert sich nicht.
+    const SPACING = 1.5;
+    const ring = Math.sqrt(nodes.length) * 22 * SPACING;
     compoundNodes.forEach((node, index) => {
       const angle = (index / compoundNodes.length) * Math.PI * 2;
       node.x = Math.cos(angle) * ring;
@@ -180,8 +184,8 @@
           y += nodes[edge.a].y;
           count += 1;
         });
-        node.x = (x / count) * 0.8 + (random() - 0.5) * 60;
-        node.y = (y / count) * 0.8 + (random() - 0.5) * 60;
+        node.x = (x / count) * 0.8 + (random() - 0.5) * 60 * SPACING;
+        node.y = (y / count) * 0.8 + (random() - 0.5) * 60 * SPACING;
       });
     });
 
@@ -200,9 +204,9 @@
     let head = new Int32Array(0);
 
     const ITERATIONS = 240;
-    const CELL = 72;
-    const LINK = 34;
-    const REPULSION = 2200;
+    const CELL = 72 * SPACING;
+    const LINK = 34 * SPACING;
+    const REPULSION = 2200 * SPACING ** 3;
     const CUTOFF = REPULSION / (CELL * CELL * CELL);
 
     for (let step = 0; step < ITERATIONS; step++) {
@@ -262,7 +266,7 @@
               }
               const distance = Math.sqrt(d2);
               let force = (REPULSION / (d2 * distance) - CUTOFF) * alpha;
-              const overlap = r[i] + r[j] + 4 - distance;
+              const overlap = r[i] + r[j] + 10 - distance;
               if (overlap > 0) force += (overlap / distance) * 0.5;
               vx[i] -= dx * force;
               vy[i] -= dy * force;
@@ -277,9 +281,9 @@
         vx[i] -= x[i] * 0.0025 * alpha;
         vy[i] -= y[i] * 0.0025 * alpha;
         const speed = Math.sqrt(vx[i] * vx[i] + vy[i] * vy[i]);
-        if (speed > 40) {
-          vx[i] *= 40 / speed;
-          vy[i] *= 40 / speed;
+        if (speed > 40 * SPACING) {
+          vx[i] *= (40 * SPACING) / speed;
+          vy[i] *= (40 * SPACING) / speed;
         }
         x[i] += vx[i];
         y[i] += vy[i];
