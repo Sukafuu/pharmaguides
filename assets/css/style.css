@@ -2879,13 +2879,25 @@ main.wrap:has(> .trust-panel) {
   border-top-style: dotted;
 }
 
+/* Smaragd-Umgebungslicht hinter dem Netz, oben feines Kantenlicht */
 .network-stage {
   position: relative;
   height: clamp(420px, 72vh, 860px);
   border: 1px solid var(--card-border);
   border-radius: var(--radius);
-  background: var(--bg-subtle);
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 45%, var(--accent-soft), transparent 70%),
+    var(--bg-subtle);
+  box-shadow: inset 0 1px 0 var(--card-border-subtle), 0 12px 32px -18px rgba(0, 0, 0, 0.35);
   overflow: hidden;
+}
+
+.network-fx {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .network-canvas {
@@ -2920,7 +2932,20 @@ main.wrap:has(> .trust-panel) {
   font-size: 0.8125rem;
   line-height: 1.4;
   pointer-events: none;
-  box-shadow: var(--card-shadow-hover);
+  box-shadow: 0 6px 18px -6px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  scale: 0.94;
+  transform-origin: top left;
+  transition: opacity 0.12s var(--ease), scale 0.16s var(--ease);
+}
+
+.network-tooltip.is-flipped {
+  transform-origin: top right;
+}
+
+.network-tooltip.is-visible {
+  opacity: 1;
+  scale: 1;
 }
 
 .network-tooltip span {
@@ -2928,18 +2953,55 @@ main.wrap:has(> .trust-panel) {
   font-size: 0.75rem;
 }
 
+/* Schwebende Ansichtsleiste: eine Kapsel statt drei loser Buttons */
 .network-zoom {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 14px;
+  bottom: 14px;
   display: flex;
-  gap: 6px;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: 0 8px 22px -10px rgba(0, 0, 0, 0.35);
 }
 
 .network-zoom .text-button {
   min-width: 40px;
+  min-height: 36px;
   justify-content: center;
-  padding: 6px 12px;
+  padding: 4px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-weight: 600;
+  transition: background-color var(--transition-fast), scale 0.1s var(--ease);
+}
+
+.network-zoom .text-button:hover {
+  background: var(--fill-hover);
+}
+
+.network-zoom .text-button:active {
+  scale: 0.92;
+}
+
+.network-zoom .text-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-tooltip,
+  .network-zoom .text-button {
+    transition-property: opacity, background-color;
+    scale: none;
+  }
+
+  .network-tooltip.is-visible {
+    scale: none;
+  }
 }
 
 .network-hint {

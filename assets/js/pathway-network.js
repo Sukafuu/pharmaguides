@@ -18,6 +18,16 @@
     risk: "Risiko / Nebenwirkung"
   };
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const motion = () => !reduceMotion.matches;
+
+  // Bewegung (ms): Aufbau beim ersten Sichtbarwerden, Ausrollen des Pfads je Ebene,
+  // Laufzeit eines Signalimpulses pro Kante, Hover-Ring
+  const INTRO = 900;
+  const STAGE = 150;
+  const REVEAL = 320;
+  const PULSE = 1800;
+  const HOVER = 160;
+  const EASE_OUT = "cubic-bezier(0.16, 1, 0.3, 1)";
 
   function readJson(selector) {
     try {
@@ -34,6 +44,8 @@
 
   const canvas = root.querySelector("[data-network-canvas]");
   const ctx = canvas.getContext("2d");
+  const fxCanvas = root.querySelector("[data-network-fx]");
+  const fx = fxCanvas.getContext("2d");
   const tooltip = root.querySelector("[data-network-tooltip]");
   const detail = root.querySelector("[data-network-detail]");
   const chips = root.querySelector("[data-network-chips]");
@@ -284,6 +296,14 @@
 
   layout();
 
+  // Für den Aufbau-Effekt: Abstand jedes Knotens zum Zentrum (0 = Mitte, 1 = Rand)
+  const center = nodes.reduce((sum, node) => ({ x: sum.x + node.x / nodes.length, y: sum.y + node.y / nodes.length }), { x: 0, y: 0 });
+  const spreadMax = Math.max(...nodes.map((node) => Math.hypot(node.x - center.x, node.y - center.y))) || 1;
+  nodes.forEach((node) => {
+    node.spread = Math.hypot(node.x - center.x, node.y - center.y) / spreadMax;
+    node.kindIndex = ["compound", "effect", "risk", "pathway"].indexOf(node.kind);
+  });
+
   // ---------------------------------------------------------------------------
   // Auswahl und Hervorhebung
   // ---------------------------------------------------------------------------
@@ -291,57 +311,66 @@
   let selected = [];   // Wirkstoff-Knoten in Auswahlreihenfolge
   let focus = null;    // gewählter Signalweg- oder Wirkungsknoten
   let hovered = null;
+  let hoveredAt = 0;
   let highlight = null;
 
-  // reach: Knoten → Wirkstoffe der Auswahl, die ihn erreichen; edges: aktive Kanten
+  // reach: Knoten → Wirkstoffe der Auswahl, die ihn erreichen
+  // depth: Schritte vom Ausgangsknoten – steuert, in welcher Reihenfolge der Pfad aufleuchtet
+  // edges: aktive Kante → Knoten, von dem aus sie ausgerollt wird
   function computeHighlight(compoundIds, nodeId) {
     const reach = new Map();
-    const active = new Set();
-    const touch = (id, compound) => {
+    const depth = new Map();
+    const active = new Map();
+    const touch = (id, level, compound) => {
       let set = reach.get(id);
       if (!set) reach.set(id, (set = new Set()));
       if (compound != null) set.add(compound);
+      if (!depth.has(id) || depth.get(id) > level) depth.set(id, level);
+    };
+    const link = (id, from) => {
+      if (!active.has(id)) active.set(id, from);
     };
 
     if (nodeId != null) {
       const target = nodes[nodeId];
-      touch(nodeId);
+      touch(nodeId, 0);
       target.edges.forEach((id) => {
         const edge = edges[id];
         if (target.kind === "pathway") {
-          active.add(id);
-          touch(edge.a === nodeId ? edge.b : edge.a);
+          link(id, nodeId);
+          touch(edge.a === nodeId ? edge.b : edge.a, 1);
           return;
         }
         if (edge.b !== nodeId) return;
-        active.add(id);
-        touch(edge.a);
+        link(id, nodeId);
+        touch(edge.a, 1);
         edge.compounds.forEach((compound) => {
-          active.add(edgeIds.get(`${compound}>${edge.a}`));
-          touch(compound);
+          link(edgeIds.get(`${compound}>${edge.a}`), edge.a);
+          touch(compound, 2);
         });
       });
-      return { reach, edges: active, shared: new Set() };
+    } else {
+      compoundIds.forEach((c) => {
+        touch(c, 0, c);
+        nodes[c].links.forEach((entry) => {
+          touch(entry.pathway, 1, c);
+          link(edgeIds.get(`${c}>${entry.pathway}`), c);
+          entry.outcomes.forEach((o) => {
+            touch(o, 2, c);
+            link(edgeIds.get(`${entry.pathway}>${o}`), entry.pathway);
+          });
+        });
+      });
     }
 
-    compoundIds.forEach((c) => {
-      touch(c, c);
-      nodes[c].links.forEach((link) => {
-        touch(link.pathway, c);
-        active.add(edgeIds.get(`${c}>${link.pathway}`));
-        link.outcomes.forEach((o) => {
-          touch(o, c);
-          active.add(edgeIds.get(`${link.pathway}>${o}`));
-        });
-      });
-    });
     const shared = new Set();
     if (compoundIds.length > 1) {
       reach.forEach((set, id) => {
         if (nodes[id].kind !== "compound" && set.size > 1) shared.add(id);
       });
     }
-    return { reach, edges: active, shared };
+    const levels = Math.max(...depth.values());
+    return { reach, depth, edges: active, shared, at: performance.now(), span: levels * STAGE + REVEAL };
   }
 
   function refreshHighlight() {
@@ -352,7 +381,7 @@
       : computeHighlight([], hovered);
     else highlight = null;
     rebuildBuckets();
-    requestDraw();
+    requestFrame();
   }
 
   function selectCompound(id, additive) {
@@ -381,24 +410,43 @@
     refreshHighlight();
     renderChips();
     renderDetail();
+    // Detailpanel blendet beim Wechsel über, statt hart umzuspringen
+    if (detail.animate) {
+      detail.animate(motion()
+        ? [{ opacity: 0, translate: "0 6px" }, { opacity: 1, translate: "0 0" }]
+        : [{ opacity: 0 }, { opacity: 1 }], { duration: motion() ? 280 : 160, easing: EASE_OUT });
+    }
     syncUrl();
   }
 
   // ---------------------------------------------------------------------------
-  // Zeichnen (Canvas, nur bei Änderungen; Kanten und Knoten gebündelt je Stil)
+  // Zeichnen: Hauptebene (Netz) nur bei Änderungen, Effektebene (Impulse, Halos)
+  // läuft nur bei aktiver Auswahl und sichtbarem Canvas.
   // ---------------------------------------------------------------------------
 
-  const view = { x: 0, y: 0, k: 1 };
+  const view = { x: 0, y: 0, k: 1 };   // aktuell gezeigte Ansicht
+  const goal = { x: 0, y: 0, k: 1 };   // Zielansicht – die Ansicht gleitet dorthin
+  const glide = { x: 0, y: 0 };        // Trägheit nach dem Ziehen (px/ms)
   let width = 0;
   let height = 0;
   let ratio = 1;
   let colors = {};
   let fontFamily = "system-ui, sans-serif";
   let frame = 0;
+  let dirty = true;
+  let lastTime = 0;
+  let introAt = null;
+  let onscreen = true;
+  let baseAlpha = 1;
   let edgeBuckets = [];
+  const baseBuckets = { aktiviert: [], hemmt: [], moduliert: [] };
+  edges.forEach((edge, id) => baseBuckets[edge.mode || "aktiviert"].push(id));
   const sx = new Float32Array(nodes.length);
   const sy = new Float32Array(nodes.length);
   const sr = new Float32Array(nodes.length);
+  const shade = new Float32Array(nodes.length);              // sichtbare Deckkraft je Knoten
+  const alpha = new Float32Array(nodes.length).fill(1);      // animierte Hervorhebung je Knoten
+  const nodeLists = Array.from({ length: 4 * 11 }, () => []);
 
   function readColors() {
     const style = getComputedStyle(root);
@@ -406,7 +454,6 @@
     colors = {
       text: token("--text"),
       secondary: token("--secondary"),
-      tertiary: token("--tertiary"),
       surface: token("--surface"),
       bg: token("--bg-subtle"),
       accent: token("--accent"),
@@ -419,144 +466,300 @@
     });
   }
 
-  function edgeColor(edge) {
-    if (edge.target === "risk") return colors.warn;
-    if (edge.target === "effect") return colors.accent;
+  function edgeColor(target) {
+    if (target === "risk") return colors.warn;
+    if (target === "effect") return colors.accent;
     return colors.text;
   }
 
-  // Kanten-Bündel werden nur bei geänderter Auswahl neu berechnet, nicht pro Frame
+  // Aktive Kanten nach Stil bündeln – nur bei geänderter Auswahl, nicht pro Frame
   function rebuildBuckets() {
     const buckets = new Map();
-    const put = (key, style, id) => {
-      let bucket = buckets.get(key);
-      if (!bucket) buckets.set(key, (bucket = { ...style, list: [] }));
-      bucket.list.push(id);
-    };
-    edges.forEach((edge, id) => {
-      const dash = edge.mode || "aktiviert";
-      if (!highlight) {
-        put(`idle-${dash}`, { order: 0, color: colors.line, width: 1, alpha: 1, dash }, id);
-      } else if (highlight.edges.has(id)) {
+    if (highlight) {
+      highlight.edges.forEach((from, id) => {
+        const edge = edges[id];
+        const dash = edge.mode || "aktiviert";
         const strong = highlight.shared.has(edge.b);
-        put(`on-${edge.target}-${dash}-${strong}`, {
-          order: 2,
-          color: edgeColor(edge),
-          width: strong ? 2.4 : 1.4,
-          alpha: 0.9,
-          dash
-        }, id);
-      } else {
-        put(`off-${dash}`, { order: 1, color: colors.line, width: 1, alpha: 0.3, dash }, id);
+        const key = `${edge.target}-${dash}-${strong}`;
+        let bucket = buckets.get(key);
+        if (!bucket) buckets.set(key, (bucket = { target: edge.target, width: strong ? 2.4 : 1.5, dash, list: [] }));
+        bucket.list.push(id);
+      });
+    }
+    edgeBuckets = [...buckets.values()];
+  }
+
+  function requestFrame(redraw = true) {
+    if (redraw) dirty = true;
+    if (!frame) frame = requestAnimationFrame(tick);
+  }
+
+  const ease = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(1 - t, 4));
+  const introTime = (time) => (introAt == null ? 0 : (time - introAt) / INTRO);
+
+  function reveal(id, time) {
+    if (!motion()) return 1;
+    const from = highlight.edges.get(id);
+    return ease((time - highlight.at - highlight.depth.get(from) * STAGE) / REVEAL);
+  }
+
+  function tick(time) {
+    frame = 0;
+    const dt = lastTime ? Math.min(64, time - lastTime) : 16;
+    lastTime = time;
+    if (introAt == null && onscreen && width) {
+      introAt = motion() ? time : -Infinity;
+      // Eine aus der URL übernommene Auswahl leuchtet erst nach dem Aufbau auf
+      if (highlight && motion()) highlight.at = time + INTRO * 0.55;
+    }
+
+    const moving = stepView(dt);
+    const fading = stepFades(time, dt);
+    if (dirty || moving || fading) {
+      dirty = false;
+      draw(time);
+    }
+    const live = Boolean(highlight) && motion() && onscreen && !document.hidden;
+    drawFx(time, live);
+    if (moving || fading || live) requestFrame(false);
+    else lastTime = 0;
+  }
+
+  function stepView(dt) {
+    let changed = false;
+    if (glide.x || glide.y) {
+      view.x += glide.x * dt;
+      view.y += glide.y * dt;
+      goal.x += glide.x * dt;
+      goal.y += glide.y * dt;
+      const decay = Math.exp(-dt / 240);
+      glide.x *= decay;
+      glide.y *= decay;
+      if (Math.hypot(glide.x, glide.y) < 0.01) glide.x = glide.y = 0;
+      changed = true;
+    }
+    if (view.x === goal.x && view.y === goal.y && view.k === goal.k) return changed;
+    const near = Math.abs(goal.k - view.k) / goal.k < 0.0008 && Math.abs(goal.x - view.x) < 0.25 && Math.abs(goal.y - view.y) < 0.25;
+    if (near || !motion()) {
+      Object.assign(view, { x: goal.x, y: goal.y, k: goal.k });
+      return true;
+    }
+    const f = 1 - Math.exp(-dt / 80);
+    view.k = Math.exp(Math.log(view.k) + (Math.log(goal.k) - Math.log(view.k)) * f);
+    view.x += (goal.x - view.x) * f;
+    view.y += (goal.y - view.y) * f;
+    return true;
+  }
+
+  // Abdimmen und Aufhellen weich überblenden; Knoten leuchten Ebene für Ebene auf
+  function stepFades(time, dt) {
+    let changed = false;
+    const f = 1 - Math.exp(-dt / 90);
+    const since = highlight ? time - highlight.at : 0;
+    for (let i = 0; i < nodes.length; i++) {
+      const lit = !highlight || highlight.reach.has(i);
+      const target = lit ? 1 : 0.14;
+      const diff = target - alpha[i];
+      if (diff === 0) continue;
+      changed = true;
+      if (Math.abs(diff) < 0.004) {
+        alpha[i] = target;
+        continue;
       }
-    });
-    edgeBuckets = [...buckets.values()].sort((a, b) => a.order - b.order);
+      if (diff > 0 && highlight && motion() && since < highlight.depth.get(i) * STAGE) continue;
+      alpha[i] += diff * f;
+    }
+    const baseTarget = highlight ? 0.26 : 1;
+    if (baseAlpha !== baseTarget) {
+      changed = true;
+      baseAlpha = Math.abs(baseTarget - baseAlpha) < 0.004 ? baseTarget : baseAlpha + (baseTarget - baseAlpha) * f;
+    }
+    if (highlight && motion() && since < highlight.span) changed = true;
+    if (introTime(time) < 1) changed = true;
+    if (hovered != null && time - hoveredAt < HOVER) changed = true;
+    return changed;
   }
 
-  function requestDraw() {
-    if (!frame) frame = requestAnimationFrame(draw);
-  }
-
-  function nodePath(node, x, y, r) {
-    if (node.kind === "risk") {
+  function nodePath(c, kind, x, y, r) {
+    if (kind === "risk") {
       const d = r * 1.25;
-      ctx.moveTo(x, y - d);
-      ctx.lineTo(x + d, y);
-      ctx.lineTo(x, y + d);
-      ctx.lineTo(x - d, y);
-      ctx.closePath();
+      c.moveTo(x, y - d);
+      c.lineTo(x + d, y);
+      c.lineTo(x, y + d);
+      c.lineTo(x - d, y);
+      c.closePath();
     } else {
-      ctx.moveTo(x + r, y);
-      ctx.arc(x, y, r, 0, Math.PI * 2);
+      c.moveTo(x + r, y);
+      c.arc(x, y, r, 0, Math.PI * 2);
     }
   }
 
-  function drawNodes(list, alpha) {
-    if (!list.length) return;
-    ctx.globalAlpha = alpha;
-    [["compound", colors.text], ["effect", colors.accent], ["risk", colors.warn], ["pathway", colors.surface]].forEach(([kind, fill]) => {
-      ctx.beginPath();
-      list.forEach((id) => {
-        if (nodes[id].kind === kind) nodePath(nodes[id], sx[id], sy[id], sr[id]);
-      });
-      ctx.fillStyle = fill;
-      ctx.fill();
-      if (kind === "pathway") {
-        ctx.strokeStyle = colors.secondary;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-    });
-    ctx.globalAlpha = 1;
-  }
-
-  function draw() {
-    frame = 0;
+  function draw(time) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, width, height);
     if (!width || !height) return;
 
     const margin = 40;
+    const intro = introTime(time);
     // Beim Hineinzoomen wachsen Knoten langsamer als die Abstände – sonst verdecken Hubs alles
     const grow = view.k < 1 ? view.k : Math.sqrt(view.k);
     for (let i = 0; i < nodes.length; i++) {
-      sx[i] = nodes[i].x * view.k + view.x;
-      sy[i] = nodes[i].y * view.k + view.y;
-      sr[i] = Math.max(nodes[i].kind === "compound" ? 2.5 : 1.5, nodes[i].r * grow);
+      const node = nodes[i];
+      // Aufbau: von innen nach außen, Knoten gleiten aus Richtung Zentrum an ihren Platz
+      const e = intro >= 1 ? 1 : ease((intro - node.spread * 0.45) / 0.55);
+      const spread = 0.72 + 0.28 * e;
+      sx[i] = (center.x + (node.x - center.x) * spread) * view.k + view.x;
+      sy[i] = (center.y + (node.y - center.y) * spread) * view.k + view.y;
+      sr[i] = Math.max(node.kind === "compound" ? 2.5 : 1.5, node.r * grow) * (0.4 + 0.6 * e);
+      shade[i] = alpha[i] * e;
     }
     const visible = (i) => sx[i] > -margin && sx[i] < width + margin && sy[i] > -margin && sy[i] < height + margin;
+    const inView = (a, b) => !(Math.max(sx[a], sx[b]) < 0 || Math.min(sx[a], sx[b]) > width
+      || Math.max(sy[a], sy[b]) < 0 || Math.min(sy[a], sy[b]) > height);
 
-    // Kanten
-    edgeBuckets.forEach((bucket) => {
+    // Grundnetz
+    const edgeIntro = intro >= 1 ? 1 : ease((intro - 0.25) / 0.75);
+    ctx.strokeStyle = colors.line;
+    ctx.lineWidth = 1;
+    ctx.globalAlpha = baseAlpha * edgeIntro;
+    Object.keys(baseBuckets).forEach((mode) => {
       ctx.beginPath();
-      bucket.list.forEach((id) => {
+      baseBuckets[mode].forEach((id) => {
         const { a, b } = edges[id];
-        if (Math.max(sx[a], sx[b]) < 0 || Math.min(sx[a], sx[b]) > width) return;
-        if (Math.max(sy[a], sy[b]) < 0 || Math.min(sy[a], sy[b]) > height) return;
+        if (!inView(a, b)) return;
         ctx.moveTo(sx[a], sy[a]);
         ctx.lineTo(sx[b], sy[b]);
       });
-      ctx.globalAlpha = bucket.alpha;
-      ctx.strokeStyle = bucket.color;
+      ctx.setLineDash(DASH[mode]);
+      ctx.stroke();
+    });
+
+    // Aktiver Pfad: jede Kante rollt vom Ausgangsknoten zur nächsten Ebene aus
+    ctx.globalAlpha = 0.92;
+    edgeBuckets.forEach((bucket) => {
+      ctx.beginPath();
+      bucket.list.forEach((id) => {
+        const edge = edges[id];
+        if (!inView(edge.a, edge.b)) return;
+        const p = reveal(id, time);
+        if (p <= 0) return;
+        const from = highlight.edges.get(id);
+        const to = from === edge.a ? edge.b : edge.a;
+        ctx.moveTo(sx[from], sy[from]);
+        ctx.lineTo(sx[from] + (sx[to] - sx[from]) * p, sy[from] + (sy[to] - sy[from]) * p);
+      });
+      ctx.strokeStyle = edgeColor(bucket.target);
       ctx.lineWidth = bucket.width;
       ctx.setLineDash(DASH[bucket.dash]);
       ctx.stroke();
     });
     ctx.setLineDash([]);
-    ctx.globalAlpha = 1;
 
-    // Knoten: abgedimmte zuerst, hervorgehobene obenauf
-    const dim = [];
-    const lit = [];
+    // Knoten gebündelt nach Art und Deckkraftstufe
+    nodeLists.forEach((list) => {
+      list.length = 0;
+    });
     for (let i = 0; i < nodes.length; i++) {
       if (!visible(i)) continue;
-      (!highlight || highlight.reach.has(i) ? lit : dim).push(i);
+      const level = Math.round(shade[i] * 10);
+      if (level > 0) nodeLists[level * 4 + nodes[i].kindIndex].push(i);
     }
-    drawNodes(dim, 0.2);
-    drawNodes(lit, 1);
-
-    // Ringe: Auswahl (Akzent) und Schnittmengen (Textfarbe)
-    if (highlight) {
-      const ring = (ids, color, lineWidth, gap) => {
-        if (!ids.length) return;
-        ctx.beginPath();
-        ids.forEach((id) => {
-          ctx.moveTo(sx[id] + sr[id] + gap, sy[id]);
-          ctx.arc(sx[id], sy[id], sr[id] + gap, 0, Math.PI * 2);
-        });
-        ctx.strokeStyle = color;
-        ctx.lineWidth = lineWidth;
+    const fills = [colors.text, colors.accent, colors.warn, colors.surface];
+    nodeLists.forEach((list, index) => {
+      if (!list.length) return;
+      const kindIndex = index % 4;
+      ctx.globalAlpha = Math.floor(index / 4) / 10;
+      ctx.beginPath();
+      list.forEach((id) => nodePath(ctx, nodes[id].kind, sx[id], sy[id], sr[id]));
+      ctx.fillStyle = fills[kindIndex];
+      ctx.fill();
+      if (kindIndex === 3) {
+        ctx.strokeStyle = colors.secondary;
+        ctx.lineWidth = 1.5;
         ctx.stroke();
-      };
-      ring([...highlight.shared].filter(visible), colors.text, 2, 3);
-      ring([...selected, ...(focus != null ? [focus] : [])].filter(visible), colors.accent, 3, 4);
+      }
+    });
+
+    // Hover: Ring wächst kurz auf
+    if (hovered != null && visible(hovered)) {
+      const grow = motion() ? ease((time - hoveredAt) / HOVER) : 1;
+      ctx.globalAlpha = 0.85 * grow;
+      ctx.beginPath();
+      ctx.arc(sx[hovered], sy[hovered], sr[hovered] + 2 + 3 * grow, 0, Math.PI * 2);
+      ctx.strokeStyle = colors.text;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+
+    drawLabels(visible, edgeIntro);
+  }
+
+  // Effektebene: Signalimpulse entlang des aktiven Pfads (Richtung Wirkstoff → Wirkung),
+  // atmender Halo um die Auswahl, rotierender Ring um Schnittmengen
+  function drawFx(time, live) {
+    fx.setTransform(ratio, 0, 0, ratio, 0, 0);
+    fx.clearRect(0, 0, width, height);
+    if (!highlight || !width) return;
+
+    if (live) {
+      const phase = time / PULSE;
+      edgeBuckets.forEach((bucket) => {
+        fx.beginPath();
+        bucket.list.forEach((id) => {
+          if (reveal(id, time) < 1) return;
+          const { a, b } = edges[id];
+          const t = (phase + id * 0.618034) % 1;
+          const x = sx[a] + (sx[b] - sx[a]) * t;
+          const y = sy[a] + (sy[b] - sy[a]) * t;
+          if (x < -4 || x > width + 4 || y < -4 || y > height + 4) return;
+          const r = 0.6 + bucket.width * 1.1 * Math.sin(Math.PI * t);
+          fx.moveTo(x + r, y);
+          fx.arc(x, y, r, 0, Math.PI * 2);
+        });
+        fx.fillStyle = edgeColor(bucket.target);
+        fx.fill();
+      });
     }
 
-    drawLabels(visible);
+    const pinned = [...selected, ...(focus != null ? [focus] : [])];
+    const breathe = live ? 0.5 - 0.5 * Math.cos((time / 2000) * Math.PI * 2) : 0.5;
+    pinned.forEach((id) => {
+      const strength = shade[id];
+      if (!strength) return;
+      fx.globalAlpha = (0.1 + 0.1 * (1 - breathe)) * strength;
+      fx.beginPath();
+      fx.arc(sx[id], sy[id], sr[id] + 7 + 7 * breathe, 0, Math.PI * 2);
+      fx.fillStyle = colors.accent;
+      fx.fill();
+      fx.globalAlpha = strength;
+      fx.beginPath();
+      fx.arc(sx[id], sy[id], sr[id] + 3.5, 0, Math.PI * 2);
+      fx.strokeStyle = colors.accent;
+      fx.lineWidth = 2.5;
+      fx.stroke();
+    });
+
+    if (highlight.shared.size) {
+      fx.globalAlpha = 1;
+      fx.beginPath();
+      highlight.shared.forEach((id) => {
+        if (shade[id] < 0.5) return;
+        fx.moveTo(sx[id] + sr[id] + 4, sy[id]);
+        fx.arc(sx[id], sy[id], sr[id] + 4, 0, Math.PI * 2);
+      });
+      fx.setLineDash([3, 3]);
+      fx.lineDashOffset = live ? -time / 45 : 0;
+      fx.strokeStyle = colors.text;
+      fx.lineWidth = 1.5;
+      fx.stroke();
+      fx.setLineDash([]);
+    }
+    fx.globalAlpha = 1;
   }
 
   // Labels in Bildschirmkoordinaten; Kollisionsprüfung über ein grobes Raster
-  function drawLabels(visible) {
+  function drawLabels(visible, intro) {
     const placed = new Map();
     const CELL = 120;
     const fits = (x, y, w, h) => {
@@ -598,7 +801,7 @@
     for (const id of candidates) {
       if (seen.has(id) || drawn > 260) continue;
       seen.add(id);
-      if (!visible(id)) continue;
+      if (!visible(id) || shade[id] < 0.3) continue;
       const node = nodes[id];
       const strong = node.kind === "compound" || pinned.includes(id);
       ctx.font = `${strong ? 600 : 500} ${strong ? 12 : 11}px ${fontFamily}`;
@@ -609,6 +812,7 @@
       const x = sx[id] + sr[id] + 5;
       const y = sy[id];
       if (!fits(x - 2, y - 8, node.labelWidth + 4, 16) && !pinned.includes(id)) continue;
+      ctx.globalAlpha = shade[id] * intro;
       ctx.strokeStyle = colors.bg;
       ctx.lineWidth = 3;
       ctx.strokeText(node.short, x, y);
@@ -616,26 +820,37 @@
       ctx.fillText(node.short, x, y);
       drawn += 1;
     }
+    ctx.globalAlpha = 1;
   }
 
   // ---------------------------------------------------------------------------
-  // Ansicht: Zoom, Pan, Einpassen
+  // Ansicht: Zoom, Pan, Einpassen – Änderungen setzen das Ziel, die Ansicht gleitet nach
   // ---------------------------------------------------------------------------
 
   let minScale = 0.05;
   const MAX_SCALE = 6;
-  let tween = 0;
 
   function clampScale(k) {
     return Math.min(MAX_SCALE, Math.max(minScale, k));
   }
 
-  function zoomAt(px, py, factor) {
-    const k = clampScale(view.k * factor);
-    view.x = px - ((px - view.x) * k) / view.k;
-    view.y = py - ((py - view.y) * k) / view.k;
-    view.k = k;
-    requestDraw();
+  function zoomAt(px, py, factor, immediate) {
+    const k = clampScale(goal.k * factor);
+    goal.x = px - ((px - goal.x) * k) / goal.k;
+    goal.y = py - ((py - goal.y) * k) / goal.k;
+    goal.k = k;
+    if (immediate) Object.assign(view, goal);
+    requestFrame();
+  }
+
+  function panBy(dx, dy, immediate) {
+    goal.x += dx;
+    goal.y += dy;
+    if (immediate) {
+      view.x += dx;
+      view.y += dy;
+    }
+    requestFrame();
   }
 
   function fitView(ids, animate) {
@@ -653,31 +868,14 @@
     });
     const pad = 48;
     // Rechts Platz für Labels lassen
-    const k = Math.min(MAX_SCALE, 2.2, (width - pad * 2 - 120) / Math.max(x1 - x0, 1), (height - pad * 2) / Math.max(y1 - y0, 1));
-    const target = {
-      k: Math.max(k, 0.02),
-      x: width / 2 - 60 - ((x0 + x1) / 2) * Math.max(k, 0.02),
-      y: height / 2 - ((y0 + y1) / 2) * Math.max(k, 0.02)
-    };
-    if (!ids) minScale = target.k * 0.5;
-    cancelAnimationFrame(tween);
-    if (!animate || reduceMotion.matches) {
-      Object.assign(view, target);
-      requestDraw();
-      return;
-    }
-    const start = { ...view };
-    const began = performance.now();
-    const stepTween = (now) => {
-      const t = Math.min(1, (now - began) / 320);
-      const e = 1 - Math.pow(1 - t, 3);
-      view.k = start.k + (target.k - start.k) * e;
-      view.x = start.x + (target.x - start.x) * e;
-      view.y = start.y + (target.y - start.y) * e;
-      draw();
-      if (t < 1) tween = requestAnimationFrame(stepTween);
-    };
-    tween = requestAnimationFrame(stepTween);
+    const k = Math.max(0.02, Math.min(MAX_SCALE, 2.2, (width - pad * 2 - 120) / Math.max(x1 - x0, 1), (height - pad * 2) / Math.max(y1 - y0, 1)));
+    goal.k = k;
+    goal.x = width / 2 - 60 - ((x0 + x1) / 2) * k;
+    goal.y = height / 2 - ((y0 + y1) / 2) * k;
+    if (!ids) minScale = k * 0.5;
+    glide.x = glide.y = 0;
+    if (!animate) Object.assign(view, goal);
+    requestFrame();
   }
 
   function fitHighlight() {
@@ -715,12 +913,13 @@
   function setHover(id, point) {
     if (id !== hovered) {
       hovered = id;
+      hoveredAt = performance.now();
       canvas.style.cursor = id != null ? "pointer" : "";
       if (!selected.length && focus == null) refreshHighlight();
-      else requestDraw();
+      else requestFrame();
     }
     if (id == null) {
-      tooltip.hidden = true;
+      tooltip.classList.remove("is-visible");
       return;
     }
     const node = nodes[id];
@@ -729,16 +928,20 @@
     tooltip.append(el("span", null, node.kind === "compound"
       ? `${KIND_NAME.compound} · ${node.links.length} Signalwege`
       : `${KIND_NAME[node.kind]} · ${node.compounds.size} ${node.compounds.size === 1 ? "Wirkstoff" : "Wirkstoffe"}`));
-    tooltip.hidden = false;
     const flip = point.x > width - 240;
-    tooltip.style.transform = `translate(${flip ? point.x - 12 : point.x + 14}px, ${point.y + 14}px)${flip ? " translateX(-100%)" : ""}`;
+    tooltip.style.translate = flip
+      ? `calc(${point.x - 12}px - 100%) ${point.y + 14}px`
+      : `${point.x + 14}px ${point.y + 14}px`;
+    tooltip.classList.toggle("is-flipped", flip);
+    tooltip.classList.add("is-visible");
   }
 
   canvas.addEventListener("pointerdown", (event) => {
     canvas.setPointerCapture(event.pointerId);
     pointers.set(event.pointerId, localPoint(event));
+    glide.x = glide.y = 0;
     if (pointers.size === 1) {
-      gesture = { start: localPoint(event), moved: false };
+      gesture = { start: localPoint(event), moved: false, vx: 0, vy: 0, stamp: event.timeStamp };
     } else if (pointers.size === 2) {
       const [a, b] = [...pointers.values()];
       gesture = { pinch: Math.hypot(a.x - b.x, a.y - b.y), moved: true };
@@ -757,7 +960,7 @@
     if (pointers.size === 2 && gesture && gesture.pinch) {
       const [a, b] = [...pointers.values()];
       const distance = Math.hypot(a.x - b.x, a.y - b.y);
-      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, distance / gesture.pinch);
+      zoomAt((a.x + b.x) / 2, (a.y + b.y) / 2, distance / gesture.pinch, true);
       gesture.pinch = distance;
       return;
     }
@@ -765,12 +968,17 @@
     if (!gesture.moved && Math.hypot(point.x - gesture.start.x, point.y - gesture.start.y) > 4) {
       gesture.moved = true;
       canvas.classList.add("is-dragging");
-      tooltip.hidden = true;
+      tooltip.classList.remove("is-visible");
     }
     if (gesture.moved) {
-      view.x += point.x - last.x;
-      view.y += point.y - last.y;
-      requestDraw();
+      const dx = point.x - last.x;
+      const dy = point.y - last.y;
+      // Geschwindigkeit glätten – daraus entsteht das Auslaufen nach dem Loslassen
+      const elapsed = Math.max(1, event.timeStamp - (gesture.stamp || event.timeStamp - 16));
+      gesture.vx = gesture.vx * 0.6 + (dx / elapsed) * 0.4;
+      gesture.vy = gesture.vy * 0.6 + (dy / elapsed) * 0.4;
+      gesture.stamp = event.timeStamp;
+      panBy(dx, dy, true);
     }
   });
 
@@ -779,13 +987,22 @@
     pointers.delete(event.pointerId);
     if (pointers.size > 0) {
       // Nach dem Pinch mit dem verbleibenden Finger weiter verschieben, ohne Klick auszulösen
-      gesture = { start: [...pointers.values()][0], moved: true };
+      gesture = { start: [...pointers.values()][0], moved: true, vx: 0, vy: 0, stamp: event.timeStamp };
       return;
     }
     canvas.classList.remove("is-dragging");
-    const wasClick = gesture && !gesture.moved && event.type === "pointerup";
+    const ended = gesture;
     gesture = null;
-    if (!wasClick) return;
+    if (ended && ended.moved && ended.vx !== undefined && motion() && event.timeStamp - ended.stamp < 80) {
+      const speed = Math.hypot(ended.vx, ended.vy);
+      if (speed > 0.08) {
+        const scale = Math.min(1, 3 / speed);
+        glide.x = ended.vx * scale;
+        glide.y = ended.vy * scale;
+        requestFrame();
+      }
+    }
+    if (!ended || ended.moved || event.type !== "pointerup") return;
     const id = hitTest(localPoint(event));
     if (id == null) {
       if (selected.length || focus != null) clearSelection();
@@ -809,12 +1026,12 @@
   }, { passive: false });
 
   canvas.addEventListener("keydown", (event) => {
-    const step = 60;
+    const step = 80;
     const actions = {
-      ArrowLeft: () => { view.x += step; },
-      ArrowRight: () => { view.x -= step; },
-      ArrowUp: () => { view.y += step; },
-      ArrowDown: () => { view.y -= step; },
+      ArrowLeft: () => panBy(step, 0),
+      ArrowRight: () => panBy(-step, 0),
+      ArrowUp: () => panBy(0, step),
+      ArrowDown: () => panBy(0, -step),
       "+": () => zoomAt(width / 2, height / 2, 1.25),
       "=": () => zoomAt(width / 2, height / 2, 1.25),
       "-": () => zoomAt(width / 2, height / 2, 0.8),
@@ -825,7 +1042,6 @@
     if (!action) return;
     event.preventDefault();
     action();
-    requestDraw();
   });
 
   root.querySelectorAll("[data-network-zoom]").forEach((button) => button.addEventListener("click", () => {
@@ -837,6 +1053,7 @@
       zoomAt(width / 2, height / 2, mode === "in" ? 1.4 : 1 / 1.4);
     }
   }));
+
 
   // ---------------------------------------------------------------------------
   // Suche, Auswahl-Chips, Detailpanel
@@ -874,6 +1091,7 @@
     if (id != null) addFromSearch(id);
   });
 
+  let shownChips = new Set();
   function renderChips() {
     chips.textContent = "";
     selected.forEach((id) => {
@@ -885,7 +1103,14 @@
       chip.addEventListener("click", () => selectCompound(id, true));
       item.append(chip);
       chips.append(item);
+      // Nur neu hinzugekommene Wirkstoffe springen herein
+      if (!shownChips.has(id) && chip.animate) {
+        chip.animate(motion()
+          ? [{ opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1 }]
+          : [{ opacity: 0 }, { opacity: 1 }], { duration: 260, easing: EASE_OUT });
+      }
     });
+    shownChips = new Set(selected);
     if (selected.length > 1) {
       const item = el("li");
       const reset = el("button", "text-button", "Auswahl aufheben");
@@ -1037,27 +1262,40 @@
     ratio = window.devicePixelRatio || 1;
     width = box.width;
     height = box.height;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
+    [canvas, fxCanvas].forEach((layer) => {
+      layer.width = Math.round(width * ratio);
+      layer.height = Math.round(height * ratio);
+    });
     if (!sized && width && height) {
       sized = true;
       fitView(null, false);
       if (restored) fitView([...highlight.reach.keys()], false);
     }
-    draw();
+    requestFrame();
   }
 
   if (typeof ResizeObserver === "function") new ResizeObserver(resize).observe(canvas);
   else window.addEventListener("resize", resize);
   resize();
 
+  // Endlos-Effekte nur, solange der Canvas sichtbar ist
+  if (typeof IntersectionObserver === "function") {
+    new IntersectionObserver(([entry]) => {
+      onscreen = entry.isIntersecting;
+      if (onscreen) requestFrame();
+    }).observe(canvas);
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) requestFrame();
+  });
+
   const retheme = () => {
     readColors();
-    rebuildBuckets();
-    requestDraw();
+    requestFrame();
   };
   ["(prefers-color-scheme: dark)", "(prefers-contrast: more)"].forEach((query) => {
     const media = window.matchMedia(query);
     if (media.addEventListener) media.addEventListener("change", retheme);
   });
+  if (reduceMotion.addEventListener) reduceMotion.addEventListener("change", () => requestFrame());
 })();
