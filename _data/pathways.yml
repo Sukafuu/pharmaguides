@@ -486,7 +486,7 @@ rad-140:
     - name: AR in Brustkrebszellen
       mode: aktiviert
       info: "Bremst in ER-positiven Brustkrebszellen das Wachstum (präklinisch und Phase I)."
-      effects: [Tumorwachstum ↓ (Brustkrebs, präklinisch)]
+      effects: ["Tumorwachstum ↓ (Brustkrebs, präklinisch)"]
     - name: HPG-Achse (Rückkopplung)
       mode: hemmt
       info: "Deutliche Unterdrückung von LH und FSH."
@@ -772,7 +772,7 @@ teriparatide:
       mode: aktiviert
       info: "Tägliche Pulse aktivieren Osteoblasten (u. a. über Wnt und Sklerostin ↓) – anders als dauerhaft erhöhtes PTH."
       effects: [Knochenneubildung ↑, Knochendichte ↑, Frakturrisiko ↓]
-      risks: [Osteosarkom (Ratte, hohe Dosen)]
+      risks: ["Osteosarkom (Ratte, hohe Dosen)"]
     - name: Calciumhaushalt (Niere, Darm)
       mode: aktiviert
       info: "Erhöht Calcium-Rückresorption und Vitamin-D-Aktivierung."
@@ -1357,7 +1357,7 @@ ss-31:
     - name: Mitochondriale ROS
       mode: hemmt
       info: "Weniger Elektronenlecks bedeuten weniger reaktive Sauerstoffspezies."
-      effects: [Oxidativer Stress ↓, Zellschutz (Herz, Niere, Muskel)]
+      effects: [Oxidativer Stress ↓, "Zellschutz (Herz, Niere, Muskel)"]
       risks: [Reaktionen an der Einstichstelle]
 
 humanin:
@@ -1797,7 +1797,7 @@ b7-33:
     - name: RXFP1 (Relaxin-Rezeptor, cAMP-selektiv)
       mode: aktiviert
       info: "Aktiviert bevorzugt den antifibrotischen cAMP-Zweig des Relaxin-Signals."
-      effects: [Fibrose ↓ (Herz, Lunge – präklinisch), Gefäßerweiterung]
+      effects: ["Fibrose ↓ (Herz, Lunge – präklinisch)", Gefäßerweiterung]
     - name: Matrix-Metalloproteinasen
       mode: aktiviert
       info: "Fördert den Abbau überschüssigen Kollagens."
@@ -1829,7 +1829,7 @@ epo:
     - name: Immunsystem
       mode: moduliert
       info: "Sehr selten Antikörper gegen EPO."
-      risks: [Erythroblastopenie (Antikörper, sehr selten)]
+      risks: ["Erythroblastopenie (Antikörper, sehr selten)"]
 
 
 # --- Neuro & Psyche --------------------------------------------------------
@@ -2042,7 +2042,7 @@ hydroxychloroquine:
     - name: TLR7/TLR9
       mode: hemmt
       info: "Hemmt Rezeptoren, die bei Autoimmunerkrankungen Interferon auslösen."
-      effects: [Interferon ↓, Autoimmunaktivität ↓ (Lupus, RA)]
+      effects: [Interferon ↓, "Autoimmunaktivität ↓ (Lupus, RA)"]
     - name: Häm-Polymerisation (Plasmodium)
       mode: hemmt
       info: "Malariaerreger können toxisches Häm nicht mehr entgiften."
@@ -2273,3 +2273,1118 @@ vilon:
       mode: aktiviert
       info: "Das Dipeptid (KE) soll Chromatin lockern und die Thymusfunktion stärken."
       effects: [T-Zell-Funktion ↑, Geweberegeneration ↑]
+
+# --- Neu: Nootropika, Psychopharmaka & ZNS -----------------------------------
+alpha-gpc:
+  note: "Kognitive Effekte bei Gesunden nur in kleinen Studien belegt."
+  pathways:
+    - name: Cholin → Acetylcholin
+      mode: aktiviert
+      info: "Alpha-GPC liefert gut hirngängiges Cholin, aus dem Neuronen Acetylcholin bilden."
+      effects: [Acetylcholin ↑, Aufmerksamkeit und Gedächtnis ↑]
+      risks: [Kopfschmerz, Magen-Darm-Beschwerden]
+    - name: Glycerophosphat → Membran-Phospholipide
+      mode: aktiviert
+      info: "Der Glycerophosphat-Anteil dient dem Aufbau von Phosphatidylcholin in Nervenzellmembranen."
+      effects: [Membranstabilität ↑]
+    - name: Wachstumshormon-Ausschüttung
+      mode: aktiviert
+      info: "Einzeldosen erhöhen kurzzeitig das Wachstumshormon – ein Grund für den Einsatz im Kraftsport."
+      effects: [Wachstumshormon ↑ (akut), Kraftleistung ↑ (begrenzte Evidenz)]
+    - name: Darmbakterien → TMAO
+      mode: aktiviert
+      info: "Darmbakterien bauen Cholin zu Trimethylamin ab, das in der Leber zu TMAO wird."
+      risks: [TMAO ↑ (kardiovaskulär diskutiert)]
+
+benzodiazepines:
+  pathways:
+    - name: GABA-A-Rezeptor (Benzodiazepin-Bindestelle)
+      mode: aktiviert
+      info: "Benzodiazepine binden zwischen α- und γ-Untereinheit und verstärken die hemmende Wirkung von GABA."
+      effects: [Angstlösung, Schlafinduktion, Muskelentspannung, Krampfschutz]
+      risks: [Sedierung und Tagesmüdigkeit, Gedächtnislücken (anterograde Amnesie), Sturzrisiko ↑ (Ältere)]
+    - name: Rezeptoradaptation (Dauergebrauch)
+      mode: moduliert
+      info: "Nach Wochen werden GABA-A-Rezeptoren herunterreguliert – die Wirkung lässt nach, Absetzen löst Entzug aus."
+      risks: [Toleranz und Abhängigkeit, Entzugssymptome und Krampfanfälle]
+    - name: Atemzentrum (Hirnstamm)
+      mode: hemmt
+      info: "Allein meist harmlos, zusammen mit Opioiden oder Alkohol kann der Atemantrieb gefährlich sinken."
+      risks: [Atemdepression (mit Opioiden/Alkohol)]
+
+daridorexant:
+  pathways:
+    - name: Orexin-Rezeptoren OX1R/OX2R
+      mode: hemmt
+      info: "Daridorexant blockiert beide Orexin-Rezeptoren und unterdrückt so den Wachantrieb des Hypothalamus."
+      effects: [Einschlafen ↑, Durchschlafen ↑, Schlafarchitektur erhalten]
+      risks: [Schläfrigkeit am Morgen, Schlafparalyse und hypnagoge Halluzinationen]
+    - name: Wachheitsnetzwerk (Histamin/Noradrenalin)
+      mode: hemmt
+      info: "Ohne Orexin-Antrieb fahren nachgeschaltete Wachsysteme herunter."
+      effects: [Wachheit nachts ↓]
+      risks: [Depressive Verstimmung (selten), Kataplexieartige Muskelschwäche (selten)]
+    - name: CYP3A4-Abbau
+      mode: moduliert
+      info: "Der Abbau über CYP3A4 macht Wechselwirkungen mit Antimykotika, Makroliden oder Grapefruit relevant."
+      risks: [Wechselwirkungen (CYP3A4)]
+
+dextromethorphan:
+  pathways:
+    - name: Hustenzentrum (Sigma-1-Rezeptor)
+      mode: hemmt
+      info: "In niedriger Dosis dämpft DXM das Hustenzentrum im Hirnstamm, ohne opioidartig zu wirken."
+      effects: [Hustenreiz ↓]
+      risks: [Schwindel, Müdigkeit]
+    - name: NMDA-Rezeptor
+      mode: hemmt
+      info: "Der Metabolit Dextrorphan blockiert NMDA-Rezeptoren – ähnlich wie Ketamin, aber schwächer."
+      effects: [Antidepressive Wirkung (in Kombination), Schmerzsensibilisierung ↓]
+      risks: [Dissoziation und Rausch (hohe Dosen), Missbrauchspotenzial]
+    - name: Serotonin-Transporter
+      mode: hemmt
+      info: "DXM hemmt die Serotonin-Wiederaufnahme – gefährlich mit SSRI, MAO-Hemmern oder Methylenblau."
+      effects: [Stimmungsaufhellung]
+      risks: [Serotonin-Syndrom (mit SSRI)]
+    - name: CYP2D6-Abbau
+      mode: moduliert
+      info: "CYP2D6 wandelt DXM in Dextrorphan um; Hemmer wie Bupropion oder Chinidin verlängern die Wirkung gezielt."
+      risks: [Wechselwirkungen (CYP2D6)]
+
+huperzine-a:
+  note: "Klinische Daten überwiegend aus chinesischen Studien mit begrenzter Qualität."
+  pathways:
+    - name: Acetylcholinesterase
+      mode: hemmt
+      info: "Huperzin A blockiert das Enzym, das Acetylcholin abbaut – der Botenstoff wirkt länger."
+      effects: [Acetylcholin ↑, Aufmerksamkeit und Gedächtnis ↑]
+      risks: [Übelkeit und Durchfall, Herzfrequenz ↓ (Bradykardie), Muskelzucken]
+    - name: NMDA-Rezeptor (schwach)
+      mode: hemmt
+      info: "Eine schwache NMDA-Blockade schützt im Tiermodell vor glutamatbedingtem Zelltod."
+      effects: [Neuroprotektion (präklinisch)]
+
+lemborexant:
+  pathways:
+    - name: Orexin-Rezeptoren OX1R/OX2R
+      mode: hemmt
+      info: "Lemborexant blockiert beide Orexin-Rezeptoren, bindet OX2R besonders schnell und dämpft so den Wachantrieb."
+      effects: [Einschlafen ↑, Durchschlafen ↑, Schlafarchitektur erhalten]
+      risks: [Schläfrigkeit am Morgen, Schlafparalyse und hypnagoge Halluzinationen]
+    - name: Wachheitsnetzwerk (Histamin/Noradrenalin)
+      mode: hemmt
+      info: "Ohne Orexin-Antrieb fahren nachgeschaltete Wachsysteme herunter."
+      effects: [Wachheit nachts ↓]
+      risks: [Depressive Verstimmung (selten), Kataplexieartige Muskelschwäche (selten)]
+    - name: CYP3A4-Abbau
+      mode: moduliert
+      info: "Der Abbau über CYP3A4 macht Wechselwirkungen mit Antimykotika, Makroliden oder Grapefruit relevant."
+      risks: [Wechselwirkungen (CYP3A4)]
+
+lisdexamfetamine:
+  pathways:
+    - name: Prodrug-Spaltung (Erythrozyten)
+      mode: moduliert
+      info: "Peptidasen in roten Blutkörperchen setzen Dexamfetamin langsam frei – das glättet den Wirkverlauf."
+      effects: [Gleichmäßiger Wirkverlauf, Geringeres Missbrauchspotenzial]
+    - name: Dopamin- und Noradrenalin-Transporter
+      mode: aktiviert
+      info: "Dexamfetamin dreht die Transporter um und erhöht Dopamin und Noradrenalin im präfrontalen Kortex."
+      effects: [Konzentration ↑, Impulskontrolle ↑, Wachheit ↑]
+      risks: [Schlaflosigkeit, Abhängigkeitspotenzial, Reizbarkeit und Angst]
+    - name: Hypothalamus (Appetit)
+      mode: hemmt
+      info: "Die katecholaminerge Wirkung unterdrückt Hunger – genutzt bei Binge-Eating."
+      effects: [Essanfälle ↓]
+      risks: [Appetit ↓ und Gewichtsverlust]
+
+    - name: Herz-Kreislauf (Sympathikus)
+      mode: aktiviert
+      info: "Mehr Noradrenalin steigert Puls und Blutdruck."
+      risks: [Puls und Blutdruck ↑]
+
+lsd:
+  note: "Nicht zugelassen; Wirksamkeit nur in Studien mit therapeutischer Begleitung untersucht."
+  pathways:
+    - name: 5-HT2A-Rezeptor
+      mode: aktiviert
+      info: "LSD bindet lange am 5-HT2A-Rezeptor in der Hirnrinde und verändert Wahrnehmung, Denken und Emotionen."
+      effects: [Veränderte Wahrnehmung, Antidepressive Wirkung (Studien), Angstlösung (Studien)]
+      risks: [Angstreaktion („Bad Trip“), Psychose-Auslösung bei Veranlagung]
+    - name: Default-Mode-Netzwerk
+      mode: hemmt
+      info: "Die Aktivität des selbstbezogenen Ruhenetzwerks sinkt, starre Denkmuster lockern sich."
+      effects: [Kognitive Flexibilität ↑]
+    - name: Neuroplastizität (BDNF/TrkB)
+      mode: aktiviert
+      info: "Im Tiermodell entstehen neue Dendriten und Synapsen; diskutiert als Grundlage der anhaltenden Wirkung."
+      effects: [Synaptogenese ↑ (präklinisch)]
+    - name: Sympathikus
+      mode: aktiviert
+      info: "Puls und Blutdruck steigen während der Wirkdauer moderat an."
+      risks: [Puls und Blutdruck ↑, Kopfschmerz]
+    - name: 5-HT2B-Rezeptor
+      mode: aktiviert
+      info: "Bei regelmäßiger Einnahme wird eine Herzklappenschädigung theoretisch diskutiert."
+      risks: [Herzklappenschäden (theoretisch bei Dauergebrauch)]
+    - name: Wahrnehmungsverarbeitung (Langzeit)
+      mode: moduliert
+      info: "Selten bleiben visuelle Wahrnehmungsstörungen lange bestehen."
+      risks: [HPPD (anhaltende Wahrnehmungsstörung)]
+
+melatonin:
+  pathways:
+    - name: MT1-Rezeptor (innere Uhr)
+      mode: aktiviert
+      info: "Melatonin dämpft die Aktivität des Nucleus suprachiasmaticus und senkt den Wachantrieb."
+      effects: [Einschlafzeit ↓]
+      risks: [Morgenmüdigkeit, Lebhafte Träume]
+    - name: MT2-Rezeptor (Phasenverschiebung)
+      mode: moduliert
+      info: "Je nach Einnahmezeit verschiebt Melatonin den circadianen Rhythmus nach vorn oder hinten."
+      effects: [Jetlag ↓, Schlaf-Wach-Rhythmus stabilisiert]
+    - name: Antioxidatives System
+      mode: aktiviert
+      info: "Melatonin fängt Radikale und steigert antioxidative Enzyme wie Glutathion-Peroxidase."
+      effects: [Oxidativer Stress ↓]
+    - name: Thermoregulation und Gefäße
+      mode: moduliert
+      info: "Senkt die Körperkerntemperatur und erweitert periphere Gefäße – Teil des Einschlafsignals."
+      risks: [Kopfschmerz, Schwindel]
+
+methylphenidate:
+  pathways:
+    - name: Dopamin-Transporter (DAT)
+      mode: hemmt
+      info: "Methylphenidat blockiert die Dopamin-Wiederaufnahme – mehr Dopamin im präfrontalen Kortex und Striatum."
+      effects: [Konzentration ↑, Impulskontrolle ↑]
+      risks: [Abhängigkeitspotenzial, Reizbarkeit und Angst]
+    - name: Noradrenalin-Transporter (NET)
+      mode: hemmt
+      info: "Mehr Noradrenalin steigert Wachheit und Aufmerksamkeit."
+      effects: [Wachheit ↑]
+      risks: [Schlaflosigkeit]
+    - name: Hypothalamus (Appetit)
+      mode: hemmt
+      info: "Die katecholaminerge Wirkung dämpft das Hungergefühl."
+      risks: [Appetit ↓ und Gewichtsverlust]
+
+    - name: Herz-Kreislauf (Sympathikus)
+      mode: aktiviert
+      info: "Mehr Noradrenalin steigert Puls und Blutdruck."
+      risks: [Puls und Blutdruck ↑]
+
+modafinil:
+  pathways:
+    - name: Dopamin-Transporter (schwach)
+      mode: hemmt
+      info: "Modafinil blockiert den Dopamin-Transporter schwach – ausreichend für Wachheit, kaum Euphorie."
+      effects: [Wachheit ↑, Konzentration ↑]
+      risks: [Schlaflosigkeit, Abhängigkeitspotenzial (gering)]
+    - name: Orexin- und Histamin-System
+      mode: aktiviert
+      info: "Indirekt werden Wachzentren im Hypothalamus aktiviert."
+      effects: [Tagesschläfrigkeit ↓]
+      risks: [Kopfschmerz, Appetit ↓]
+    - name: CYP3A4-Induktion
+      mode: aktiviert
+      info: "Modafinil beschleunigt den Abbau anderer Wirkstoffe in der Leber."
+      risks: [Wirkung hormoneller Verhütung ↓]
+    - name: Immunreaktion (selten)
+      mode: moduliert
+      info: "Sehr selten treten schwere Haut- und Überempfindlichkeitsreaktionen auf."
+      risks: [Schwere Hautreaktionen (SJS; selten)]
+
+prl-8-53:
+  note: "Nur eine Humanstudie aus dem Jahr 1978; Mechanismus und Langzeitsicherheit ungeklärt."
+  pathways:
+    - name: Cholinerges System (vermutet)
+      mode: aktiviert
+      info: "Tierdaten deuten auf eine verstärkte Wirkung von Acetylcholin hin."
+      effects: [Wortgedächtnis ↑ (eine Studie)]
+    - name: Dopamin-System (vermutet)
+      mode: moduliert
+      info: "Im Tierversuch wird die Dopaminwirkung verstärkt."
+      effects: [Lernleistung ↑ (präklinisch)]
+    - name: Unklare Langzeitwirkung
+      mode: moduliert
+      info: "Es gibt keine Daten zu Wechselwirkungen und Langzeitfolgen."
+      risks: [Unbekanntes Langzeitrisiko]
+
+psilocybin:
+  note: "Nicht zugelassen (Ausnahme Australien); Wirksamkeit nur mit therapeutischer Begleitung untersucht."
+  pathways:
+    - name: 5-HT2A-Rezeptor
+      mode: aktiviert
+      info: "Psilocin aktiviert den 5-HT2A-Rezeptor in der Hirnrinde und verändert Wahrnehmung, Emotionen und Selbstbezug."
+      effects: [Veränderte Wahrnehmung, Antidepressive Wirkung (Studien), Angstlösung (Studien)]
+      risks: [Angstreaktion („Bad Trip“), Psychose-Auslösung bei Veranlagung]
+    - name: Default-Mode-Netzwerk
+      mode: hemmt
+      info: "Die Aktivität des selbstbezogenen Ruhenetzwerks sinkt, starre Denkmuster lockern sich."
+      effects: [Kognitive Flexibilität ↑]
+    - name: Neuroplastizität (BDNF/TrkB)
+      mode: aktiviert
+      info: "Im Tiermodell entstehen neue Dendriten und Synapsen; diskutiert als Grundlage der anhaltenden Wirkung."
+      effects: [Synaptogenese ↑ (präklinisch)]
+    - name: Sympathikus
+      mode: aktiviert
+      info: "Puls und Blutdruck steigen während der Wirkdauer moderat an."
+      risks: [Puls und Blutdruck ↑, Kopfschmerz]
+    - name: Prodrug-Aktivierung (Psilocin)
+      mode: moduliert
+      info: "Phosphatasen in Darm und Leber wandeln Psilocybin in das wirksame Psilocin um."
+      risks: [Übelkeit]
+
+pqq:
+  note: "Humandaten nur aus kleinen Studien."
+  pathways:
+    - name: CREB → PGC-1α
+      mode: aktiviert
+      info: "PQQ aktiviert den Hauptschalter der Mitochondrien-Neubildung."
+      effects: [Mitochondriale Biogenese ↑ (präklinisch), Energiestoffwechsel ↑]
+    - name: Redox-Zyklus (Antioxidans)
+      mode: aktiviert
+      info: "PQQ wird immer wieder reduziert und oxidiert und fängt dabei Radikale ab."
+      effects: [Oxidativer Stress ↓]
+    - name: Nervenwachstumsfaktor (NGF)
+      mode: aktiviert
+      info: "Im Zellmodell steigert PQQ die NGF-Bildung."
+      effects: [Gedächtnis und Aufmerksamkeit ↑ (kleine Studien)]
+      risks: [Kopfschmerz, Schlaflosigkeit (hohe Dosen)]
+
+ashwagandha:
+  note: "Studien meist klein und mit standardisierten Extrakten wie KSM-66 oder Sensoril."
+  pathways:
+    - name: HPA-Achse (Stressachse)
+      mode: hemmt
+      info: "Withanolide dämpfen die Stressachse und senken das Cortisol."
+      effects: [Cortisol ↓, Stressempfinden ↓]
+    - name: GABA-A-Rezeptor
+      mode: aktiviert
+      info: "GABA-mimetische Inhaltsstoffe wirken beruhigend."
+      effects: [Angst ↓, Schlafqualität ↑]
+      risks: [Müdigkeit, Wechselwirkung mit Sedativa]
+    - name: Gonadenachse (LH → Testosteron)
+      mode: aktiviert
+      info: "Kleine Studien zeigen mehr Testosteron und bessere Spermienparameter bei Männern."
+      effects: [Testosteron ↑ (kleine Studien), Spermienqualität ↑]
+    - name: Schilddrüse
+      mode: aktiviert
+      info: "Ashwagandha kann T4 erhöhen."
+      risks: [Schilddrüsenüberfunktion (Einzelfälle)]
+    - name: Leber (idiosynkratisch)
+      mode: moduliert
+      info: "Selten wurden Leberschäden berichtet."
+      risks: [Leberschädigung (selten), Magen-Darm-Beschwerden]
+
+citicoline:
+  pathways:
+    - name: Cholin → Acetylcholin
+      mode: aktiviert
+      info: "Das freigesetzte Cholin dient Nervenzellen als Baustein für Acetylcholin."
+      effects: [Acetylcholin ↑, Aufmerksamkeit und Gedächtnis ↑]
+      risks: [Kopfschmerz, Magen-Darm-Beschwerden]
+    - name: Kennedy-Weg (Phosphatidylcholin)
+      mode: aktiviert
+      info: "Cytidin und Cholin werden im Gehirn wieder zu CDP-Cholin und dann zu Membran-Phospholipiden zusammengesetzt."
+      effects: [Membranreparatur ↑, Neuroprotektion (präklinisch)]
+    - name: Dopamin-System
+      mode: aktiviert
+      info: "Im Tiermodell steigen Dopaminspiegel und Rezeptordichte im Striatum."
+      effects: [Fokus und Antrieb ↑]
+    - name: Phospholipase A2
+      mode: hemmt
+      info: "Weniger Membranabbau nach Ischämie oder Trauma – im Tiermodell neuroprotektiv."
+      effects: [Entzündung ↓ (präklinisch)]
+
+# --- Neu: Kardiologie, Endokrinologie & Allgemein ----------------------------
+acetylsalicylic-acid:
+  pathways:
+    - name: COX-1 der Thrombozyten → Thromboxan A2
+      mode: hemmt
+      info: "ASS acetyliert COX-1 der Blutplättchen dauerhaft – sie bilden kein Thromboxan mehr."
+      effects: [Thrombozytenaggregation ↓, Herzinfarkt- und Schlaganfallrisiko ↓ (Sekundärprävention)]
+      risks: [Blutungsneigung ↑]
+    - name: COX-2 → Prostaglandine
+      mode: hemmt
+      info: "In höherer Dosis werden Entzündungs-Prostaglandine gesenkt."
+      effects: [Schmerz ↓, Fieber ↓, Entzündung ↓]
+    - name: COX-1 der Magenschleimhaut
+      mode: hemmt
+      info: "Fehlende Schutz-Prostaglandine machen die Magenschleimhaut anfällig."
+      risks: [Magengeschwür und Magenblutung]
+    - name: Lipoxygenase-Shunt (Leukotriene)
+      mode: aktiviert
+      info: "Bei Veranlagung wird Arachidonsäure zu Leukotrienen umgeleitet."
+      risks: [Analgetika-Asthma (AERD)]
+    - name: Mitochondrien (Kinder mit Virusinfekt)
+      mode: hemmt
+      info: "Bei Kindern mit Virusinfekten kann ASS ein lebensbedrohliches Leber-Hirn-Syndrom auslösen."
+      risks: [Reye-Syndrom (Kinder)]
+
+astaxanthin:
+  note: "Humandaten aus überwiegend kleinen Studien."
+  pathways:
+    - name: Lipidmembranen (Antioxidans)
+      mode: hemmt
+      info: "Astaxanthin durchspannt die Zellmembran und stoppt dort die Lipidperoxidation."
+      effects: [Oxidativer Stress ↓, Hautelastizität ↑ (kleine Studien)]
+    - name: NRF2-Signalweg
+      mode: aktiviert
+      info: "Schaltet körpereigene antioxidative Schutzgene an."
+      effects: [Zellschutz ↑]
+    - name: NF-κB
+      mode: hemmt
+      info: "Dämpft entzündliche Botenstoffe wie IL-6 und TNF-α."
+      effects: [Entzündung ↓, Muskelerholung ↑ (begrenzte Evidenz)]
+    - name: Pigmentablagerung
+      mode: moduliert
+      info: "Sehr hohe Dosen können sich als Farbstoff ablagern."
+      risks: [Rötliche Hautverfärbung (hohe Dosen)]
+
+cetirizine:
+  pathways:
+    - name: H1-Histaminrezeptor
+      mode: hemmt
+      info: "Cetirizin blockiert den H1-Rezeptor und verhindert so die allergische Histaminwirkung."
+      effects: [Niesreiz und Fließschnupfen ↓, Juckreiz ↓, Quaddeln ↓]
+      risks: [Müdigkeit (gering), Mundtrockenheit]
+    - name: Eosinophilen-Migration
+      mode: hemmt
+      info: "Weniger Entzündungszellen wandern in die Schleimhaut ein."
+      effects: [Allergische Entzündung ↓]
+    - name: Prostaglandin D2 (Kopfhaut)
+      mode: hemmt
+      info: "Topisch angewendet senkt Cetirizin PGD2, das den Haarfollikel in die Ruhephase schickt."
+      effects: [Haardichte ↑ (kleine Studien)]
+    - name: Absetzen nach Dauergebrauch
+      mode: moduliert
+      info: "Nach langer Einnahme kann beim Absetzen starker Juckreiz auftreten."
+      risks: [Rebound-Juckreiz nach Absetzen]
+
+n-acetylcysteine:
+  pathways:
+    - name: Cystein → Glutathion
+      mode: aktiviert
+      info: "NAC liefert Cystein, aus dem Leber und Zellen Glutathion bilden – Schutz vor toxischen Metaboliten."
+      effects: [Glutathion ↑, Oxidativer Stress ↓, Leberschutz (Paracetamol-Vergiftung)]
+    - name: Disulfidbrücken im Schleim
+      mode: hemmt
+      info: "Die freie Thiolgruppe spaltet Schleimproteine – Sekret wird flüssiger."
+      effects: [Schleimlösung]
+      risks: [Bronchospasmus (inhalativ)]
+    - name: Cystin-Glutamat-Austauscher
+      mode: moduliert
+      info: "Mehr Cystin-Austausch normalisiert Glutamat im Belohnungssystem."
+      effects: [Craving ↓ (Studien), Zwangsverhalten ↓ (Studien)]
+    - name: Infusion (Applikation)
+      mode: moduliert
+      info: "Schnelle Infusionen lösen gelegentlich Histamin-Reaktionen aus."
+      risks: [Anaphylaktoide Reaktion (i. v.), Übelkeit]
+
+tudca:
+  pathways:
+    - name: Gallensäurepool (hydrophil)
+      mode: moduliert
+      info: "TUDCA verdrängt toxische Gallensäuren und regt den Gallenfluss an."
+      effects: [Cholestase ↓, Leberwerte ↓]
+      risks: [Durchfall]
+    - name: ER-Stress (Unfolded Protein Response)
+      mode: hemmt
+      info: "Als chemisches Chaperon hilft TUDCA bei der Proteinfaltung und dämpft Stresssignale."
+      effects: [Zellschutz ↑, Insulinsensitivität ↑ (kleine Studie)]
+    - name: Mitochondriale Apoptose
+      mode: hemmt
+      info: "Blockiert die Freisetzung von Cytochrom c und damit den programmierten Zelltod."
+      effects: [Neuroprotektion (präklinisch)]
+
+# --- Neu: Peptide, Wachstum, Stoffwechsel & Aminosäuren ----------------------
+dmso:
+  pathways:
+    - name: Hautbarriere (Penetration)
+      mode: hemmt
+      info: "DMSO lockert die Hornschicht und transportiert gelöste Stoffe mit in die Haut und ins Blut."
+      effects: [Wirkstoffaufnahme ↑]
+      risks: [Aufnahme von Verunreinigungen ↑, Hautreizung und Rötung]
+    - name: Hydroxylradikale
+      mode: hemmt
+      info: "DMSO fängt aggressive Hydroxylradikale ab."
+      effects: [Entzündung ↓, Schwellung ↓]
+    - name: Schmerzleitende C-Fasern
+      mode: hemmt
+      info: "Die Leitung in dünnen Schmerzfasern wird verlangsamt."
+      effects: [Schmerz ↓]
+    - name: Ausscheidung als Dimethylsulfid
+      mode: moduliert
+      info: "Ein Teil wird zu Dimethylsulfid umgewandelt und über Atem und Haut abgegeben."
+      risks: [Knoblauchartiger Mundgeruch]
+
+erdafitinib:
+  pathways:
+    - name: FGFR1–4 (Tumorzellen)
+      mode: hemmt
+      info: "Erdafitinib blockiert die Kinasedomäne der FGF-Rezeptoren und stoppt so FGFR-getriebenes Tumorwachstum."
+      effects: [Tumorwachstum ↓ (FGFR-verändert)]
+      risks: [Durchfall, Fatigue]
+    - name: FGFR3 der Wachstumsfuge
+      mode: hemmt
+      info: "Ohne FGFR3-Bremse teilen sich Knorpelzellen der Wachstumsfuge stärker – nur im Tiermodell gezeigt."
+      effects: [Chondrozytenproliferation ↑ (präklinisch)]
+
+    - name: FGF23-Signal der Niere
+      mode: hemmt
+      info: "Die FGFR1-Hemmung blockiert das phosphatsenkende Hormon FGF23."
+      risks: [Hyperphosphatämie, Weichteilverkalkung]
+    - name: FGFR in Auge und Epithelien
+      mode: hemmt
+      info: "FGF-Signale halten Netzhaut, Nägel und Schleimhäute intakt."
+      risks: [Netzhautablösung (seröse Retinopathie), Nagel- und Mundschleimhautschäden, Trockene Augen]
+
+forskolin:
+  note: "Humandaten zu Fettabbau und Testosteron nur aus sehr kleinen Studien."
+  pathways:
+    - name: Adenylatzyklase → cAMP
+      mode: aktiviert
+      info: "Forskolin schaltet die Adenylatzyklase direkt an – cAMP steigt in vielen Geweben."
+      effects: [cAMP ↑]
+    - name: Hormonsensitive Lipase (Fettzellen)
+      mode: aktiviert
+      info: "cAMP aktiviert über PKA den Abbau gespeicherter Fette."
+      effects: [Lipolyse ↑, Körperfett ↓ (kleine Studie)]
+    - name: Leydigzellen
+      mode: aktiviert
+      info: "cAMP ist auch das Signal, mit dem LH die Testosteronbildung anregt."
+      effects: [Testosteron ↑ (kleine Studie)]
+    - name: Glatte Muskulatur (Gefäße und Bronchien)
+      mode: hemmt
+      info: "Erhöhtes cAMP entspannt die glatte Muskulatur."
+      effects: [Bronchien erweitert, Augeninnendruck ↓]
+      risks: [Blutdruck ↓, Herzrasen]
+    - name: Darmmotilität
+      mode: aktiviert
+      info: "cAMP steigert die Wasser- und Elektrolytsekretion im Darm."
+      risks: [Durchfall]
+
+gaba:
+  note: "Orales GABA passiert die Blut-Hirn-Schranke kaum; Studienlage schwach."
+  pathways:
+    - name: Darm-Hirn-Achse (Vagus)
+      mode: moduliert
+      info: "GABA-Rezeptoren im Darm könnten über den Vagusnerv beruhigend wirken."
+      effects: [Stressempfinden ↓ (kleine Studien), Einschlafzeit ↓ (kleine Studien)]
+    - name: Hypophyse (Wachstumshormon)
+      mode: aktiviert
+      info: "In einer kleinen Studie stieg das Wachstumshormon nach GABA-Einnahme an."
+      effects: [Wachstumshormon ↑ (akut)]
+    - name: Peripherer Sympathikus
+      mode: hemmt
+      info: "Dämpfung sympathischer Signale wird als Ursache der leichten Blutdrucksenkung diskutiert."
+      effects: [Blutdruck ↓ (leicht)]
+      risks: [Kribbeln und Flush-Gefühl (hohe Dosen), Kurzatmigkeit (hohe Dosen)]
+
+igf-1-des:
+  note: "Nur präklinische Daten; Reinheit von Graumarkt-Produkten ungeprüft."
+  pathways:
+    - name: IGF-1-Rezeptor (PI3K/Akt/mTOR)
+      mode: aktiviert
+      info: "Ohne Bindungsproteine erreicht IGF-1 DES den Rezeptor direkt und schaltet das Wachstumsprogramm der Zelle an."
+      effects: [Muskelproteinsynthese ↑, Geweberegeneration ↑]
+      risks: [Zellproliferation (theoretisches Tumorrisiko)]
+    - name: Satellitenzellen
+      mode: aktiviert
+      info: "Muskelstammzellen werden zur Teilung und Fusion angeregt."
+      effects: [Muskelhyperplasie (präklinisch)]
+    - name: Insulinrezeptor (Kreuzreaktion)
+      mode: aktiviert
+      info: "IGF-1 wirkt auch insulinartig und senkt den Blutzucker."
+      risks: [Hypoglykämie]
+
+infigratinib:
+  note: "Für Achondroplasie noch nicht zugelassen."
+  pathways:
+    - name: FGFR3 der Wachstumsfuge
+      mode: hemmt
+      info: "Infigratinib blockiert die überaktive FGFR3-Bremse – Knorpelzellen teilen sich wieder stärker."
+      effects: [Wachstumsgeschwindigkeit ↑ (Achondroplasie), Chondrozytenproliferation ↑]
+    - name: FGFR2 (Tumorzellen)
+      mode: hemmt
+      info: "In hoher Dosis wird das Wachstum von Gallengangstumoren mit FGFR2-Fusion gebremst."
+      effects: [Tumorwachstum ↓ (FGFR-verändert)]
+
+    - name: FGF23-Signal der Niere
+      mode: hemmt
+      info: "Die FGFR1-Hemmung blockiert das phosphatsenkende Hormon FGF23."
+      risks: [Hyperphosphatämie, Weichteilverkalkung]
+    - name: FGFR in Auge und Epithelien
+      mode: hemmt
+      info: "FGF-Signale halten Netzhaut, Nägel und Schleimhäute intakt."
+      risks: [Netzhautablösung (seröse Retinopathie), Nagel- und Mundschleimhautschäden, Trockene Augen]
+
+l-arginine:
+  pathways:
+    - name: NO-Synthase → Stickstoffmonoxid
+      mode: aktiviert
+      info: "Arginin ist das Substrat der NO-Synthase; NO erweitert über cGMP die Blutgefäße."
+      effects: [Gefäßerweiterung, Durchblutung ↑, Erektion unterstützt (leicht)]
+      risks: [Blutdruck ↓]
+    - name: Hypophyse (Somatostatin ↓)
+      mode: aktiviert
+      info: "Hochdosiertes Arginin hemmt Somatostatin und lässt Wachstumshormon ansteigen."
+      effects: [Wachstumshormon ↑ (akut; i. v.)]
+    - name: Harnstoffzyklus
+      mode: aktiviert
+      info: "Arginin ist Zwischenprodukt der Ammoniakentgiftung in der Leber."
+      effects: [Ammoniak ↓]
+    - name: Darm (Hochdosis)
+      mode: moduliert
+      info: "Hohe orale Dosen werden schlecht vertragen."
+      risks: [Durchfall und Blähungen, Herpes-Reaktivierung (diskutiert)]
+
+l-citrulline:
+  pathways:
+    - name: Niere → Arginin → NO-Synthase
+      mode: aktiviert
+      info: "Citrullin wird in der Niere zu Arginin umgebaut und speist die NO-Synthese."
+      effects: [Arginin ↑, Gefäßerweiterung, Durchblutung ↑, Erektion unterstützt (leicht)]
+      risks: [Blutdruck ↓]
+    - name: Harnstoffzyklus
+      mode: aktiviert
+      info: "Beschleunigt den Abbau von Ammoniak, der bei intensiver Belastung entsteht."
+      effects: [Ammoniak ↓, Ermüdung ↓]
+    - name: Citratzyklus (Malat)
+      mode: aktiviert
+      info: "Der Malat-Anteil unterstützt die aerobe Energiegewinnung."
+      effects: [Kraftausdauer ↑ (begrenzte Evidenz)]
+      risks: [Magen-Darm-Beschwerden]
+
+l-glutamine:
+  pathways:
+    - name: Darmschleimhaut (Enterozyten)
+      mode: aktiviert
+      info: "Glutamin ist Hauptbrennstoff der Darmzellen und stärkt die Darmbarriere."
+      effects: [Darmbarriere ↑, Mukositis ↓]
+    - name: Immunzellen
+      mode: aktiviert
+      info: "Lymphozyten und Makrophagen verbrauchen viel Glutamin, besonders bei Stress."
+      effects: [Immunfunktion unterstützt]
+    - name: Glutamat- und Glutathion-Synthese
+      mode: aktiviert
+      info: "Glutamin liefert Glutamat für Glutathion und Botenstoffe."
+      effects: [Glutathion ↑, Muskelerholung ↑ (begrenzte Evidenz)]
+    - name: Ammoniak-Stoffwechsel
+      mode: aktiviert
+      info: "Beim Abbau entsteht Ammoniak – relevant bei schwerer Leber- oder Nierenerkrankung."
+      risks: [Ammoniak ↑ (Leberzirrhose), Blähungen]
+
+l-lysine:
+  note: "Wirkung bei Herpes in Studien uneinheitlich."
+  pathways:
+    - name: Arginin-Konkurrenz (Herpesviren)
+      mode: hemmt
+      info: "Lysin konkurriert mit Arginin um Transporter – Herpesviren fehlt ein wichtiger Baustein."
+      effects: [Herpes-Rezidive ↓ (begrenzte Evidenz)]
+    - name: Kollagenvernetzung (Lysyloxidase)
+      mode: aktiviert
+      info: "Hydroxylysin verknüpft Kollagenfasern zu belastbarem Gewebe."
+      effects: [Kollagenstabilität ↑]
+    - name: Carnitin-Synthese
+      mode: aktiviert
+      info: "Aus Lysin und Methionin bildet der Körper L-Carnitin."
+      effects: [Carnitin ↑]
+    - name: Calciumaufnahme
+      mode: aktiviert
+      info: "Lysin steigert die Calciumresorption im Darm."
+      effects: [Calciumaufnahme ↑]
+      risks: [Magen-Darm-Beschwerden (hohe Dosen)]
+
+l-ornithine:
+  pathways:
+    - name: Harnstoffzyklus (Leber)
+      mode: aktiviert
+      info: "Ornithin treibt den Zyklus an, der giftiges Ammoniak in Harnstoff umwandelt."
+      effects: [Ammoniak ↓, Ermüdung ↓, Hepatische Enzephalopathie ↓]
+    - name: Polyamin-Synthese
+      mode: aktiviert
+      info: "Über die Ornithin-Decarboxylase entstehen Polyamine für Zellteilung und Regeneration."
+      effects: [Zellregeneration ↑]
+    - name: Hypophyse (Wachstumshormon)
+      mode: aktiviert
+      info: "In hohen Dosen steigt Wachstumshormon kurzfristig an."
+      effects: [Wachstumshormon ↑ (akut)]
+      risks: [Magen-Darm-Beschwerden (hohe Dosen)]
+    - name: Stressachse
+      mode: hemmt
+      info: "Eine kleine Studie zeigte weniger Cortisol und bessere Schlafqualität."
+      effects: [Schlafqualität ↑ (kleine Studie)]
+
+l-proline:
+  note: "Isoliertes Prolin ist kaum klinisch untersucht; Bedarf wird meist über die Nahrung gedeckt."
+  pathways:
+    - name: Prolyl-4-Hydroxylase (Vitamin C)
+      mode: aktiviert
+      info: "Prolin wird im Kollagen zu Hydroxyprolin umgebaut, das die Tripelhelix stabilisiert."
+      effects: [Kollagensynthese ↑, Kollagenstabilität ↑]
+    - name: Fibroblasten (Bindegewebe)
+      mode: aktiviert
+      info: "Fibroblasten benötigen reichlich Prolin für neue Kollagenfasern."
+      effects: [Wundheilung ↑ (begrenzte Evidenz), Hautelastizität ↑ (begrenzte Evidenz)]
+
+msm:
+  note: "Klinische Studien klein und meist kurz."
+  pathways:
+    - name: NF-κB-Signalweg
+      mode: hemmt
+      info: "MSM dämpft den Entzündungsschalter NF-κB und senkt so Botenstoffe wie IL-6."
+      effects: [Entzündung ↓, Gelenkbeschwerden ↓]
+    - name: Schwefelpool (Cystein/Glutathion)
+      mode: aktiviert
+      info: "Der Schwefel wird für Glutathion und schwefelreiche Strukturproteine genutzt."
+      effects: [Glutathion ↑, Haar- und Nagelqualität ↑ (kleine Studien)]
+    - name: Oxidativer Stress (Belastung)
+      mode: hemmt
+      info: "Nach intensivem Training sinkt die Lipidperoxidation."
+      effects: [Muskelkater ↓]
+      risks: [Magen-Darm-Beschwerden, Kopfschmerz]
+
+rauwolscine:
+  note: "Praktisch keine Humanstudien; Dosierung in Supplementen oft unklar."
+  pathways:
+    - name: α2-Adrenozeptor
+      mode: hemmt
+      info: "Rauwolscin blockiert die präsynaptische α2-Bremse – Nervenenden schütten mehr Noradrenalin aus."
+      effects: [Noradrenalin ↑, Wachheit ↑]
+      risks: [Angst und Unruhe, Schlaflosigkeit]
+    - name: Fettzellen (α2-Bremse gelöst)
+      mode: aktiviert
+      info: "Ohne α2-Bremse läuft der Fettabbau besonders in hartnäckigen Fettdepots – vor allem bei niedrigem Insulin (nüchtern)."
+      effects: [Lipolyse ↑, Fettabbau in Problemzonen]
+    - name: Herz-Kreislauf (Sympathikus)
+      mode: aktiviert
+      info: "Mehr Noradrenalin steigert Puls und Blutdruck."
+      risks: [Puls und Blutdruck ↑, Herzrasen]
+    - name: 5-HT1A-Rezeptor (partiell)
+      mode: aktiviert
+      info: "Die zusätzliche Serotonin-Wirkung soll die Unruhe etwas abmildern."
+      effects: [Stimmung stabilisiert (vermutet)]
+
+taurine:
+  pathways:
+    - name: Calciumhaushalt (Muskelzelle)
+      mode: moduliert
+      info: "Taurin stabilisiert die Calciumfreisetzung und -aufnahme in Herz- und Skelettmuskel."
+      effects: [Herzfunktion ↑ (Herzinsuffizienz), Muskelkrämpfe ↓]
+    - name: Osmoregulation und Zellschutz
+      mode: aktiviert
+      info: "Als Osmolyt schützt Taurin Zellen vor Volumenstress und oxidativem Stress."
+      effects: [Ausdauer ↑ (begrenzte Evidenz), Oxidativer Stress ↓]
+    - name: GABA-A- und Glycinrezeptor
+      mode: aktiviert
+      info: "Taurin dämpft die Erregbarkeit von Nervenzellen."
+      effects: [Beruhigung, Blutdruck ↓ (leicht)]
+    - name: Gallensäurekonjugation
+      mode: aktiviert
+      info: "Taurin bindet an Gallensäuren und verbessert die Fettverdauung."
+      effects: [Fettverdauung ↑]
+      risks: [Magen-Darm-Beschwerden (hohe Dosen)]
+
+yohimbine:
+  pathways:
+    - name: α2-Adrenozeptor
+      mode: hemmt
+      info: "Yohimbin blockiert die präsynaptische α2-Bremse – Nervenenden schütten mehr Noradrenalin aus."
+      effects: [Noradrenalin ↑, Wachheit ↑]
+      risks: [Angst und Unruhe, Schlaflosigkeit]
+    - name: Fettzellen (α2-Bremse gelöst)
+      mode: aktiviert
+      info: "Ohne α2-Bremse läuft der Fettabbau besonders in hartnäckigen Fettdepots – vor allem bei niedrigem Insulin (nüchtern)."
+      effects: [Lipolyse ↑, Fettabbau in Problemzonen]
+    - name: Herz-Kreislauf (Sympathikus)
+      mode: aktiviert
+      info: "Mehr Noradrenalin steigert Puls und Blutdruck."
+      risks: [Puls und Blutdruck ↑, Herzrasen]
+    - name: Schwellkörper und Rückenmark
+      mode: aktiviert
+      info: "Mehr sympathischer und zentraler Antrieb unterstützt Erektion und Ejakulationsreflex."
+      effects: [Erektion unterstützt, Ejakulation erleichtert]
+      risks: [Panikattacken (Veranlagung)]
+
+# --- Neu: Dermatologie -------------------------------------------------------
+ascorbic-acid:
+  pathways:
+    - name: Prolyl- und Lysylhydroxylase
+      mode: aktiviert
+      info: "Vitamin C hält die Enzyme aktiv, die Kollagenfasern stabil vernetzen."
+      effects: [Kollagensynthese ↑, Wundheilung ↑, Hautfestigkeit ↑]
+    - name: Antioxidatives System
+      mode: aktiviert
+      info: "Ascorbinsäure fängt Radikale ab und regeneriert Vitamin E."
+      effects: [Oxidativer Stress ↓, UV-Schutz verstärkt (topisch)]
+    - name: Tyrosinase (Melaninbildung)
+      mode: hemmt
+      info: "Topisch hemmt Vitamin C die Melaninsynthese."
+      effects: [Pigmentflecken ↓]
+      risks: [Hautreizung (topisch)]
+    - name: Eisenaufnahme und Oxalat
+      mode: aktiviert
+      info: "Vitamin C verbessert die Eisenaufnahme; hohe Dosen erhöhen die Oxalatausscheidung."
+      effects: [Eisenaufnahme ↑]
+      risks: [Nierensteine (hohe Dosen), Durchfall (hohe Dosen)]
+
+azelaic-acid:
+  pathways:
+    - name: Cutibacterium acnes
+      mode: hemmt
+      info: "Azelainsäure hemmt die Proteinsynthese der Aknebakterien."
+      effects: [Entzündliche Pickel ↓]
+    - name: Follikelverhornung (Keratinozyten)
+      mode: hemmt
+      info: "Die Verhornung im Haarfollikel normalisiert sich – Mitesser bilden sich seltener."
+      effects: [Mitesser ↓]
+    - name: KLK5 / Cathelicidin
+      mode: hemmt
+      info: "Dämpft die überaktive Abwehrkaskade, die Rosazea antreibt."
+      effects: [Rötung ↓ (Rosazea), Entzündung ↓]
+      risks: [Brennen und Kribbeln, Hautrötung]
+    - name: Tyrosinase (überaktive Melanozyten)
+      mode: hemmt
+      info: "Wirkt vor allem in überaktiven Pigmentzellen, normale Haut wird kaum aufgehellt."
+      effects: [Hyperpigmentierung ↓]
+
+beta-carotene:
+  pathways:
+    - name: BCO1-Spaltung → Vitamin A
+      mode: aktiviert
+      info: "Im Darm wird Beta-Carotin bei Bedarf zu Retinol gespalten."
+      effects: [Vitamin-A-Versorgung ↑]
+    - name: Singulett-Sauerstoff (Haut)
+      mode: hemmt
+      info: "Eingelagertes Beta-Carotin fängt lichtinduzierte reaktive Sauerstoffformen ab."
+      effects: [Lichtschutz ↑ (Protoporphyrie), Gebräunter Hautton]
+      risks: [Gelb-orange Hautverfärbung]
+    - name: Lunge (Raucher)
+      mode: moduliert
+      info: "Hochdosiertes Beta-Carotin erhöhte in großen Studien das Lungenkrebsrisiko von Rauchern."
+      risks: [Lungenkrebsrisiko ↑ (Raucher)]
+
+caffeine:
+  pathways:
+    - name: Adenosin-Rezeptoren (A1/A2A)
+      mode: hemmt
+      info: "Koffein blockiert das Müdigkeitssignal Adenosin – Dopamin und Noradrenalin steigen."
+      effects: [Wachheit ↑, Konzentration ↑, Ausdauerleistung ↑]
+      risks: [Schlaflosigkeit, Unruhe und Zittern, Abhängigkeit und Entzugskopfschmerz]
+    - name: Phosphodiesterase (cAMP ↑)
+      mode: hemmt
+      info: "In hohen Konzentrationen steigt cAMP in Fett- und Haarfollikelzellen."
+      effects: [Lipolyse ↑, Haarwachstum ↑ (topisch; kleine Studien)]
+    - name: Herz-Kreislauf (Sympathikus)
+      mode: aktiviert
+      info: "Höhere Katecholaminspiegel steigern Puls und Blutdruck."
+      risks: [Puls und Blutdruck ↑, Herzrasen]
+    - name: Hirngefäße
+      mode: hemmt
+      info: "Koffein verengt Hirngefäße und verstärkt Schmerzmittel."
+      effects: [Kopfschmerz ↓ (Kombination)]
+
+collagen-peptides:
+  note: "Viele Studien sind herstellerfinanziert; Effekte moderat."
+  pathways:
+    - name: Fibroblasten (Pro-Hyp-Signal)
+      mode: aktiviert
+      info: "Aufgenommene Kollagendipeptide regen Hautfibroblasten zur Bildung von Kollagen und Hyaluronsäure an."
+      effects: [Hautelastizität ↑, Hautfeuchtigkeit ↑]
+    - name: Chondrozyten (Knorpel)
+      mode: aktiviert
+      info: "Knorpelzellen bilden mehr Matrix."
+      effects: [Gelenkbeschwerden ↓]
+    - name: Sehnen und Bänder
+      mode: aktiviert
+      info: "Mit Vitamin C vor Belastung steigt die Kollagensynthese im Bindegewebe."
+      effects: [Sehnenregeneration ↑ (begrenzte Evidenz)]
+    - name: Knochenmatrix
+      mode: aktiviert
+      info: "Kollagen ist das Gerüst der Knochenmineralisierung."
+      effects: [Knochendichte ↑ (kleine Studien)]
+      risks: [Völlegefühl]
+
+niacinamide:
+  pathways:
+    - name: NAD+ (DNA-Reparatur)
+      mode: aktiviert
+      info: "Niacinamid füllt den NAD+-Speicher, den Hautzellen nach UV-Schäden für die Reparatur brauchen."
+      effects: [DNA-Reparatur ↑, Heller Hautkrebs ↓ (Hochrisiko)]
+    - name: Ceramidsynthese (Hautbarriere)
+      mode: aktiviert
+      info: "Mehr Ceramide stabilisieren die Hornschicht."
+      effects: [Hautbarriere ↑, Feuchtigkeit ↑]
+    - name: Melanosomentransfer
+      mode: hemmt
+      info: "Weniger Pigment gelangt von Melanozyten in die Hautzellen."
+      effects: [Pigmentflecken ↓]
+    - name: Talgdrüsen und Entzündung
+      mode: hemmt
+      info: "Senkt Talgproduktion und entzündliche Botenstoffe."
+      effects: [Akne ↓, Rötung ↓]
+      risks: [Hautreizung (hohe Konzentration), Magen-Darm-Beschwerden (oral; hohe Dosen)]
+
+retinol:
+  pathways:
+    - name: Umwandlung zu Retinsäure
+      mode: moduliert
+      info: "Hautenzyme oxidieren Retinol über Retinal zu Retinsäure – milder, aber langsamer."
+      effects: [Bessere Verträglichkeit]
+    - name: Retinsäure-Rezeptoren (RAR/RXR)
+      mode: aktiviert
+      info: "Die entstandene Retinsäure aktiviert Kernrezeptoren, die Zellteilung und Kollagenbildung steuern."
+      effects: [Zellerneuerung ↑, Kollagensynthese ↑, Feine Falten ↓, Mitesser ↓]
+      risks: [Retinoid-Dermatitis (Rötung und Schuppung), Lichtempfindlichkeit ↑]
+    - name: Matrix-Metalloproteinasen (MMP)
+      mode: hemmt
+      info: "Retinoide bremsen kollagenabbauende Enzyme, die durch UV-Licht aktiviert werden."
+      effects: [Lichtalterung ↓]
+    - name: Melanintransfer
+      mode: hemmt
+      info: "Schnellere Zellerneuerung und weniger Pigmenttransfer hellen Flecken auf."
+      effects: [Pigmentflecken ↓]
+    - name: Embryonalentwicklung
+      mode: moduliert
+      info: "Retinsäure steuert die Embryonalentwicklung – deshalb in der Schwangerschaft nicht empfohlen."
+      risks: [Fruchtschädigung]
+
+tazarotene:
+  pathways:
+    - name: Retinsäure-Rezeptoren (RAR/RXR)
+      mode: aktiviert
+      info: "Tazarotensäure bindet selektiv an RAR-β und RAR-γ und normalisiert Zellteilung und Verhornung."
+      effects: [Zellerneuerung ↑, Kollagensynthese ↑, Feine Falten ↓, Mitesser ↓]
+      risks: [Retinoid-Dermatitis (Rötung und Schuppung), Lichtempfindlichkeit ↑]
+    - name: Matrix-Metalloproteinasen (MMP)
+      mode: hemmt
+      info: "Retinoide bremsen kollagenabbauende Enzyme, die durch UV-Licht aktiviert werden."
+      effects: [Lichtalterung ↓]
+    - name: Melanintransfer
+      mode: hemmt
+      info: "Schnellere Zellerneuerung und weniger Pigmenttransfer hellen Flecken auf."
+      effects: [Pigmentflecken ↓]
+    - name: Embryonalentwicklung
+      mode: moduliert
+      info: "Retinsäure steuert die Embryonalentwicklung – deshalb in der Schwangerschaft kontraindiziert."
+      risks: [Fruchtschädigung]
+    - name: Psoriasis-Entzündung
+      mode: hemmt
+      info: "Senkt Entzündungsmarker und die überschießende Teilung von Hautzellen in Plaques."
+      effects: [Psoriasis-Plaques ↓]
+
+tretinoin:
+  pathways:
+    - name: Retinsäure-Rezeptoren (RAR/RXR)
+      mode: aktiviert
+      info: "Tretinoin ist selbst Retinsäure und aktiviert die Kernrezeptoren ohne Umwandlungsschritt."
+      effects: [Zellerneuerung ↑, Kollagensynthese ↑, Feine Falten ↓, Mitesser ↓]
+      risks: [Retinoid-Dermatitis (Rötung und Schuppung), Lichtempfindlichkeit ↑]
+    - name: Matrix-Metalloproteinasen (MMP)
+      mode: hemmt
+      info: "Retinoide bremsen kollagenabbauende Enzyme, die durch UV-Licht aktiviert werden."
+      effects: [Lichtalterung ↓]
+    - name: Melanintransfer
+      mode: hemmt
+      info: "Schnellere Zellerneuerung und weniger Pigmenttransfer hellen Flecken auf."
+      effects: [Pigmentflecken ↓]
+    - name: Embryonalentwicklung
+      mode: moduliert
+      info: "Retinsäure steuert die Embryonalentwicklung – deshalb in der Schwangerschaft kontraindiziert."
+      risks: [Fruchtschädigung]
+    - name: SULT1A1 (Haarfollikel)
+      mode: aktiviert
+      info: "Tretinoin steigert das Enzym, das Minoxidil in seine aktive Form überführt."
+      effects: [Minoxidil-Ansprechen ↑]
+    - name: PML-RARα (Leukämiezellen)
+      mode: aktiviert
+      info: "Oral bringt Tretinoin unreife Leukämiezellen zur Ausreifung."
+      effects: [Remission bei APL]
+      risks: [Differenzierungssyndrom (oral)]
+
+# --- Neu: Knochenstoffwechsel & Signalwege -----------------------------------
+abaloparatide:
+  pathways:
+    - name: PTH1-Rezeptor (intermittierend)
+      mode: aktiviert
+      info: "Tägliche Pulse an der kurzlebigen RG-Konformation des Rezeptors aktivieren Osteoblasten stärker als Osteoklasten."
+      effects: [Knochenneubildung ↑, Knochendichte ↑, Frakturrisiko ↓]
+    - name: Sklerostin / Wnt
+      mode: hemmt
+      info: "Die intermittierende Gabe senkt Sklerostin und löst so eine Wnt-Bremse."
+      effects: [Osteoblasten-Aktivität ↑]
+    - name: Calciumhaushalt (Niere, Darm)
+      mode: aktiviert
+      info: "Der Calciumanstieg fällt geringer aus als bei Teriparatid."
+      risks: [Hyperkalzämie, Schwindel (Orthostase)]
+    - name: Gefäße und Herzfrequenz
+      mode: aktiviert
+      info: "Nach der Injektion erweitern sich Gefäße kurzzeitig."
+      risks: [Herzrasen nach Injektion, Übelkeit]
+
+aminophylline: {same_as: theophylline}
+
+chir-99021:
+  note: "Reines Laborreagenz; keine Humandaten zu Wirkung oder Sicherheit."
+  pathways:
+    - name: GSK-3β
+      mode: hemmt
+      info: "CHIR-99021 blockiert GSK-3β, das β-Catenin sonst zum Abbau markiert."
+      effects: [β-Catenin stabilisiert, Glykogensynthese ↑]
+    - name: Wnt/β-Catenin-Signalweg
+      mode: aktiviert
+      info: "Stabiles β-Catenin schaltet im Zellkern Wnt-Zielgene an."
+      effects: [Osteoblastendifferenzierung ↑ (präklinisch), Haarfollikel-Wachstumsphase ↑ (präklinisch), Stammzellerhalt (in vitro)]
+      risks: [Tumorförderung (theoretisch bei Daueraktivierung), Unbekanntes Langzeitrisiko]
+
+cp-533536:
+  note: "Nur präklinische Daten."
+  pathways:
+    - name: EP2-Rezeptor
+      mode: aktiviert
+      info: "CP-533,536 imitiert Prostaglandin E2 am EP2-Rezeptor und erhöht cAMP in Knochenvorläuferzellen."
+      effects: [cAMP ↑]
+    - name: Osteoblasten (Knochenbildung)
+      mode: aktiviert
+      info: "Das cAMP-Signal regt Knochenvorläuferzellen zur Bildung neuer Knochenmatrix an."
+      effects: [Knochenneubildung ↑ (präklinisch), Frakturheilung ↑ (Tiermodell)]
+    - name: Unklare Langzeitwirkung
+      mode: moduliert
+      info: "Es gibt keine ausreichenden Daten zur Sicherheit beim Menschen."
+      risks: [Unbekanntes Langzeitrisiko]
+
+kag-308:
+  note: "Überwiegend präklinische Daten."
+  pathways:
+    - name: EP4-Rezeptor
+      mode: aktiviert
+      info: "KAG-308 aktiviert selektiv den EP4-Rezeptor und erhöht cAMP in Zielzellen."
+      effects: [cAMP ↑]
+    - name: Osteoblasten (Knochenbildung)
+      mode: aktiviert
+      info: "Das cAMP-Signal regt Knochenvorläuferzellen zur Bildung neuer Knochenmatrix an."
+      effects: [Knochenneubildung ↑ (präklinisch), Frakturheilung ↑ (Tiermodell)]
+    - name: Darmschleimhaut (Immunzellen)
+      mode: hemmt
+      info: "EP4-Signale dämpfen entzündliche Immunzellen und fördern die Schleimhautheilung."
+      effects: [Darmentzündung ↓ (präklinisch)]
+    - name: Chondrozyten (Knorpel)
+      mode: aktiviert
+      info: "Im Arthrosemodell wurde Knorpelabbau gebremst."
+      effects: [Knorpelabbau ↓ (präklinisch)]
+    - name: Unklare Langzeitwirkung
+      mode: moduliert
+      info: "Es gibt keine ausreichenden Daten zur Sicherheit beim Menschen."
+      risks: [Unbekanntes Langzeitrisiko]
+
+ono-4819:
+  note: "Überwiegend präklinische Daten; keine Zulassung."
+  pathways:
+    - name: EP4-Rezeptor
+      mode: aktiviert
+      info: "ONO-4819 aktiviert selektiv den EP4-Rezeptor und erhöht cAMP in Zielzellen."
+      effects: [cAMP ↑]
+    - name: Osteoblasten (Knochenbildung)
+      mode: aktiviert
+      info: "Das cAMP-Signal regt Knochenvorläuferzellen zur Bildung neuer Knochenmatrix an."
+      effects: [Knochenneubildung ↑ (präklinisch), Frakturheilung ↑ (Tiermodell)]
+    - name: Darmschleimhaut
+      mode: aktiviert
+      info: "EP4-Signale fördern die Regeneration der entzündeten Schleimhaut."
+      effects: [Darmentzündung ↓ (Studien)]
+    - name: Unklare Langzeitwirkung
+      mode: moduliert
+      info: "Es gibt keine ausreichenden Daten zur Sicherheit beim Menschen."
+      risks: [Unbekanntes Langzeitrisiko]
+
+lithium-carbonate:
+  pathways:
+    - name: GSK-3β
+      mode: hemmt
+      info: "Lithium hemmt GSK-3β direkt und indirekt – das stabilisiert β-Catenin und schützt Nervenzellen."
+      effects: [Neuroprotektion, Wnt-Signal ↑, Knochendichte ↑ (Beobachtungsdaten)]
+    - name: Inositol-Monophosphatase
+      mode: hemmt
+      info: "Weniger Inositol dämpft überaktive Signalketten in Nervenzellen."
+      effects: [Stimmungsstabilisierung, Suizidrisiko ↓]
+    - name: Niere (ADH-Wirkung)
+      mode: hemmt
+      info: "Lithium stört die Wirkung des antidiuretischen Hormons im Sammelrohr."
+      risks: [Diabetes insipidus (Durst und viel Urin), Nierenfunktion ↓ (Langzeit)]
+    - name: Schilddrüse
+      mode: hemmt
+      info: "Lithium hemmt die Freisetzung von Schilddrüsenhormonen."
+      risks: [Schilddrüsenunterfunktion, Struma]
+    - name: Enge therapeutische Breite
+      mode: moduliert
+      info: "Wirksame und giftige Spiegel liegen nah beieinander – Dehydrierung oder NSAR können zur Vergiftung führen."
+      risks: [Lithiumvergiftung, Tremor, Gewichtszunahme, Fruchtschädigung]
+
+lithium-chloride: {same_as: lithium-carbonate}
+
+romosozumab:
+  pathways:
+    - name: Sklerostin
+      mode: hemmt
+      info: "Der Antikörper fängt Sklerostin ab, das sonst die Wnt-Signale der Osteoblasten bremst."
+      effects: [Wnt-Signal ↑]
+    - name: Wnt/LRP5/6 (Osteoblasten)
+      mode: aktiviert
+      info: "Freigegebene Wnt-Signale lassen Osteoblasten rasch neuen Knochen bilden."
+      effects: [Knochenneubildung ↑, Knochendichte ↑, Frakturrisiko ↓]
+    - name: RANKL/OPG (Osteoklasten)
+      mode: hemmt
+      info: "Weniger RANKL und mehr OPG drosseln den Knochenabbau."
+      effects: [Knochenabbau ↓]
+      risks: [Kieferosteonekrose (selten), Atypische Femurfraktur (selten)]
+    - name: Gefäße (Sklerostin-Schutzfunktion)
+      mode: moduliert
+      info: "In der ARCH-Studie traten mehr Herzinfarkte und Schlaganfälle auf – kontraindiziert nach Herzinfarkt oder Schlaganfall."
+      risks: [Herzinfarkt- und Schlaganfallrisiko ↑]
+
+strontium-ranelate:
+  pathways:
+    - name: Calcium-sensitiver Rezeptor (CaSR)
+      mode: aktiviert
+      info: "Strontium aktiviert den CaSR – Osteoblasten bauen mehr auf, Osteoklasten weniger ab."
+      effects: [Knochenneubildung ↑, Knochenabbau ↓, Frakturrisiko ↓]
+    - name: Einbau ins Knochenmineral
+      mode: moduliert
+      info: "Das schwerere Strontium im Knochen lässt die gemessene Knochendichte höher erscheinen."
+      effects: [Knochendichte ↑ (teils Messartefakt)]
+    - name: Gerinnung und Gefäße
+      mode: aktiviert
+      info: "Studien zeigten mehr Thrombosen und Herzinfarkte."
+      risks: [Venöse Thromboembolie, Herzinfarktrisiko ↑]
+    - name: Immunsystem (selten)
+      mode: aktiviert
+      info: "Sehr selten trat eine schwere Arzneimittelreaktion mit Eosinophilie auf."
+      risks: [DRESS-Syndrom (selten), Durchfall]
+
+theophylline:
+  pathways:
+    - name: Phosphodiesterase (PDE3/4)
+      mode: hemmt
+      info: "Mehr cAMP entspannt die Bronchialmuskulatur und dämpft Entzündungszellen."
+      effects: [Bronchien erweitert, Atemwegsentzündung ↓]
+      risks: [Übelkeit und Erbrechen]
+    - name: Adenosin-Rezeptoren
+      mode: hemmt
+      info: "Die Blockade steigert Atemantrieb, Zwerchfellkraft und Wachheit."
+      effects: [Atemantrieb ↑, Wachheit ↑]
+      risks: [Schlaflosigkeit, Krampfanfälle (Überdosis)]
+    - name: HDAC2 (niedrige Dosis)
+      mode: aktiviert
+      info: "Aktiviert ein Enzym, das die entzündungshemmende Wirkung von Kortison verstärkt."
+      effects: [Steroid-Ansprechen ↑ (diskutiert)]
+    - name: Herz (Sympathikus)
+      mode: aktiviert
+      info: "Hohe Spiegel beschleunigen den Herzschlag und lösen Rhythmusstörungen aus."
+      risks: [Herzrasen, Herzrhythmusstörungen]
+    - name: CYP1A2-Abbau
+      mode: moduliert
+      info: "Rauchen beschleunigt den Abbau; Ciprofloxacin oder Fluvoxamin bremsen ihn stark."
+      risks: [Wechselwirkungen (CYP1A2)]

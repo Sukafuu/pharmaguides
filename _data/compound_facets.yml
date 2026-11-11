@@ -5,4 +5,4 @@
 - name: Wirkort
   labels: [Systemisch, Lokal]
 - name: Wirkstoffklasse
-  labels: [AAS, SARM, SERM, Aromatasehemmer, PDE-5-Hemmer, Peptid, Nootropikum, Antioxidans, Vitamine]
+  labels: [AAS, SARM, SERM, Aromatasehemmer, PDE-5-Hemmer, Peptid, Nootropikum, Stimulans, Hypnotikum, Psychedelikum, Retinoid, Kinasehemmer, Antikörper, Aminosäure, Antioxidans, Vitamine]
