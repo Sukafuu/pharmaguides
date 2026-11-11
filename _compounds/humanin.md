@@ -2,7 +2,7 @@
 title: Humanin
 description: Mitochondriales Mikro-Peptid mit zellschützenden und neuroprotektiven Eigenschaften.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Zellschutz, Anti-Aging]
+labels: [Systemisch, Subkutan, Peptid, Zellschutz, Anti-Aging, Nicht zugelassen]
 ---
 
 # Humanin

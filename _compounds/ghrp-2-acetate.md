@@ -2,7 +2,7 @@
 title: GHRP-2 Acetate
 description: Potentes Wachstumshormon-Sekretagogum und Ghrelin-Rezeptor-Agonist.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Appetitsteigerung]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Appetitsteigerung, Nicht zugelassen]
 ---
 
 # GHRP-2 Acetate

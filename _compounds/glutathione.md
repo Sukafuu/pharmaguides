@@ -2,7 +2,7 @@
 title: Glutathione (Glutathion)
 description: Wichtigstes körpereigenes Tripeptid-Antioxidans zur Entgiftung und zum Zellschutz.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Intravenös, Subkutan, Antioxidans, Haut & Haare, Leber, Zellschutz, Anti-Aging]
+labels: [Systemisch, Intramuskulär, Intravenös, Subkutan, Antioxidans, Haut & Haare, Leber, Zellschutz, Anti-Aging, Nicht zugelassen]
 ---
 
 # Glutathione (Glutathion)

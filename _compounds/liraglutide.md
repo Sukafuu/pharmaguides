@@ -2,7 +2,7 @@
 title: Liraglutide
 description: Täglich zu verabreichender GLP-1-Rezeptor-Agonist zur Blutzucker- und Gewichtskontrolle.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Herz-Kreislauf]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Herz-Kreislauf, Verschreibungspflichtig]
 ---
 
 # Liraglutide

@@ -2,7 +2,7 @@
 title: VIP (Vasoactive Intestinal Peptide)
 description: Neuropeptid zur Gefäßerweiterung, Bronchodilatation und Entzündungshemmung.
 date: 2026-10-30
-labels: [Systemisch, Intranasal, Subkutan, Peptid, Entzündungshemmung, Atemwege, Durchblutung]
+labels: [Systemisch, Intranasal, Subkutan, Peptid, Entzündungshemmung, Atemwege, Durchblutung, Nicht zugelassen]
 ---
 
 # VIP (Vasoactive Intestinal Peptide)

@@ -2,7 +2,7 @@
 title: Topisches DHT / Testosteron / Östrogen
 description: Hormongele und -cremes, die lokal auf Haut, Bartbereich oder Gesicht aufgetragen werden.
 date: 2026-11-11
-labels: [Lokal, Systemisch, Topisch, AAS, Hormonachse, Haut & Haare, Anti-Aging]
+labels: [Lokal, Systemisch, Topisch, AAS, Hormonachse, Haut & Haare, Anti-Aging, Verschreibungspflichtig]
 ---
 
 # Topisches DHT / Testosteron / Östrogen

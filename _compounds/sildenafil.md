@@ -2,7 +2,7 @@
 title: Sildenafil (Viagra)
 description: Kurz wirksamer PDE-5-Hemmer zur Förderung der erektilen Funktion und Durchblutung.
 date: 2026-10-30
-labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung, Potenz, Herz-Kreislauf]
+labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung, Potenz, Herz-Kreislauf, Verschreibungspflichtig]
 ---
 
 # Sildenafil (Viagra)

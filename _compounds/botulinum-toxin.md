@@ -2,7 +2,7 @@
 title: Botulinum Toxin
 description: Neurotoxin zur temporären Hemmung der Erregungsübertragung von Nerven auf Muskeln.
 date: 2026-10-30
-labels: [Lokal, Intramuskulär, Subkutan, Haut & Haare, Schmerz]
+labels: [Lokal, Intramuskulär, Subkutan, Haut & Haare, Schmerz, Verschreibungspflichtig]
 ---
 
 # Botulinum Toxin

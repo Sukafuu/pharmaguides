@@ -2,7 +2,7 @@
 title: Melatonin
 description: Körpereigenes Schlafhormon zur Regulierung des Tag-Nacht-Rhythmus.
 date: 2026-11-11
-labels: [Systemisch, Oral, ZNS, Schlaf, Antioxidans]
+labels: [Systemisch, Oral, ZNS, Schlaf, Antioxidans, Frei verkäuflich, Verschreibungspflichtig]
 ---
 
 # Melatonin

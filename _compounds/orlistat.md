@@ -2,7 +2,7 @@
 title: Orlistat
 description: Lokaler Lipase-Hemmer im Magen-Darm-Trakt zur Verringerung der Fettaufnahme aus der Nahrung.
 date: 2026-10-30
-labels: [Lokal, Oral, Stoffwechsel, Fettabbau]
+labels: [Lokal, Oral, Stoffwechsel, Fettabbau, Apothekenpflichtig, Verschreibungspflichtig]
 ---
 
 # Orlistat

@@ -2,7 +2,7 @@
 title: Lemborexant (Dayvigo)
 description: Dualer Orexin-Rezeptor-Antagonist zur Behandlung von Insomnie.
 date: 2026-11-11
-labels: [Systemisch, Oral, Hypnotikum, ZNS, Schlaf]
+labels: [Systemisch, Oral, Hypnotikum, ZNS, Schlaf, Nicht zugelassen]
 ---
 
 # Lemborexant (Dayvigo)

@@ -2,7 +2,7 @@
 title: Dapoxetine
 description: Kurz wirksamer selektiver Serotonin-Wiederaufnahmehemmer (SSRI) zur Verzögerung der Ejakulation.
 date: 2026-10-30
-labels: [Systemisch, Oral, ZNS, Libido, Potenz]
+labels: [Systemisch, Oral, ZNS, Libido, Potenz, Verschreibungspflichtig]
 ---
 
 # Dapoxetine

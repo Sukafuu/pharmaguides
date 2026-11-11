@@ -117,7 +117,7 @@ async function invokeHandler(handler, { method = 'GET', url = '/', headers = {},
 
 async function createMockSite(rootDir) {
   const makePage = (title, bodyText) =>
-    `<!doctype html><html lang="de" data-admin-page="false"><head><meta charset="utf-8"><meta name="pharmaguides-base-url" content="/pharmaguides"><title>${title} · PharmaGuides</title><meta name="description" content="Geheime Beschreibung ${title}"><link rel="stylesheet" href="/pharmaguides/assets/css/style.css"><script src="/pharmaguides/assets/js/site-access.js"></script></head><body><main>${bodyText}</main></body></html>`;
+    `<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="pharmaguides-base-url" content="/pharmaguides"><title>${title} · PharmaGuides</title><meta name="description" content="Geheime Beschreibung ${title}"><link rel="stylesheet" href="/pharmaguides/assets/css/style.css"><script src="/pharmaguides/assets/js/site-access.js"></script></head><body><main>${bodyText}</main></body></html>`;
 
   const files = {
     'index.html': makePage('Start', 'Willkommen geheimer Starttext'),
@@ -125,7 +125,6 @@ async function createMockSite(rootDir) {
     'guides/minoxidil/index.html': makePage('Minoxidil-Verdünnung', 'Geheimer Leitfaden Inhalt'),
     'compounds/bpc-157/index.html': makePage('BPC-157', 'Geheimer Compound Inhalt'),
     'rechner/peptide/index.html': makePage('Peptid-Rechner', 'Geheimer Rechner'),
-    'admin/index.html': '<!doctype html><html lang="de" data-admin-page="true"><head><meta name="pharmaguides-base-url" content="/pharmaguides"><title>Admin</title></head><body>Admin Panel</body></html>',
     'search.json': JSON.stringify([{ url: '/pharmaguides/guides/minoxidil/', title: 'Minoxidil', content: 'Geheimer Volltext' }]),
     'assets/css/style.css': 'body { color: #111; }',
     'assets/js/site-access.js': '// site access',
@@ -188,10 +187,6 @@ test('encryptSite encrypts all content pages and search.json, strips leaks, and 
     assert.match(guideHtml, /id="pg-encrypted-payload"/);
     assert.match(guideHtml, /\/pharmaguides\/assets\/css\/style\.css\?v=test1/);
     assert.match(guideHtml, /\/pharmaguides\/assets\/js\/site-access\.js\?v=test1/);
-
-    const adminHtml = await fs.readFile(path.join(tmpDir, 'admin/index.html'), 'utf8');
-    assert.match(adminHtml, /Admin Panel/);
-    assert.doesNotMatch(adminHtml, /pg-encrypted-payload/);
 
     const encryptedSearch = JSON.parse(await fs.readFile(path.join(tmpDir, 'search.json'), 'utf8'));
     assert.equal(encryptedSearch.encrypted, true);
@@ -289,7 +284,6 @@ test('site-access.js unlocks encrypted payload, sets session-only cookie, and de
     const documentObj = {
       readyState: 'complete',
       documentElement: {
-        dataset: { adminPage: 'false' },
         classList
       },
       get cookie() {
@@ -349,13 +343,18 @@ test('site-access.js unlocks encrypted payload, sets session-only cookie, and de
   }
 });
 
-test('server.js enforces protection, stops path traversal, separates admin/site sessions, and respects toggle', async () => {
+test('server.js refuses to start with lock enabled and a missing or short SITE_PASSWORD', () => {
+  assert.throws(() => createHandler({ lockEnabled: 'true', sitePassword: '' }), /SITE_PASSWORD/);
+  assert.throws(() => createHandler({ lockEnabled: 'true', sitePassword: 'short' }), /SITE_PASSWORD/);
+  assert.doesNotThrow(() => createHandler({ lockEnabled: 'false', sitePassword: '' }));
+});
+
+test('server.js enforces protection, stops path traversal, manages site sessions, and respects toggle', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'pg-srv-'));
   const staticDir = path.join(tmpDir, '_site');
-  const dataFile = path.join(tmpDir, 'data', 'access-control.json');
   await createMockSite(staticDir);
 
-  const handler = createHandler({ staticDir, dataFile, basePath: '/pharmaguides' });
+  const handler = createHandler({ staticDir, basePath: '/pharmaguides', lockEnabled: 'true', sitePassword: 'SitePassword123' });
 
   function extractCookies(response) {
     const raw = response.headers['set-cookie'] || [];
@@ -389,35 +388,19 @@ test('server.js enforces protection, stops path traversal, separates admin/site 
       assert.equal(res.status, 400, `${badPath} should be blocked with 400`);
     }
 
-    // 3. Public assets & /admin/ remain accessible
+    // 3. Public assets remain accessible
     const cssRes = await invokeHandler(handler, { url: '/pharmaguides/assets/css/style.css' });
     assert.equal(cssRes.status, 200);
-    const adminRes = await invokeHandler(handler, { url: '/pharmaguides/admin/' });
-    assert.equal(adminRes.status, 200);
 
-    // 4. First-time admin login sets admin cookie (session-only, no Max-Age/Expires)
-    const loginRes = await invokeHandler(handler, {
-      method: 'POST',
-      url: '/pharmaguides/api/access/login',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ password: 'AdminPassword123' })
-    });
-    assert.equal(loginRes.status, 200);
-    const adminCookies = extractCookies(loginRes);
-    assert.ok(adminCookies.jar.pharmaguides_admin);
-    assert.equal(adminCookies.raw.some((c) => /Max-Age=/i.test(c) || /Expires=/i.test(c)), false);
-
-    // Admin sets site password
-    const setPassRes = await invokeHandler(handler, {
-      method: 'PUT',
-      url: '/pharmaguides/api/access/settings',
-      headers: {
-        'Content-Type': 'application/json',
-        Cookie: `pharmaguides_admin=${adminCookies.jar.pharmaguides_admin}`
-      },
-      body: JSON.stringify({ siteLockEnabled: true, sitePassword: 'SitePassword123' })
-    });
-    assert.equal(setPassRes.status, 200);
+    // 4. Removed admin endpoints no longer exist
+    for (const [method, removedPath] of [
+      ['POST', '/pharmaguides/api/access/login'],
+      ['PUT', '/pharmaguides/api/access/settings'],
+      ['PUT', '/pharmaguides/api/access/admin-password']
+    ]) {
+      const res = await invokeHandler(handler, { method, url: removedPath, body: '{}' });
+      assert.equal(res.status, 404, `${removedPath} should be gone`);
+    }
 
     // 5. HTML form wrong password returns 401 HTML (not raw JSON)
     const wrongFormRes = await invokeHandler(handler, {
@@ -433,7 +416,7 @@ test('server.js enforces protection, stops path traversal, separates admin/site 
     assert.match(wrongFormRes.headers['content-type'] || '', /text\/html/);
     assert.match(wrongFormRes.text(), /nicht korrekt/);
 
-    // 6. HTML form right password redirects safely to `next` and sets site cookie (NOT admin cookie!)
+    // 6. HTML form right password redirects safely to `next` and sets session-only site cookie
     const okFormRes = await invokeHandler(handler, {
       method: 'POST',
       url: '/pharmaguides/api/access/unlock',
@@ -447,9 +430,9 @@ test('server.js enforces protection, stops path traversal, separates admin/site 
     assert.equal(okFormRes.headers.location, '/pharmaguides/guides/');
     const siteCookies = extractCookies(okFormRes);
     assert.ok(siteCookies.jar.pharmaguides_site);
-    assert.equal(siteCookies.jar.pharmaguides_admin, undefined);
+    assert.equal(siteCookies.raw.some((c) => /Max-Age=/i.test(c) || /Expires=/i.test(c)), false);
 
-    // 7. Site cookie allows viewing protected pages with no-store, but CANNOT access admin API!
+    // 7. Site cookie allows viewing protected pages with no-store
     const unlockedGuideRes = await invokeHandler(handler, {
       url: '/pharmaguides/guides/',
       headers: { Cookie: `pharmaguides_site=${siteCookies.jar.pharmaguides_site}` }
@@ -457,17 +440,6 @@ test('server.js enforces protection, stops path traversal, separates admin/site 
     assert.equal(unlockedGuideRes.status, 200);
     assert.match(unlockedGuideRes.headers['cache-control'] || '', /no-store/);
     assert.match(unlockedGuideRes.text(), /Alle geheimen Leitfäden/);
-
-    const privEscRes = await invokeHandler(handler, {
-      method: 'PUT',
-      url: '/pharmaguides/api/access/admin-password',
-      headers: {
-        'Content-Type': 'application/json',
-        Cookie: `pharmaguides_site=${siteCookies.jar.pharmaguides_site}`
-      },
-      body: JSON.stringify({ password: 'HackedPassword123' })
-    });
-    assert.equal(privEscRes.status, 401);
 
     // 8. Site logout invalidates site session immediately
     const siteLogoutRes = await invokeHandler(handler, {
@@ -495,128 +467,12 @@ test('server.js enforces protection, stops path traversal, separates admin/site 
     assert.equal(evilRedirectRes.status, 303);
     assert.equal(evilRedirectRes.headers.location, '/pharmaguides/');
 
-    // 10. Admin can toggle siteLockEnabled off and open access works
-    const disableRes = await invokeHandler(handler, {
-      method: 'PUT',
-      url: '/pharmaguides/api/access/settings',
-      headers: {
-        'Content-Type': 'application/json',
-        Cookie: `pharmaguides_admin=${adminCookies.jar.pharmaguides_admin}`
-      },
-      body: JSON.stringify({ siteLockEnabled: false })
-    });
-    assert.equal(disableRes.status, 200);
-
-    const openRes = await invokeHandler(handler, { url: '/pharmaguides/guides/' });
+    // 10. SITE_LOCK_ENABLED=false serves pages openly
+    const openHandler = createHandler({ staticDir, basePath: '/pharmaguides', lockEnabled: 'false' });
+    const openRes = await invokeHandler(openHandler, { url: '/pharmaguides/guides/' });
     assert.equal(openRes.status, 200);
+    assert.match(openRes.text(), /Alle geheimen Leitfäden/);
   } finally {
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
-});
-
-test('admin.js switches to GitHub Pages mode when proxy is missing and detects encrypted site', async () => {
-  const adminCode = await fs.readFile(path.join(__dirname, '..', 'assets/js/admin.js'), 'utf8');
-
-  const elements = {};
-  const createEl = (id, extra = {}) => {
-    const emitter = new EventEmitter();
-    const el = Object.assign({
-      id,
-      hidden: false,
-      disabled: false,
-      checked: true,
-      value: '',
-      textContent: '',
-      href: '',
-      dataset: {},
-      classList: {
-        items: new Set(),
-        toggle(c, force) { if (force) this.items.add(c); else this.items.delete(c); }
-      },
-      addEventListener: (ev, fn) => emitter.on(ev, fn),
-      emit: (ev, arg) => emitter.emit(ev, arg),
-      reset() {}
-    }, extra);
-    elements[id] = el;
-    return el;
-  };
-
-  [
-    'admin-login-panel', 'admin-settings-panel', 'gh-pages-panel', 'admin-login-form',
-    'admin-password', 'admin-login-copy', 'admin-login-submit', 'admin-login-message',
-    'admin-password-confirm-field', 'admin-password-confirm', 'site-lock-form',
-    'admin-password-form', 'admin-logout', 'gh-live-status', 'gh-repo', 'gh-branch',
-    'gh-token', 'gh-connect-form', 'gh-connect-submit', 'gh-connect-message',
-    'gh-controls', 'gh-site-lock-enabled', 'gh-save-submit', 'gh-save-message',
-    'gh-pages-settings-link', 'gh-secrets-link', 'gh-lock-browser-session', 'gh-session-message'
-  ].forEach((id) => createEl(id));
-
-  elements['gh-pages-panel'].hidden = true;
-  elements['gh-controls'].hidden = true;
-  elements['gh-branch'].value = 'main';
-
-  const documentObj = {
-    getElementById: (id) => elements[id] || null,
-    querySelector: (sel) => {
-      if (sel === 'meta[name="pharmaguides-base-url"]') return { content: '/pharmaguides' };
-      if (sel === 'meta[name="pharmaguides-github-repo"]') return { content: 'Sukafuu/pharmaguides' };
-      return null;
-    }
-  };
-
-  const apiCalls = [];
-  const fetchMock = async (url, opts = {}) => {
-    apiCalls.push({ url, method: opts.method || 'GET', body: opts.body });
-    if (url.includes('/api/access/status')) {
-      return { ok: false, status: 404, headers: { get: () => 'text/html' } };
-    }
-    if (url.includes('/search.json')) {
-      return { ok: true, status: 200, json: async () => ({ encrypted: true, v: 1 }) };
-    }
-    if (url.includes('/actions/variables/SITE_LOCK_ENABLED') && (!opts.method || opts.method === 'GET')) {
-      return { ok: true, status: 200, json: async () => ({ name: 'SITE_LOCK_ENABLED', value: 'true' }) };
-    }
-    if (url.includes('/actions/variables/SITE_LOCK_ENABLED') && opts.method === 'PATCH') {
-      return { ok: true, status: 204 };
-    }
-    if (url.includes('/workflows/pages.yml/dispatches')) {
-      return { ok: true, status: 204 };
-    }
-    throw new Error(`Unexpected fetch: ${url}`);
-  };
-
-  let clearedCookie = false;
-  const windowObj = {
-    location: { hostname: 'sukafuu.github.io', reload() {} },
-    PharmaguidesSiteAccess: { clearSessionKey() { clearedCookie = true; } }
-  };
-
-  vm.runInNewContext(adminCode, { window: windowObj, document: documentObj, fetch: fetchMock });
-  await new Promise((r) => setTimeout(r, 30));
-
-  assert.equal(elements['admin-login-panel'].hidden, true);
-  assert.equal(elements['gh-pages-panel'].hidden, false);
-  assert.equal(elements['gh-repo'].value, 'Sukafuu/pharmaguides');
-  assert.match(elements['gh-live-status'].textContent, /Website-Schutz ist aktiv/);
-
-  // Browser session lock button works
-  elements['gh-lock-browser-session'].emit('click');
-  assert.equal(clearedCookie, true);
-
-  // Connect & toggle OFF via GitHub API
-  elements['gh-token'].value = 'ghp_test_token';
-  elements['gh-connect-form'].emit('submit', { preventDefault() {} });
-  await new Promise((r) => setTimeout(r, 30));
-  assert.equal(elements['gh-controls'].hidden, false);
-  assert.equal(elements['gh-site-lock-enabled'].checked, true);
-
-  elements['gh-site-lock-enabled'].checked = false;
-  elements['gh-controls'].emit('submit', { preventDefault() {} });
-  await new Promise((r) => setTimeout(r, 30));
-
-  const patchCall = apiCalls.find((c) => c.method === 'PATCH');
-  const dispatchCall = apiCalls.find((c) => c.url.includes('dispatches'));
-  assert.ok(patchCall);
-  assert.equal(JSON.parse(patchCall.body).value, 'false');
-  assert.ok(dispatchCall);
 });

@@ -2,7 +2,7 @@
 title: Cardiogen
 description: Synthetisches Bioregulator-Tetrapeptid (AEDR) zur Unterstützung des Herzmuskelgewebes.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Herz-Kreislauf]
+labels: [Systemisch, Subkutan, Oral, Peptid, Herz-Kreislauf, Nicht zugelassen]
 ---
 
 # Cardiogen

@@ -2,7 +2,7 @@
 title: MGF (Mechano Growth Factor)
 description: Spleißvariante von IGF-1 zur lokalen Aktivierung von Muskel-Satellitenzellen.
 date: 2026-10-30
-labels: [Lokal, Intramuskulär, Peptid, Muskelaufbau, Regeneration]
+labels: [Lokal, Intramuskulär, Peptid, Muskelaufbau, Regeneration, Nicht zugelassen]
 ---
 
 # MGF (Mechano Growth Factor)

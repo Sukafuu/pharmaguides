@@ -2,7 +2,7 @@
 title: Psilocybin
 description: Psychedelischer Wirkstoff aus Pilzen, klinisch bei therapieresistenter Depression erforscht.
 date: 2026-11-11
-labels: [Systemisch, Oral, Psychedelikum, ZNS, Stimmung, Forschung]
+labels: [Systemisch, Oral, Psychedelikum, ZNS, Stimmung, Forschung, Nicht zugelassen]
 ---
 
 # Psilocybin

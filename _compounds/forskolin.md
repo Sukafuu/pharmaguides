@@ -2,7 +2,7 @@
 title: Forskolin (Coleus forskohlii)
 description: Pflanzlicher Adenylatzyklase-Aktivator zur Steigerung von cAMP, Fettabbau und Testosteron.
 date: 2026-11-11
-labels: [Systemisch, Lokal, Oral, Topisch, Fettabbau, Hormonachse, Atemwege]
+labels: [Systemisch, Lokal, Oral, Topisch, Fettabbau, Hormonachse, Atemwege, Frei verkäuflich]
 ---
 
 # Forskolin (Coleus forskohlii)

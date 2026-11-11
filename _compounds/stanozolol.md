@@ -2,7 +2,7 @@
 title: Stanozolol (Winstrol)
 description: Nicht-aromatisierendes DHT-Derivat zur Förderung einer trockenen Muskeloptik und Kraft.
 date: 2026-10-30
-labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Stanozolol (Winstrol)

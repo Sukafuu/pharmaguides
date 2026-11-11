@@ -2,7 +2,7 @@
 title: SLU-PP-915
 description: Synthetischer ERR-Agonist (Exercise Mimetic) zur Steigerung des muskulären Energiestoffwechsels.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel, Fettabbau, Ausdauer]
+labels: [Systemisch, Oral, Stoffwechsel, Fettabbau, Ausdauer, Nicht zugelassen]
 ---
 
 # SLU-PP-915

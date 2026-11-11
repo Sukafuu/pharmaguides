@@ -2,7 +2,7 @@
 title: Trestolone Enanthate (MENT Enanthate)
 description: Lang wirksamer Enanthate-Ester des hochpotenten 19-Nor-Steroids Trestolon.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Trestolone Enanthate (MENT Enanthate)

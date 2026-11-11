@@ -2,7 +2,7 @@
 title: N-Acetyl Semax Amidate
 description: Stabilisierte und potentere Variante des nootropischen Peptids Semax.
 date: 2026-10-30
-labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung, Zellschutz]
+labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung, Zellschutz, Nicht zugelassen]
 ---
 
 # N-Acetyl Semax Amidate

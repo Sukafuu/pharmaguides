@@ -2,7 +2,7 @@
 title: Triptorelin
 description: Hochpotenter GnRH-Agonist zur Beeinflussung der Hypophysen-Gonaden-Achse.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse, Fruchtbarkeit, PCT, Onkologie, Prostata]
+labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse, Fruchtbarkeit, PCT, Onkologie, Prostata, Verschreibungspflichtig]
 ---
 
 # Triptorelin

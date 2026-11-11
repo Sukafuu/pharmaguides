@@ -2,7 +2,7 @@
 title: IGF-1 LR3
 description: Lang wirksames Analogon des Insulin-like Growth Factor 1 zur Förderung der Muskelhyperplasie.
 date: 2026-10-30
-labels: [Systemisch, Lokal, Subkutan, Intramuskulär, Peptid, Muskelaufbau]
+labels: [Systemisch, Lokal, Subkutan, Intramuskulär, Peptid, Muskelaufbau, Nicht zugelassen]
 ---
 
 # IGF-1 LR3

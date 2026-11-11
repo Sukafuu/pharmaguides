@@ -2,7 +2,7 @@
 title: Dutasteride
 description: Dualer Hemmer der 5-Alpha-Reduktase (Typ I und II) zur fast vollständigen Senkung von DHT.
 date: 2026-10-30
-labels: [Systemisch, Oral, Topisch, Haut & Haare, Hormonachse, Prostata]
+labels: [Systemisch, Oral, Topisch, Haut & Haare, Hormonachse, Prostata, Verschreibungspflichtig]
 ---
 
 # Dutasteride

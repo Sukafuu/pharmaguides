@@ -2,7 +2,7 @@
 title: HGH Fragment 176-191
 description: Abgespaltenes C-terminales Ende des Wachstumshormons zur gezielten Fettverbrennung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Nicht zugelassen]
 ---
 
 # HGH Fragment 176-191

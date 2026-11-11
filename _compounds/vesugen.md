@@ -2,7 +2,7 @@
 title: Vesugen
 description: Bioregulator-Tripeptid (KED) zur Verbesserung der Gefäßgesundheit und Mikrozirkulation.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Herz-Kreislauf, Durchblutung]
+labels: [Systemisch, Subkutan, Oral, Peptid, Herz-Kreislauf, Durchblutung, Nicht zugelassen]
 ---
 
 # Vesugen

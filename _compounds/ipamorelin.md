@@ -2,7 +2,7 @@
 title: Ipamorelin
 description: Hochselektives Pentapeptid und Wachstumshormon-Sekretagogum ohne Cortisol- oder Prolaktin-Anstieg.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Schlaf]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Schlaf, Nicht zugelassen]
 ---
 
 # Ipamorelin

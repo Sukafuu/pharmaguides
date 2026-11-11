@@ -2,7 +2,7 @@
 title: L-Prolin
 description: Aminosäure und Hauptbaustein des Kollagens für Haut, Sehnen und Gelenke.
 date: 2026-11-11
-labels: [Systemisch, Oral, Aminosäure, Haut & Haare, Gelenke, Regeneration]
+labels: [Systemisch, Oral, Aminosäure, Haut & Haare, Gelenke, Regeneration, Frei verkäuflich]
 ---
 
 # L-Prolin

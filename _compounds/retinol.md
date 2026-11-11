@@ -2,7 +2,7 @@
 title: Retinol (Vitamin A)
 description: Kosmetisches Retinoid, das in der Haut zu Retinsäure umgewandelt wird – gegen Hautalterung und Akne.
 date: 2026-11-11
-labels: [Lokal, Topisch, Retinoid, Haut & Haare, Anti-Aging]
+labels: [Lokal, Topisch, Retinoid, Haut & Haare, Anti-Aging, Frei verkäuflich]
 ---
 
 # Retinol (Vitamin A)

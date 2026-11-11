@@ -2,7 +2,7 @@
 title: Trenbolone Enanthate
 description: Lang wirksamer Enanthate-Ester des potenten Steroids Trenbolon.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau, Nicht zugelassen]
 ---
 
 # Trenbolone Enanthate

@@ -2,7 +2,7 @@
 title: Mesterolone (Proviron)
 description: Oral aktives DHT-Derivat zur Senkung von SHBG und Steigerung des freien Testosterons.
 date: 2026-10-30
-labels: [Systemisch, Oral, AAS, Hormonachse, Libido, Östrogenkontrolle]
+labels: [Systemisch, Oral, AAS, Hormonachse, Libido, Östrogenkontrolle, Verschreibungspflichtig]
 ---
 
 # Mesterolone (Proviron)

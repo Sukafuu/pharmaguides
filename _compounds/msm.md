@@ -2,7 +2,7 @@
 title: MSM (Methylsulfonylmethan)
 description: Organische Schwefelverbindung zur Unterstützung bei Gelenkbeschwerden, Entzündung und Haut.
 date: 2026-11-11
-labels: [Systemisch, Lokal, Oral, Topisch, Gelenke, Entzündungshemmung, Haut & Haare]
+labels: [Systemisch, Lokal, Oral, Topisch, Gelenke, Entzündungshemmung, Haut & Haare, Frei verkäuflich]
 ---
 
 # MSM (Methylsulfonylmethan)

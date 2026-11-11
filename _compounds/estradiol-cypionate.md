@@ -2,7 +2,7 @@
 title: Estradiol Cypionate
 description: Lang wirksamer Ester des wichtigsten natürlichen Östrogens (17-Beta-Östradiol).
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, Hormonachse, Knochen]
+labels: [Systemisch, Intramuskulär, Subkutan, Hormonachse, Knochen, Nicht zugelassen]
 ---
 
 # Estradiol Cypionate

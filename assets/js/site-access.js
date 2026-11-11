@@ -185,14 +185,7 @@
   }
 
   window.PharmaguidesSiteAccess = {
-    decryptJson: decryptJson,
-    lockSite: lockSite,
-    hasSessionKey: function () {
-      return Boolean(readCookie(COOKIE_NAME));
-    },
-    clearSessionKey: function () {
-      clearCookie(COOKIE_NAME);
-    }
+    decryptJson: decryptJson
   };
 
   var payloadEl = document.getElementById('pg-encrypted-payload');
@@ -222,7 +215,7 @@
         event.preventDefault();
         var password = input.value;
         message.textContent = '';
-        message.classList.remove('admin-message-error');
+        message.classList.remove('access-message-error');
         submit.disabled = true;
         submit.textContent = 'Wird entschlüsselt …';
 
@@ -240,7 +233,7 @@
             submit.textContent = 'Website öffnen';
             input.value = '';
             input.focus();
-            message.classList.add('admin-message-error');
+            message.classList.add('access-message-error');
             message.textContent = error && error.message && error.message.indexOf('HTTPS') !== -1
               ? error.message
               : 'Das Website-Passwort ist nicht korrekt.';
@@ -262,7 +255,7 @@
       window.location.reload();
       return;
     }
-    if (document.documentElement.dataset.adminPage !== 'true' && !isEncryptedDoc && !readCookie(PROXY_HINT_COOKIE)) {
+    if (!isEncryptedDoc && !readCookie(PROXY_HINT_COOKIE)) {
       var btn = document.getElementById('site-lock-button');
       if (btn && !btn.hidden) window.location.reload();
     }

@@ -2,7 +2,7 @@
 title: Benzodiazepine (Diazepam, Lorazepam)
 description: Stoffklasse der GABA-A-Verstärker gegen Angst, Krampfanfälle und Schlafstörungen.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Intramuskulär, Hypnotikum, ZNS, Schlaf, Stimmung]
+labels: [Systemisch, Oral, Intravenös, Intramuskulär, Hypnotikum, ZNS, Schlaf, Stimmung, Verschreibungspflichtig]
 ---
 
 # Benzodiazepine (Diazepam, Lorazepam)

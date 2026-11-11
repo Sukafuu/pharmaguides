@@ -2,7 +2,7 @@
 title: CJC-1295 with DAC
 description: Lang wirksames GHRH-Analogon mit Drug Affinity Complex zur anhaltenden GH-Steigerung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Nicht zugelassen]
 ---
 
 # CJC-1295 with DAC

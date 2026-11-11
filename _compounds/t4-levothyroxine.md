@@ -2,7 +2,7 @@
 title: T4 (Levothyroxine)
 description: Synthetisches Schilddrüsenhormon Thyroxin (Prohormon zu T3).
 date: 2026-10-30
-labels: [Systemisch, Oral, Hormonachse, Stoffwechsel]
+labels: [Systemisch, Oral, Hormonachse, Stoffwechsel, Verschreibungspflichtig]
 ---
 
 # T4 (Levothyroxine)

@@ -2,7 +2,7 @@
 title: Exemestane (Aromasin)
 description: Steroidaler, irreversibler Aromatasehemmer (Suizid-Inhibitor) zur Östrogensenkung.
 date: 2026-10-30
-labels: [Systemisch, Oral, Aromatasehemmer, Hormonachse, Östrogenkontrolle, Onkologie]
+labels: [Systemisch, Oral, Aromatasehemmer, Hormonachse, Östrogenkontrolle, Onkologie, Verschreibungspflichtig]
 ---
 
 # Exemestane (Aromasin)

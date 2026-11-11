@@ -2,7 +2,7 @@
 title: AICAR
 description: Adenosin-Analogon zur direkten Aktivierung des Enzyms AMPK (Zellenergie-Sensor).
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Stoffwechsel, Fettabbau, Ausdauer]
+labels: [Systemisch, Subkutan, Oral, Stoffwechsel, Fettabbau, Ausdauer, Nicht zugelassen]
 ---
 
 # AICAR

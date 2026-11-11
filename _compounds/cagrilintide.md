@@ -2,7 +2,7 @@
 title: Cagrilintide
 description: Lang wirksames Amylin-Analogon zur Appetitregulierung und Gewichtsreduktion.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Nicht zugelassen]
 ---
 
 # Cagrilintide

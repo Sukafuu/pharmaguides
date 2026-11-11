@@ -2,7 +2,7 @@
 title: Cartalax
 description: Bioregulator-Tripeptid (AED) zur Regeneration von Knorpelgewebe und Gelenken.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Gelenke]
+labels: [Systemisch, Subkutan, Oral, Peptid, Gelenke, Nicht zugelassen]
 ---
 
 # Cartalax

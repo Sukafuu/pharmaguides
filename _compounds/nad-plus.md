@@ -2,7 +2,7 @@
 title: NAD+ (Nicotinamid-Adenin-Dinukleotid)
 description: Essentielles Coenzym für die zelluläre Energieproduktion in den Mitochondrien.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intravenös, Intramuskulär, Zellschutz, Anti-Aging]
+labels: [Systemisch, Subkutan, Intravenös, Intramuskulär, Zellschutz, Anti-Aging, Nicht zugelassen]
 ---
 
 # NAD+ (Nicotinamid-Adenin-Dinukleotid)

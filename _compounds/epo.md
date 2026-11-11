@@ -2,7 +2,7 @@
 title: EPO (Erythropoetin)
 description: Glykoprotein-Hormon zur Stimulation der Bildung roter Blutkörperchen.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intravenös, Peptid, Blutbildung, Ausdauer]
+labels: [Systemisch, Subkutan, Intravenös, Peptid, Blutbildung, Ausdauer, Verschreibungspflichtig]
 ---
 
 # EPO (Erythropoetin)

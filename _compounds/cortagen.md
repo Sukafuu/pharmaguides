@@ -2,7 +2,7 @@
 title: Cortagen
 description: Bioregulator-Tetrapeptid (AEDP) zur Regeneration der Großhirnrinde und des Nervensystems.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum]
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum, Nicht zugelassen]
 ---
 
 # Cortagen

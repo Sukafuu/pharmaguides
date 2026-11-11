@@ -112,13 +112,13 @@ function buildLockShell(payload, baseUrl, buildId) {
     <section class="site-access-card" aria-labelledby="site-access-title">
       <h1 id="site-access-title">Passwort erforderlich</h1>
       <p>Diese Website ist geschützt. Geben Sie das Website-Passwort ein, um fortzufahren.</p>
-      <form class="admin-form" id="site-access-form">
+      <form class="access-form" id="site-access-form">
         <label class="field">
           <span class="field-label">Website-Passwort</span>
           <input class="calc-input" id="site-access-password" name="password" type="password" autocomplete="current-password" required autofocus>
         </label>
         <button class="primary-button" type="submit" id="site-access-submit">Website öffnen</button>
-        <p class="admin-message" id="site-access-message" role="alert" aria-live="polite"></p>
+        <p class="access-message" id="site-access-message" role="alert" aria-live="polite"></p>
       </form>
     </section>
   </main>
@@ -189,7 +189,6 @@ async function encryptSite(options = {}) {
 
   for (const file of files) {
     if (file.relPosix.startsWith('assets/')) continue;
-    if (file.relPosix === 'admin/index.html') continue;
 
     if (file.relPosix === 'search.json') {
       const rawJson = await fs.readFile(file.fullPath, 'utf8');

@@ -2,7 +2,7 @@
 title: DNP (2,4-Dinitrophenol)
 description: Potenter zellulärer Entkoppler der oxidativen Phosphorylierung mit starker Wärmeentwicklung.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Oral, Stoffwechsel, Fettabbau, Nicht zugelassen]
 ---
 
 # DNP (2,4-Dinitrophenol)

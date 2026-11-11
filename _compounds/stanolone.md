@@ -2,7 +2,7 @@
 title: Stanolone (Androstanolon / DHT / DHF)
 description: Reines, bioidentisches Dihydrotestosteron (DHT) für maximale androgene Wirkung.
 date: 2026-10-30
-labels: [Systemisch, Lokal, Intramuskulär, Topisch, AAS, Hormonachse, Libido]
+labels: [Systemisch, Lokal, Intramuskulär, Topisch, AAS, Hormonachse, Libido, Verschreibungspflichtig]
 ---
 
 # Stanolone (Androstanolon / DHT / DHF)

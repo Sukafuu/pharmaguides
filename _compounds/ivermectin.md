@@ -2,7 +2,7 @@
 title: Ivermectin
 description: Breitband-Antiparasitikum aus der Gruppe der Avermectine.
 date: 2026-10-30
-labels: [Systemisch, Topisch, Oral, Infektiologie, Onkologie]
+labels: [Systemisch, Topisch, Oral, Infektiologie, Onkologie, Verschreibungspflichtig]
 ---
 
 # Ivermectin

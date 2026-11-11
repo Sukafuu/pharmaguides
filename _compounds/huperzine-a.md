@@ -2,7 +2,7 @@
 title: Huperzin A
 description: Pflanzlicher Acetylcholinesterase-Hemmer aus dem chinesischen Bärlapp zur Gedächtnisunterstützung.
 date: 2026-11-11
-labels: [Systemisch, Oral, Nootropikum, ZNS]
+labels: [Systemisch, Oral, Nootropikum, ZNS, Nicht zugelassen]
 ---
 
 # Huperzin A

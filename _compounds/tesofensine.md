@@ -2,7 +2,7 @@
 title: Tesofensine
 description: Dreifacher Monoamin-Wiederaufnahmehemmer zur starken Appetitreduktion.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel, ZNS, Fettabbau]
+labels: [Systemisch, Oral, Stoffwechsel, ZNS, Fettabbau, Nicht zugelassen]
 ---
 
 # Tesofensine

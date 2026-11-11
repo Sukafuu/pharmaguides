@@ -2,7 +2,7 @@
 title: P21-Adamantane
 description: Lipophil modifizierte Version des Nootropikum-Peptids P21 mit einer Adamantan-Gruppe.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum]
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum, Nicht zugelassen]
 ---
 
 # P21-Adamantane

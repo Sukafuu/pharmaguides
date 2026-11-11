@@ -2,7 +2,7 @@
 title: Methylstenbolone (M-Sten)
 description: 17-alpha-alkyliertes, nicht-aromatisierendes DHT-Derivat für schnellen Muskel- und Kraftaufbau.
 date: 2026-10-30
-labels: [Systemisch, Oral, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Methylstenbolone (M-Sten)

@@ -2,7 +2,7 @@
 title: Kisspeptin-10
 description: Neuropeptid zur direkten Stimulation der GnRH-Ausschüttung im Hypothalamus.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse, Fruchtbarkeit, PCT, Libido]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Fruchtbarkeit, PCT, Libido, Nicht zugelassen]
 ---
 
 # Kisspeptin-10

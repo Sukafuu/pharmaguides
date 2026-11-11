@@ -2,7 +2,7 @@
 title: Abaloparatid (Eladynos / Tymlos)
 description: PTHrP-Analogon zum täglichen Knochenaufbau bei Osteoporose.
 date: 2026-11-11
-labels: [Systemisch, Subkutan, Peptid, Knochen]
+labels: [Systemisch, Subkutan, Peptid, Knochen, Verschreibungspflichtig]
 ---
 
 # Abaloparatid (Eladynos / Tymlos)

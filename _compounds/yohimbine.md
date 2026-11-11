@@ -2,7 +2,7 @@
 title: Yohimbin
 description: α2-Adrenozeptor-Blocker aus der Yohimbe-Rinde für Libido, Erektion und Fettabbau.
 date: 2026-11-11
-labels: [Systemisch, Oral, Stimulans, Fettabbau, Libido, Potenz]
+labels: [Systemisch, Oral, Stimulans, Fettabbau, Libido, Potenz, Verschreibungspflichtig]
 ---
 
 # Yohimbin

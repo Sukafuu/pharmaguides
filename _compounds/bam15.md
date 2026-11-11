@@ -2,7 +2,7 @@
 title: BAM15
 description: Mitochondrialer Entkoppler zur Steigerung des zellulären Energieverbrauchs ohne Temperaturanstieg.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Oral, Stoffwechsel, Fettabbau, Nicht zugelassen]
 ---
 
 # BAM15

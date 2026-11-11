@@ -2,7 +2,7 @@
 title: MOTS-c
 description: Mitochondriales Peptid zur Optimierung des Glukose- und Energiestoffwechsels.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Ausdauer, Anti-Aging]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Ausdauer, Anti-Aging, Nicht zugelassen]
 ---
 
 # MOTS-c

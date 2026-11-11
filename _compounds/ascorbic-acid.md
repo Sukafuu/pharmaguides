@@ -2,7 +2,7 @@
 title: Ascorbinsäure (Vitamin C)
 description: Essentielles Vitamin und Antioxidans für Kollagenbildung, Immunabwehr und hellere Haut.
 date: 2026-11-11
-labels: [Systemisch, Lokal, Oral, Topisch, Intravenös, Vitamine, Antioxidans, Haut & Haare, Immunsystem]
+labels: [Systemisch, Lokal, Oral, Topisch, Intravenös, Vitamine, Antioxidans, Haut & Haare, Immunsystem, Frei verkäuflich]
 ---
 
 # Ascorbinsäure (Vitamin C)

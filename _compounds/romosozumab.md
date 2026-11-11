@@ -2,7 +2,7 @@
 title: Romosozumab (Evenity)
 description: Sklerostin-Antikörper mit doppelter Wirkung – mehr Knochenaufbau, weniger Knochenabbau.
 date: 2026-11-11
-labels: [Systemisch, Subkutan, Antikörper, Knochen]
+labels: [Systemisch, Subkutan, Antikörper, Knochen, Verschreibungspflichtig]
 ---
 
 # Romosozumab (Evenity)

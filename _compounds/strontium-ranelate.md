@@ -2,7 +2,7 @@
 title: Strontiumranelat (Protelos)
 description: Osteoporose-Mittel mit Doppelwirkung auf Knochenaufbau und -abbau, heute vom Markt genommen.
 date: 2026-11-11
-labels: [Systemisch, Oral, Knochen, Gelenke]
+labels: [Systemisch, Oral, Knochen, Gelenke, Nicht zugelassen]
 ---
 
 # Strontiumranelat (Protelos)

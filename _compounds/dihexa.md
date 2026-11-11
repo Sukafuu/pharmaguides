@@ -2,7 +2,7 @@
 title: Dihexa
 description: Oligopeptid-Derivat von Angiotensin IV zur starken Förderung der Synaptogenese.
 date: 2026-10-30
-labels: [Systemisch, Oral, Topisch, Nootropikum]
+labels: [Systemisch, Oral, Topisch, Nootropikum, Nicht zugelassen]
 ---
 
 # Dihexa

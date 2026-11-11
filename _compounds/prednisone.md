@@ -2,7 +2,7 @@
 title: Prednisone (Prednison)
 description: Synthetisches Glukokortikoid mit stark entzündungshemmender und immunsuppressiver Wirkung.
 date: 2026-10-30
-labels: [Systemisch, Oral, Entzündungshemmung, Immunsystem]
+labels: [Systemisch, Oral, Entzündungshemmung, Immunsystem, Verschreibungspflichtig]
 ---
 
 # Prednisone (Prednison)

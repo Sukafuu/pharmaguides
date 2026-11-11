@@ -2,7 +2,7 @@
 title: Tazaroten (Zorac / Tazorac)
 description: Topisches Retinoid der dritten Generation gegen Psoriasis, Akne und Lichtalterung.
 date: 2026-11-11
-labels: [Lokal, Topisch, Retinoid, Haut & Haare, Anti-Aging]
+labels: [Lokal, Topisch, Retinoid, Haut & Haare, Anti-Aging, Verschreibungspflichtig]
 ---
 
 # Tazaroten (Zorac / Tazorac)

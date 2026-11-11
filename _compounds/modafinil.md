@@ -2,7 +2,7 @@
 title: Modafinil (Vigil / Provigil)
 description: Wachheitsförderndes Eugeroikum zur Behandlung von Narkolepsie.
 date: 2026-11-11
-labels: [Systemisch, Oral, Nootropikum, ZNS, Schlaf]
+labels: [Systemisch, Oral, Nootropikum, ZNS, Schlaf, Verschreibungspflichtig]
 ---
 
 # Modafinil (Vigil / Provigil)

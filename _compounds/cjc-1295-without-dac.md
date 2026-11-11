@@ -2,7 +2,7 @@
 title: CJC-1295 without DAC (Mod GRF 1-29)
 description: Kurz wirksames GHRH-Analogon zur pulsatilen Ausschüttung von Wachstumshormon.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Schlaf]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Schlaf, Nicht zugelassen]
 ---
 
 # CJC-1295 without DAC (Mod GRF 1-29)

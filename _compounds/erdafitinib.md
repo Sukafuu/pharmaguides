@@ -2,7 +2,7 @@
 title: Erdafitinib (Balversa)
 description: Oraler pan-FGFR-Kinasehemmer gegen Urothelkarzinome mit FGFR3-Veränderungen.
 date: 2026-11-11
-labels: [Systemisch, Oral, Kinasehemmer, Onkologie, Knochen, Forschung]
+labels: [Systemisch, Oral, Kinasehemmer, Onkologie, Knochen, Forschung, Verschreibungspflichtig]
 ---
 
 # Erdafitinib (Balversa)

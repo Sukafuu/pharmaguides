@@ -2,7 +2,7 @@
 title: Metribolone (Methyltrienolone / M3)
 description: Oral und injizierbar wirksames 17-alpha-alkyliertes Trenbolon-Derivat mit extremer Rezeptoraffinität.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Oral, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, Oral, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Metribolone (Methyltrienolone / M3)

@@ -2,7 +2,7 @@
 title: Citicolin (CDP-Cholin)
 description: Cholin- und Cytidin-Lieferant zur Unterstützung von Acetylcholin, Dopamin und neuronalen Membranen.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Intramuskulär, Nootropikum, ZNS, Zellschutz]
+labels: [Systemisch, Oral, Intravenös, Intramuskulär, Nootropikum, ZNS, Zellschutz, Frei verkäuflich]
 ---
 
 # Citicolin (CDP-Cholin)

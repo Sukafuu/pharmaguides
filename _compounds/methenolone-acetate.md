@@ -2,7 +2,7 @@
 title: Methenolone Acetate (Primobolan Oral)
 description: Milde, nicht-17-alpha-alkylierte orale Form von Methenolon (DHT-Derivat).
 date: 2026-10-30
-labels: [Systemisch, Oral, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Methenolone Acetate (Primobolan Oral)

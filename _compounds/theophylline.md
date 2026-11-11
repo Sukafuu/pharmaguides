@@ -2,7 +2,7 @@
 title: Theophyllin
 description: Methylxanthin zur Bronchodilatation bei Asthma und COPD.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Atemwege]
+labels: [Systemisch, Oral, Intravenös, Atemwege, Verschreibungspflichtig]
 ---
 
 # Theophyllin

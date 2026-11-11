@@ -2,7 +2,7 @@
 title: Rauwolscin (Alpha-Yohimbin)
 description: Selektiver α2-Adrenozeptor-Blocker aus Rauvolfia, als Fatburner in Pre-Workouts genutzt.
 date: 2026-11-11
-labels: [Systemisch, Oral, Stimulans, Fettabbau, Libido]
+labels: [Systemisch, Oral, Stimulans, Fettabbau, Libido, Nicht zugelassen]
 ---
 
 # Rauwolscin (Alpha-Yohimbin)

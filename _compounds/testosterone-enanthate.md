@@ -2,7 +2,7 @@
 title: Testosterone Enanthate
 description: Klassischer, lang wirksamer Testosteron-Ester für Hormonersatz und Muskelaufbau.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido]
+labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido, Verschreibungspflichtig]
 ---
 
 # Testosterone Enanthate

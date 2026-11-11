@@ -2,7 +2,7 @@
 title: Taurin
 description: Schwefelhaltige Aminosäure für Herz, Muskel und Nervensystem, diskutiert als Anti-Aging-Molekül.
 date: 2026-11-11
-labels: [Systemisch, Oral, Aminosäure, Herz-Kreislauf, Ausdauer, Anti-Aging]
+labels: [Systemisch, Oral, Aminosäure, Herz-Kreislauf, Ausdauer, Anti-Aging, Frei verkäuflich]
 ---
 
 # Taurin

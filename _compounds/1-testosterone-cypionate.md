@@ -2,7 +2,7 @@
 title: DHB (1-Testosterone Cypionate / Dihydroboldenon)
 description: 5-alpha-reduziertes Derivat von Boldenon mit stark anaboler, nicht-aromatisierender Wirkung.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Oral, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, Oral, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # DHB (1-Testosterone Cypionate / Dihydroboldenon)

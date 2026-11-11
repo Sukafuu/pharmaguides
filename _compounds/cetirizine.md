@@ -2,7 +2,7 @@
 title: Cetirizin
 description: Antihistaminikum der zweiten Generation gegen Heuschnupfen, Juckreiz und Nesselsucht.
 date: 2026-11-11
-labels: [Systemisch, Lokal, Oral, Topisch, Allergie, Haut & Haare, Immunsystem]
+labels: [Systemisch, Lokal, Oral, Topisch, Allergie, Haut & Haare, Immunsystem, Apothekenpflichtig]
 ---
 
 # Cetirizin

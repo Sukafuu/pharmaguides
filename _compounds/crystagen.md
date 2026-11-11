@@ -2,7 +2,7 @@
 title: Crystagen
 description: Synthetisches Bioregulator-Tripeptid (EDP) zur Normalisierung der Immunfunktion.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Immunsystem]
+labels: [Systemisch, Subkutan, Oral, Peptid, Immunsystem, Nicht zugelassen]
 ---
 
 # Crystagen

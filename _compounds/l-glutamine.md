@@ -2,7 +2,7 @@
 title: L-Glutamin
 description: Häufigste Aminosäure im Blut, Energiequelle für Darmzellen und Immunzellen.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Aminosäure, Magen-Darm, Immunsystem, Regeneration]
+labels: [Systemisch, Oral, Intravenös, Aminosäure, Magen-Darm, Immunsystem, Regeneration, Frei verkäuflich]
 ---
 
 # L-Glutamin

@@ -2,7 +2,7 @@
 title: Lipoxyderm / PLO / Pentravan (Transdermale Grundlagen)
 description: Apotheken-Rezepturgrundlagen, die Wirkstoffe durch die Haut transportieren.
 date: 2026-11-11
-labels: [Lokal, Systemisch, Topisch, Haut & Haare]
+labels: [Lokal, Systemisch, Topisch, Haut & Haare, Frei verkäuflich]
 ---
 
 # Lipoxyderm / PLO / Pentravan (Transdermale Grundlagen)

@@ -2,7 +2,7 @@
 title: L-Ornithin
 description: Aminosäure des Harnstoffzyklus zur Ammoniakentgiftung, Ermüdungsreduktion und Schlafunterstützung.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Aminosäure, Leber, Schlaf, Ausdauer]
+labels: [Systemisch, Oral, Intravenös, Aminosäure, Leber, Schlaf, Ausdauer, Frei verkäuflich]
 ---
 
 # L-Ornithin

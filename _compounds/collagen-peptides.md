@@ -2,7 +2,7 @@
 title: Kollagenpeptide (Kollagenhydrolysat)
 description: Bioaktive Kollagenpeptide zur Unterstützung von Haut, Gelenken, Sehnen und Knochen.
 date: 2026-11-11
-labels: [Systemisch, Oral, Haut & Haare, Gelenke, Knochen, Regeneration]
+labels: [Systemisch, Oral, Haut & Haare, Gelenke, Knochen, Regeneration, Frei verkäuflich]
 ---
 
 # Kollagenpeptide (Kollagenhydrolysat)

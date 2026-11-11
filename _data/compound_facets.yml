@@ -6,3 +6,5 @@
   labels: [Systemisch, Lokal]
 - name: Wirkstoffklasse
   labels: [AAS, SARM, SERM, Aromatasehemmer, PDE-5-Hemmer, Peptid, Nootropikum, Stimulans, Hypnotikum, Psychedelikum, Retinoid, Kinasehemmer, Antikörper, Aminosäure, Antioxidans, Vitamine]
+- name: Abgabestatus
+  labels: [Frei verkäuflich, Apothekenpflichtig, Verschreibungspflichtig, Nicht zugelassen]

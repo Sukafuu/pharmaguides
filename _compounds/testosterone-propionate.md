@@ -2,7 +2,7 @@
 title: Testosterone Propionate
 description: Kurz wirksamer Testosteron-Ester für einen raschen Wirkungseintritt.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido]
+labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido, Verschreibungspflichtig]
 ---
 
 # Testosterone Propionate

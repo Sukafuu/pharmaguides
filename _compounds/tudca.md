@@ -2,7 +2,7 @@
 title: TUDCA (Tauroursodeoxycholsäure)
 description: Hydrophile Gallensäure zum Leberschutz und zur Hemmung von ER-Stress.
 date: 2026-11-11
-labels: [Systemisch, Oral, Leber, Zellschutz, Magen-Darm]
+labels: [Systemisch, Oral, Leber, Zellschutz, Magen-Darm, Frei verkäuflich]
 ---
 
 # TUDCA (Tauroursodeoxycholsäure)

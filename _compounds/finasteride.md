@@ -2,7 +2,7 @@
 title: Finasteride
 description: Spezifischer Hemmer der 5-Alpha-Reduktase (Typ II und III) zur Senkung von DHT.
 date: 2026-10-30
-labels: [Systemisch, Topisch, Oral, Haut & Haare, Hormonachse, Prostata]
+labels: [Systemisch, Topisch, Oral, Haut & Haare, Hormonachse, Prostata, Verschreibungspflichtig]
 ---
 
 # Finasteride

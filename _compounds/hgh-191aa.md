@@ -2,7 +2,7 @@
 title: HGH 191AA (Somatropin)
 description: Rekombinantes menschliches Wachstumshormon aus 191 Aminosäuren.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Regeneration, Anti-Aging]
+labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Regeneration, Anti-Aging, Verschreibungspflichtig]
 ---
 
 # HGH 191AA (Somatropin)

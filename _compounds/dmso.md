@@ -2,7 +2,7 @@
 title: DMSO (Dimethylsulfoxid)
 description: Lösungsmittel mit hautdurchdringender, schmerzlindernder und entzündungshemmender Wirkung.
 date: 2026-11-11
-labels: [Lokal, Systemisch, Topisch, Schmerz, Entzündungshemmung, Gelenke]
+labels: [Lokal, Systemisch, Topisch, Schmerz, Entzündungshemmung, Gelenke, Frei verkäuflich]
 ---
 
 # DMSO (Dimethylsulfoxid)

@@ -2,7 +2,7 @@
 title: Methylphenidat (Ritalin / Medikinet)
 description: Dopamin- und Noradrenalin-Wiederaufnahmehemmer zur Behandlung von ADHS und Narkolepsie.
 date: 2026-11-11
-labels: [Systemisch, Oral, Stimulans, ZNS, Nootropikum]
+labels: [Systemisch, Oral, Stimulans, ZNS, Nootropikum, Verschreibungspflichtig]
 ---
 
 # Methylphenidat (Ritalin / Medikinet)

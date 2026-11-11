@@ -2,7 +2,7 @@
 title: Ashwagandha (Withanolide)
 description: Ayurvedisches Adaptogen zur Stressreduktion, Schlafverbesserung und Testosteronunterstützung.
 date: 2026-11-11
-labels: [Systemisch, Oral, ZNS, Stimmung, Schlaf, Hormonachse]
+labels: [Systemisch, Oral, ZNS, Stimmung, Schlaf, Hormonachse, Frei verkäuflich]
 ---
 
 # Ashwagandha (Withanolide)

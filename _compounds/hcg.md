@@ -2,7 +2,7 @@
 title: HCG (Human Chorionic Gonadotropin)
 description: Glykoprotein-Hormon mit LH-analoger Wirkung zur Anregung der Leydig-Zellen.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intramuskulär, Hormonachse, Fruchtbarkeit, PCT]
+labels: [Systemisch, Subkutan, Intramuskulär, Hormonachse, Fruchtbarkeit, PCT, Verschreibungspflichtig]
 ---
 
 # HCG (Human Chorionic Gonadotropin)

@@ -2,7 +2,7 @@
 title: IGF-1 DES (des(1-3)IGF-1)
 description: Verkürzte IGF-1-Variante mit hoher lokaler Potenz für Muskelwachstum und Regeneration.
 date: 2026-11-11
-labels: [Lokal, Systemisch, Intramuskulär, Subkutan, Peptid, Muskelaufbau, Regeneration]
+labels: [Lokal, Systemisch, Intramuskulär, Subkutan, Peptid, Muskelaufbau, Regeneration, Nicht zugelassen]
 ---
 
 # IGF-1 DES (des(1-3)IGF-1)

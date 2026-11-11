@@ -2,7 +2,7 @@
 title: Hydroxychloroquine (Hydroxychloroquin)
 description: Immunmodulatorischer und antiparasitärer Wirkstoff aus der Gruppe der 4-Aminochinoline.
 date: 2026-10-30
-labels: [Systemisch, Oral, Immunsystem, Entzündungshemmung, Infektiologie]
+labels: [Systemisch, Oral, Immunsystem, Entzündungshemmung, Infektiologie, Verschreibungspflichtig]
 ---
 
 # Hydroxychloroquine (Hydroxychloroquin)

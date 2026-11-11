@@ -2,7 +2,7 @@
 title: PTD-DBM
 description: Peptid zur Reaktivierung des Wnt/Beta-Catenin-Signalwegs bei Haarausfall.
 date: 2026-10-30
-labels: [Topisch, Lokal, Peptid, Haut & Haare]
+labels: [Topisch, Lokal, Peptid, Haut & Haare, Nicht zugelassen]
 ---
 
 # PTD-DBM

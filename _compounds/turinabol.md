@@ -2,7 +2,7 @@
 title: Turinabol (Chlorodehydromethyltestosteron)
 description: Orales, chloriertes Derivat von Dianabol ohne Östrogen-Konvertierung.
 date: 2026-10-30
-labels: [Systemisch, Oral, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Turinabol (Chlorodehydromethyltestosteron)

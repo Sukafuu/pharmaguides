@@ -2,7 +2,7 @@
 title: Adamax
 description: Design-Neuropeptid auf Basis von Semax mit einer zusätzlichen Adamantan-Gruppe.
 date: 2026-10-30
-labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung]
+labels: [Systemisch, Intranasal, Subkutan, Peptid, Nootropikum, Stimmung, Nicht zugelassen]
 ---
 
 # Adamax

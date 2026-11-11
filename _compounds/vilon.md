@@ -2,7 +2,7 @@
 title: Vilon
 description: Immunmodulatorisches Bioregulator-Dipeptid (KE) zur Geweberegeneration.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Immunsystem, Anti-Aging, Regeneration]
+labels: [Systemisch, Subkutan, Oral, Peptid, Immunsystem, Anti-Aging, Regeneration, Nicht zugelassen]
 ---
 
 # Vilon

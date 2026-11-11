@@ -1,11 +1,10 @@
 <!doctype html>
-<html lang="{{ site.lang }}" data-admin-page="{% if page.admin %}true{% else %}false{% endif %}">
+<html lang="{{ site.lang }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <meta name="pharmaguides-base-url" content="{{ site.baseurl }}">
-  {% if site.github_repo %}<meta name="pharmaguides-github-repo" content="{{ site.github_repo }}">{% endif %}
   <meta name="theme-color" content="#f8fbf9" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121518" media="(prefers-color-scheme: dark)">
   <title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
@@ -52,7 +51,6 @@
         <a href="{{ '/blutbild/' | relative_url }}">Blutbild</a>
         <a href="{{ '/compounds/' | relative_url }}">Compounds</a>
         <a href="{{ '/rechner/' | relative_url }}">Rechner</a>
-        <a href="{{ '/admin/' | relative_url }}">Admin</a>
         <button type="button" class="footer-lock-button" id="site-lock-button" hidden>Website sperren</button>
         <a href="#top" class="back-to-top">Nach oben ↑</a>
       </div>

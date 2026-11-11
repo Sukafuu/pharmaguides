@@ -2,7 +2,7 @@
 title: AHK-Cu
 description: Kupferbindendes Tripeptid zur Förderung von Haarwachstum und Hautregeneration.
 date: 2026-10-30
-labels: [Topisch, Lokal, Peptid, Haut & Haare]
+labels: [Topisch, Lokal, Peptid, Haut & Haare, Frei verkäuflich]
 ---
 
 # AHK-Cu

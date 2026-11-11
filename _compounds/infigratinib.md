@@ -2,7 +2,7 @@
 title: Infigratinib
 description: Selektiver FGFR1–3-Kinasehemmer, in niedriger Dosis für Achondroplasie in Entwicklung.
 date: 2026-11-11
-labels: [Systemisch, Oral, Kinasehemmer, Knochen, Onkologie, Forschung]
+labels: [Systemisch, Oral, Kinasehemmer, Knochen, Onkologie, Forschung, Nicht zugelassen]
 ---
 
 # Infigratinib

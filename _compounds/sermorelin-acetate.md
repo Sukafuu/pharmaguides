@@ -2,7 +2,7 @@
 title: Sermorelin Acetate
 description: Synthetisches Peptid aus den ersten 29 Aminosäuren des natürlichen GHRH.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Schlaf, Anti-Aging]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Fettabbau, Schlaf, Anti-Aging, Nicht zugelassen]
 ---
 
 # Sermorelin Acetate

@@ -2,7 +2,7 @@
 title: Tretinoin (Retinsäure)
 description: Goldstandard-Retinoid gegen Akne und Lichtalterung, oral bei akuter Promyelozytenleukämie.
 date: 2026-11-11
-labels: [Lokal, Systemisch, Topisch, Oral, Retinoid, Haut & Haare, Anti-Aging, Onkologie]
+labels: [Lokal, Systemisch, Topisch, Oral, Retinoid, Haut & Haare, Anti-Aging, Onkologie, Verschreibungspflichtig]
 ---
 
 # Tretinoin (Retinsäure)

@@ -2,7 +2,7 @@
 title: L-Arginin
 description: Semi-essentielle Aminosäure und Vorstufe von Stickstoffmonoxid für Durchblutung und Gefäßfunktion.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Aminosäure, Durchblutung, Potenz, Herz-Kreislauf]
+labels: [Systemisch, Oral, Intravenös, Aminosäure, Durchblutung, Potenz, Herz-Kreislauf, Frei verkäuflich]
 ---
 
 # L-Arginin

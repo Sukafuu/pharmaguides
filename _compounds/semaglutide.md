@@ -2,7 +2,7 @@
 title: Semaglutide
 description: GLP-1-Rezeptor-Agonist zur systemischen Regulierung von Blutzucker und Appetit.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel, Fettabbau, Herz-Kreislauf, Leber]
+labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel, Fettabbau, Herz-Kreislauf, Leber, Verschreibungspflichtig]
 ---
 
 # Semaglutide

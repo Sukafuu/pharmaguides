@@ -2,7 +2,7 @@
 title: Cerebrolysin
 description: Neuropeptid-Präparat zur neuroprotektiven und neurotrophen Unterstützung des Gehirns.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Intravenös, Peptid, Nootropikum, Zellschutz]
+labels: [Systemisch, Intramuskulär, Intravenös, Peptid, Nootropikum, Zellschutz, Verschreibungspflichtig]
 ---
 
 # Cerebrolysin

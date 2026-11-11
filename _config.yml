@@ -3,7 +3,6 @@ description: Evidenzbasierte Leitfäden zur Selbstmedikation – Symptome verste
 lang: de
 url: https://sukafuu.github.io
 baseurl: /pharmaguides
-github_repo: Sukafuu/pharmaguides
 
 markdown: kramdown
 

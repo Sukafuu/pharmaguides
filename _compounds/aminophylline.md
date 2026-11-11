@@ -2,7 +2,7 @@
 title: Aminophyllin
 description: Wasserlösliche Theophyllin-Zubereitung zur intravenösen Bronchodilatation.
 date: 2026-11-11
-labels: [Systemisch, Lokal, Intravenös, Oral, Topisch, Atemwege, Fettabbau]
+labels: [Systemisch, Lokal, Intravenös, Oral, Topisch, Atemwege, Fettabbau, Verschreibungspflichtig]
 ---
 
 # Aminophyllin

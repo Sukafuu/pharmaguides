@@ -2,7 +2,7 @@
 title: T3 (Liothyronine)
 description: Synthetisches, direkt aktives Schilddrüsenhormon Triiodthyronin.
 date: 2026-10-30
-labels: [Systemisch, Oral, Hormonachse, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Oral, Hormonachse, Stoffwechsel, Fettabbau, Verschreibungspflichtig]
 ---
 
 # T3 (Liothyronine)

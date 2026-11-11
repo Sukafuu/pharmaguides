@@ -2,7 +2,7 @@
 title: Trenbolone Hexahydrobenzylcarbonate (Parabolan / Tren Hex)
 description: Klassischer, lang wirksamer Ester von Trenbolon mit sehr gleichmäßiger Freisetzung.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau, Nicht zugelassen]
 ---
 
 # Trenbolone Hexahydrobenzylcarbonate (Parabolan / Tren Hex)

@@ -2,7 +2,7 @@
 title: Prostamax
 description: Bioregulator-Tetrapeptid (KEDP) zur Unterstützung des Prostatagewebes.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Organe, Prostata]
+labels: [Systemisch, Subkutan, Oral, Peptid, Organe, Prostata, Nicht zugelassen]
 ---
 
 # Prostamax

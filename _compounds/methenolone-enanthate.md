@@ -2,7 +2,7 @@
 title: Methenolone Enanthate (Primobolan Depot)
 description: Lang wirksames, injizierbares DHT-Derivat für qualitativen, nebenwirkungsarmen Muskelaufbau.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Methenolone Enanthate (Primobolan Depot)

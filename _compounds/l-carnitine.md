@@ -2,7 +2,7 @@
 title: L-Carnitine (Injektionslösung)
 description: Aminosäure-Verbindung zum Transport langkettiger Fettsäuren in die Mitochondrien.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, Stoffwechsel, Fettabbau, Ausdauer]
+labels: [Systemisch, Intramuskulär, Subkutan, Stoffwechsel, Fettabbau, Ausdauer, Apothekenpflichtig]
 ---
 
 # L-Carnitine (Injektionslösung)

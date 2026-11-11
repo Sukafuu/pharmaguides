@@ -2,7 +2,7 @@
 title: LSD (Lysergsäurediethylamid)
 description: Hochpotentes Psychedelikum, das klinisch bei Angststörungen und Depression erforscht wird.
 date: 2026-11-11
-labels: [Systemisch, Oral, Psychedelikum, ZNS, Stimmung, Forschung]
+labels: [Systemisch, Oral, Psychedelikum, ZNS, Stimmung, Forschung, Nicht zugelassen]
 ---
 
 # LSD (Lysergsäurediethylamid)

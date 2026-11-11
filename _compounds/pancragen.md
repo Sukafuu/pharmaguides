@@ -2,7 +2,7 @@
 title: Pancragen
 description: Bioregulator-Tetrapeptid (KEDW) zur Unterstützung der Bauchspeicheldrüse.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel]
+labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel, Nicht zugelassen]
 ---
 
 # Pancragen

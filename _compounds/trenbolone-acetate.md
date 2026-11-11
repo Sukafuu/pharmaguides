@@ -2,7 +2,7 @@
 title: Trenbolone Acetate
 description: Kurz wirksames, extrem potentes 19-Nor-Steroid für Muskelhärte, Kraft und Nährstoffverteilung.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Fettabbau, Nicht zugelassen]
 ---
 
 # Trenbolone Acetate

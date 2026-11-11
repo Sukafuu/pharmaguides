@@ -2,7 +2,7 @@
 title: L-Lysin
 description: Essentielle Aminosäure für Kollagenvernetzung und zur Vorbeugung von Herpes-Rezidiven.
 date: 2026-11-11
-labels: [Systemisch, Oral, Aminosäure, Infektiologie, Haut & Haare, Knochen]
+labels: [Systemisch, Oral, Aminosäure, Infektiologie, Haut & Haare, Knochen, Frei verkäuflich]
 ---
 
 # L-Lysin

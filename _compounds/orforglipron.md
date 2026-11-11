@@ -2,7 +2,7 @@
 title: Orforglipron
 description: Nicht-peptidischer, kleinmolekularer GLP-1-Rezeptor-Agonist für die orale Einnahme.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Oral, Stoffwechsel, Fettabbau, Nicht zugelassen]
 ---
 
 # Orforglipron

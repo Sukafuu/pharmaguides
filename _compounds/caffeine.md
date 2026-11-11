@@ -2,7 +2,7 @@
 title: Koffein
 description: Adenosin-Rezeptor-Blocker für Wachheit und Leistung, topisch gegen Haarausfall und Cellulite.
 date: 2026-11-11
-labels: [Systemisch, Lokal, Oral, Topisch, Stimulans, Haut & Haare, Ausdauer, Fettabbau]
+labels: [Systemisch, Lokal, Oral, Topisch, Stimulans, Haut & Haare, Ausdauer, Fettabbau, Frei verkäuflich]
 ---
 
 # Koffein

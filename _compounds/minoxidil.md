@@ -2,7 +2,7 @@
 title: Minoxidil
 description: Kaliumkanalöffner und Vasodilatator zur Förderung des Haarwachstums und zur Blutdrucksenkung.
 date: 2026-10-30
-labels: [Topisch, Systemisch, Oral, Haut & Haare, Herz-Kreislauf]
+labels: [Topisch, Systemisch, Oral, Haut & Haare, Herz-Kreislauf, Apothekenpflichtig, Verschreibungspflichtig]
 ---
 
 # Minoxidil

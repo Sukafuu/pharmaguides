@@ -2,7 +2,7 @@
 title: Bronchogen
 description: Synthetisches Bioregulator-Tetrapeptid (AEDL) zur Unterstützung der Atemwege.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Atemwege]
+labels: [Systemisch, Subkutan, Oral, Peptid, Atemwege, Nicht zugelassen]
 ---
 
 # Bronchogen

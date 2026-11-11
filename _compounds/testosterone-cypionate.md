@@ -2,7 +2,7 @@
 title: Testosterone Cypionate
 description: Lang wirksamer Testosteron-Ester mit einer Halbwertszeit von ca. 8 Tagen.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido]
+labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido, Verschreibungspflichtig]
 ---
 
 # Testosterone Cypionate

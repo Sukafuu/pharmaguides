@@ -2,7 +2,7 @@
 title: 17a-Methyl-1-Testosterone (M1T)
 description: Extrem potentes, 17-alpha-alkyliertes Derivat von 1-Testosteron (DHB).
 date: 2026-10-30
-labels: [Systemisch, Oral, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # 17a-Methyl-1-Testosterone (M1T)

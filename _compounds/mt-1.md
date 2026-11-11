@@ -2,7 +2,7 @@
 title: MT-1 (Melanotan 1 / Afamelanotid)
 description: Synthetisches Analogon von Alpha-MSH zur Anregung der Hautpigmentierung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Haut & Haare]
+labels: [Systemisch, Subkutan, Peptid, Haut & Haare, Verschreibungspflichtig]
 ---
 
 # MT-1 (Melanotan 1 / Afamelanotid)

@@ -2,7 +2,7 @@
 title: Methandrostenolone (Dianabol)
 description: Klassisches, 17-alpha-alkyliertes Testosteron-Derivat für schnellen Muskel- und Kraftzuwachs.
 date: 2026-10-30
-labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Methandrostenolone (Dianabol)

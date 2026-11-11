@@ -2,7 +2,7 @@
 title: FOXO4-DRI
 description: Zellpenetrierendes Peptid zur gezielten Auslösung von Apoptose in seneszenten Zellen.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intravenös, Peptid, Anti-Aging]
+labels: [Systemisch, Subkutan, Intravenös, Peptid, Anti-Aging, Nicht zugelassen]
 ---
 
 # FOXO4-DRI

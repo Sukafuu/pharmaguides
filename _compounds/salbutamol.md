@@ -2,7 +2,7 @@
 title: Salbutamol (Albuterol)
 description: Kurz wirksamer Beta-2-Adrenozeptor-Agonist zur Erweiterung der Bronchien und Förderung der Lipolyse.
 date: 2026-10-30
-labels: [Systemisch, Oral, Inhalativ, Atemwege, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Oral, Inhalativ, Atemwege, Stoffwechsel, Fettabbau, Verschreibungspflichtig]
 ---
 
 # Salbutamol (Albuterol)

@@ -2,7 +2,7 @@
 title: KPV
 description: Entzündungshemmendes Tripeptid-Fragment des Alpha-MSH.
 date: 2026-10-30
-labels: [Systemisch, Lokal, Oral, Subkutan, Topisch, Peptid, Entzündungshemmung, Magen-Darm, Haut & Haare]
+labels: [Systemisch, Lokal, Oral, Subkutan, Topisch, Peptid, Entzündungshemmung, Magen-Darm, Haut & Haare, Nicht zugelassen]
 ---
 
 # KPV

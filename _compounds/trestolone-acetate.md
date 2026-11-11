@@ -2,7 +2,7 @@
 title: Trestolone Acetate (MENT)
 description: Extrem potentes 19-Nor-Steroid (7-Alpha-Methyl-19-Nortestosteron) mit kurzer Halbwertszeit.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, AAS, Muskelaufbau]
+labels: [Systemisch, Intramuskulär, Subkutan, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Trestolone Acetate (MENT)

@@ -2,7 +2,7 @@
 title: Testosterone Base / Suspension (No Ester)
 description: Unverestertes, reines Testosteron für eine sofortige Wirkung innerhalb weniger Stunden.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido]
+labels: [Systemisch, Intramuskulär, Subkutan, AAS, Hormonachse, Muskelaufbau, Libido, Nicht zugelassen]
 ---
 
 # Testosterone Base / Suspension (No Ester)

@@ -2,7 +2,7 @@
 title: Hyaluronic Acid (Hyaluronsäure)
 description: Natürliches Polysaccharid zur Feuchtigkeitsbindung in Haut und Gelenken.
 date: 2026-10-30
-labels: [Lokal, Topisch, Intraartikulär, Haut & Haare, Gelenke]
+labels: [Lokal, Topisch, Intraartikulär, Haut & Haare, Gelenke, Frei verkäuflich]
 ---
 
 # Hyaluronic Acid (Hyaluronsäure)

@@ -2,7 +2,7 @@
 title: Nandrolone Phenylpropionate (NPP)
 description: Kürzer wirksamer Phenylpropionat-Ester von Nandrolon für eine schnellere Steuerung.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Gelenke, Knochen, Blutbildung]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Gelenke, Knochen, Blutbildung, Nicht zugelassen]
 ---
 
 # Nandrolone Phenylpropionate (NPP)

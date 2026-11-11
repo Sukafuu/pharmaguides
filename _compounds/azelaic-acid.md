@@ -2,7 +2,7 @@
 title: Azelainsäure (Skinoren)
 description: Topische Dicarbonsäure gegen Akne, Rosazea und Hyperpigmentierung.
 date: 2026-11-11
-labels: [Lokal, Topisch, Haut & Haare, Entzündungshemmung]
+labels: [Lokal, Topisch, Haut & Haare, Entzündungshemmung, Verschreibungspflichtig]
 ---
 
 # Azelainsäure (Skinoren)

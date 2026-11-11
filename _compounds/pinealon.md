@@ -2,7 +2,7 @@
 title: Pinealon
 description: Kurzkettiges Bioregulator-Tripeptid (EDR) zum Schutz von Nervenzellen.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Intranasal, Peptid, Nootropikum, Schlaf, Zellschutz]
+labels: [Systemisch, Subkutan, Oral, Intranasal, Peptid, Nootropikum, Schlaf, Zellschutz, Nicht zugelassen]
 ---
 
 # Pinealon

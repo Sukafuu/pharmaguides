@@ -2,7 +2,7 @@
 title: HMG (Human Menopausal Gonadotropin)
 description: Hormonpräparat mit FSH- und LH-Aktivität zur Stimulation der Keimdrüsen.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intramuskulär, Hormonachse, Fruchtbarkeit, PCT]
+labels: [Systemisch, Subkutan, Intramuskulär, Hormonachse, Fruchtbarkeit, PCT, Verschreibungspflichtig]
 ---
 
 # HMG (Human Menopausal Gonadotropin)

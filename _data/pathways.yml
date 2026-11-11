@@ -3425,3 +3425,86 @@ transdermal-bases:
       effects: [Verzögerte Freisetzung]
       risks: [Schwankende Wirkstoffaufnahme]
   note: "Die aufgenommene Menge hängt stark vom Wirkstoff ab und ist oft nicht untersucht."
+
+# --- Neu: Gabapentinoide ------------------------------------------------------
+pregabalin:
+  pathways:
+    - name: α2δ-Untereinheit (spannungsabhängige Calciumkanäle)
+      mode: hemmt
+      info: "Pregabalin bindet α2δ-1/α2δ-2 und senkt den Calciumeinstrom an überaktiven Nervenendigungen."
+      effects: [Nervenschmerz ↓, Krampfbereitschaft ↓]
+      risks: [Schwindel, Benommenheit]
+    - name: Freisetzung von Glutamat, Noradrenalin und Substanz P
+      mode: hemmt
+      info: "Weniger erregende Botenstoffe dämpfen Schmerzweiterleitung und Übererregung im ZNS."
+      effects: [Angst ↓, Tiefschlaf ↑]
+      risks: [Gewichtszunahme, Wassereinlagerungen, Sehstörungen]
+    - name: Atemzentrum
+      mode: hemmt
+      info: "Zusammen mit Opioiden, Benzodiazepinen oder Alkohol kann die Atmung gefährlich gedämpft werden."
+      risks: [Atemdepression (Kombination), Missbrauch und Abhängigkeit, Entzug beim abrupten Absetzen]
+  note: "Ausscheidung unverändert über die Niere – bei Niereninsuffizienz Dosis reduzieren."
+
+gabapentin:
+  pathways:
+    - name: α2δ-Untereinheit (spannungsabhängige Calciumkanäle)
+      mode: hemmt
+      info: "Gabapentin bindet α2δ-1/α2δ-2 und senkt den Calciumeinstrom an überaktiven Nervenendigungen."
+      effects: [Nervenschmerz ↓, Krampfbereitschaft ↓]
+      risks: [Schwindel, Benommenheit]
+    - name: Freisetzung von Glutamat und Substanz P
+      mode: hemmt
+      info: "Weniger erregende Botenstoffe im Rückenmark dämpfen die Schmerzweiterleitung."
+      effects: [Tiefschlaf ↑, Hitzewallungen ↓]
+      risks: [Gewichtszunahme, Wassereinlagerungen]
+    - name: Atemzentrum
+      mode: hemmt
+      info: "Zusammen mit Opioiden, Benzodiazepinen oder Alkohol kann die Atmung gefährlich gedämpft werden."
+      risks: [Atemdepression (Kombination), Entzug beim abrupten Absetzen]
+  note: "Sättigbare Aufnahme im Darm: höhere Einzeldosen werden prozentual schlechter aufgenommen."
+
+phenibut:
+  pathways:
+    - name: GABA-B-Rezeptor
+      mode: aktiviert
+      info: "Das R-Enantiomer aktiviert GABA-B-Rezeptoren und dämpft Nervenzellen über Kaliumkanäle."
+      effects: [Angst ↓, Einschlafen erleichtert]
+      risks: [Starke Sedierung, Toleranz und Abhängigkeit]
+    - name: α2δ-Untereinheit (spannungsabhängige Calciumkanäle)
+      mode: hemmt
+      info: "Wie Gabapentin bindet Phenibut α2δ und senkt die Freisetzung erregender Botenstoffe."
+      effects: [Angst ↓, Nervenschmerz ↓ (präklinisch)]
+      risks: [Schwindel, Benommenheit]
+    - name: Dopamin-System
+      mode: aktiviert
+      info: "Im Tiermodell steigen die Dopaminspiegel leicht an."
+      effects: [Stimmung ↑]
+      risks: [Missbrauch]
+    - name: Atemzentrum / Bewusstsein
+      mode: hemmt
+      info: "Hohe Dosen und Kombinationen mit Alkohol oder anderen Sedativa dämpfen Bewusstsein und Atmung."
+      risks: [Bewusstseinsminderung (Überdosis), Atemdepression (Kombination), Schwerer Entzug (Rebound-Angst, Psychose)]
+  note: "Wirkung tritt erst nach 2–4 Stunden ein – Nachdosieren ist eine häufige Ursache von Überdosierungen."
+
+# --- Neu: Adaptogene ----------------------------------------------------------
+rhodiola-rosea:
+  note: "Studien meist klein und mit standardisierten Extrakten wie WS 1375 oder SHR-5."
+  pathways:
+    - name: HPA-Achse (Stressachse)
+      mode: moduliert
+      info: "Rosavine und Salidrosid dämpfen den Cortisolanstieg unter Belastung."
+      effects: [Stressempfinden ↓, Erschöpfung ↓]
+    - name: Zelluläre Stressantwort (Hsp70, NPY)
+      mode: aktiviert
+      info: "Mehr Schutzproteine und weniger stressaktivierte Kinasen (JNK) – präklinisch höhere Stresstoleranz."
+      effects: [Mentale Leistungsfähigkeit unter Stress ↑]
+    - name: Monoaminoxidase (MAO-A/B)
+      mode: hemmt
+      info: "Im Labor hemmen Extrakte den Abbau von Serotonin, Dopamin und Noradrenalin."
+      effects: [Stimmung ↑ (kleine Studien)]
+      risks: [Wechselwirkung mit Antidepressiva, Unruhe und Schlafstörungen]
+    - name: Energiestoffwechsel (AMPK, ATP)
+      mode: aktiviert
+      info: "Präklinisch bessere Energiebereitstellung in Muskel- und Nervenzellen."
+      effects: [Ausdauer ↑ (gemischte Studienlage)]
+      risks: [Mundtrockenheit, Schwindel]

@@ -2,7 +2,7 @@
 title: Andarine (S4)
 description: Partieller Agonist am Androgenrezeptor (SARM) zur Förderung von Muskelhärte und Vaskularität.
 date: 2026-10-30
-labels: [Systemisch, Oral, SARM, Muskelaufbau, Fettabbau]
+labels: [Systemisch, Oral, SARM, Muskelaufbau, Fettabbau, Nicht zugelassen]
 ---
 
 # Andarine (S4)

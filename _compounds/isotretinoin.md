@@ -2,7 +2,7 @@
 title: Isotretinoin
 description: Systemisch wirksames Vitamin-A-Säure-Derivat (Retinoid) zur dauerhaften Reduktion der Talgdrüsenaktivität.
 date: 2026-10-30
-labels: [Systemisch, Oral, Haut & Haare]
+labels: [Systemisch, Oral, Haut & Haare, Verschreibungspflichtig]
 ---
 
 # Isotretinoin

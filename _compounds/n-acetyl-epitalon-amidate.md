@@ -2,7 +2,7 @@
 title: N-Acetyl Epitalon Amidate
 description: Modifizierte, stabilisierte Form des Peptids Epitalon mit erhöhter Bioverfügbarkeit.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intranasal, Peptid, Anti-Aging, Schlaf]
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Anti-Aging, Schlaf, Nicht zugelassen]
 ---
 
 # N-Acetyl Epitalon Amidate

@@ -2,7 +2,7 @@
 title: Oxytocin Acetate
 description: Neuropeptid und Hormon zur Förderung sozialer Bindung und Entspannung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum, Stimmung, Libido]
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Nootropikum, Stimmung, Libido, Verschreibungspflichtig]
 ---
 
 # Oxytocin Acetate

@@ -2,7 +2,7 @@
 title: Livagen
 description: Bioregulator-Tetrapeptid (KEDA) zur Unterstützung der Leber und der Chromatinstruktur.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Organe, Leber]
+labels: [Systemisch, Subkutan, Oral, Peptid, Organe, Leber, Nicht zugelassen]
 ---
 
 # Livagen

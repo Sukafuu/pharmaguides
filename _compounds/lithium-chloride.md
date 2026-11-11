@@ -2,7 +2,7 @@
 title: Lithiumchlorid
 description: Lithiumsalz für Forschung und Messverfahren; als Arzneimittel durch Lithiumcarbonat ersetzt.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, ZNS, Knochen, Forschung]
+labels: [Systemisch, Oral, Intravenös, ZNS, Knochen, Forschung, Nicht zugelassen]
 ---
 
 # Lithiumchlorid

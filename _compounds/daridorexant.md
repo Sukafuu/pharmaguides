@@ -2,7 +2,7 @@
 title: Daridorexant (Quviviq)
 description: Dualer Orexin-Rezeptor-Antagonist gegen chronische Ein- und Durchschlafstörungen.
 date: 2026-11-11
-labels: [Systemisch, Oral, Hypnotikum, ZNS, Schlaf]
+labels: [Systemisch, Oral, Hypnotikum, ZNS, Schlaf, Verschreibungspflichtig]
 ---
 
 # Daridorexant (Quviviq)

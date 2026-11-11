@@ -2,7 +2,7 @@
 title: Alpha-GPC (Cholin-Alfoscerat)
 description: Gut hirngängige Cholinquelle zur Unterstützung von Acetylcholin, Gedächtnis und Kraftleistung.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intramuskulär, Nootropikum, ZNS, Muskelaufbau]
+labels: [Systemisch, Oral, Intramuskulär, Nootropikum, ZNS, Muskelaufbau, Frei verkäuflich]
 ---
 
 # Alpha-GPC (Cholin-Alfoscerat)

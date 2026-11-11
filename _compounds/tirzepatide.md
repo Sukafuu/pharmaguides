@@ -2,7 +2,7 @@
 title: Tirzepatide
 description: Duales GIP/GLP-1-Rezeptor-Agonist-Peptid zur Blutzucker- und Gewichtsregulierung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel, Fettabbau, Leber]
+labels: [Systemisch, Subkutan, Oral, Peptid, Stoffwechsel, Fettabbau, Leber, Verschreibungspflichtig]
 ---
 
 # Tirzepatide

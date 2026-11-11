@@ -5,7 +5,7 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
 ---
 <div class="page-header">
   <h1 class="large-title">Compounds</h1>
-  <p class="intro">Wirkstoffe gezielt einordnen: Filtern Sie nach dem medizinischen Einsatzgebiet, der Wirkstoffgruppe oder dem Anwendungsweg – angezeigt werden nur Wirkstoffe, die alle gewählten Filter erfüllen. Die Einträge verweisen auf passende Guides und Rechner.</p>
+  <p class="intro">Wirkstoffe gezielt einordnen: Filtern Sie nach dem medizinischen Einsatzgebiet, der Wirkstoffgruppe, dem Anwendungsweg oder dem Abgabestatus in Deutschland – angezeigt werden nur Wirkstoffe, die alle gewählten Filter erfüllen. Die Einträge verweisen auf passende Guides und Rechner.</p>
 </div>
 
 <section class="controls-panel" aria-label="Compounds durchsuchen und filtern">
@@ -21,7 +21,7 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
     <div class="compound-facet">
       <h2 class="facet-heading">{{ facet.name }}</h2>
       <div class="tokens" role="group" aria-label="Nach {{ facet.name }} filtern">
-        {% for label in compound_labels %}{% if facet.labels contains label %}<button class="token" type="button" data-group="{{ facet.name | escape }}" data-filter="{{ label | escape }}" aria-pressed="false">{{ label }}</button>{% endif %}{% endfor %}
+        {% for label in facet.labels %}{% if compound_labels contains label %}<button class="token" type="button" data-group="{{ facet.name | escape }}" data-filter="{{ label | escape }}" aria-pressed="false">{{ label }}</button>{% endif %}{% endfor %}
       </div>
     </div>
     {% endfor %}

@@ -2,7 +2,7 @@
 title: GABA (Gamma-Aminobuttersäure)
 description: Hemmender Botenstoff des Nervensystems, als Supplement für Entspannung, Schlaf und Wachstumshormon genutzt.
 date: 2026-11-11
-labels: [Systemisch, Oral, Aminosäure, Schlaf, Stimmung]
+labels: [Systemisch, Oral, Aminosäure, Schlaf, Stimmung, Frei verkäuflich]
 ---
 
 # GABA (Gamma-Aminobuttersäure)

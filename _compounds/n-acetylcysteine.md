@@ -2,7 +2,7 @@
 title: N-Acetylcystein (NAC / ACC)
 description: Schleimlöser und Glutathion-Vorstufe, Antidot bei Paracetamol-Vergiftung.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Inhalativ, Antioxidans, Atemwege, Leber, Stimmung]
+labels: [Systemisch, Oral, Intravenös, Inhalativ, Antioxidans, Atemwege, Leber, Stimmung, Apothekenpflichtig]
 ---
 
 # N-Acetylcystein (NAC / ACC)

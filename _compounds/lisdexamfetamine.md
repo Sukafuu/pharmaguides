@@ -2,7 +2,7 @@
 title: Lisdexamfetamin (Elvanse / Vyvanse)
 description: Prodrug von Dexamfetamin mit gleichmäßigem Wirkverlauf zur Behandlung von ADHS.
 date: 2026-11-11
-labels: [Systemisch, Oral, Stimulans, ZNS, Stimmung]
+labels: [Systemisch, Oral, Stimulans, ZNS, Stimmung, Verschreibungspflichtig]
 ---
 
 # Lisdexamfetamin (Elvanse / Vyvanse)

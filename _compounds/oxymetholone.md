@@ -2,7 +2,7 @@
 title: Oxymetholone (Anadrol)
 description: Stark wirksames anabol-androgenes Steroid (DHT-Derivat) für raschen Masse- und Kraftaufbau.
 date: 2026-10-30
-labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau, Blutbildung]
+labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau, Blutbildung, Nicht zugelassen]
 ---
 
 # Oxymetholone (Anadrol)

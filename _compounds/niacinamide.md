@@ -2,7 +2,7 @@
 title: Niacinamid (Nicotinamid)
 description: Vitamin-B3-Form für Hautbarriere, Pigmentausgleich und Hautkrebsprävention.
 date: 2026-11-11
-labels: [Systemisch, Lokal, Oral, Topisch, Vitamine, Haut & Haare, Onkologie]
+labels: [Systemisch, Lokal, Oral, Topisch, Vitamine, Haut & Haare, Onkologie, Frei verkäuflich]
 ---
 
 # Niacinamid (Nicotinamid)

@@ -2,7 +2,7 @@
 title: Teriparatide
 description: Rekombinantes Fragment (1-34) des menschlichen Parathormons zum Knochenaufbau.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Knochen]
+labels: [Systemisch, Subkutan, Peptid, Knochen, Verschreibungspflichtig]
 ---
 
 # Teriparatide

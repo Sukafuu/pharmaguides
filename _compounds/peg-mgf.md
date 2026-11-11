@@ -2,7 +2,7 @@
 title: PEG-MGF (Pegylierter Mechano Growth Factor)
 description: Durch Pegylierung stabilisiertes MGF mit langer Halbwertszeit zur Muskelregeneration.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Muskelaufbau, Regeneration]
+labels: [Systemisch, Subkutan, Intramuskulär, Peptid, Muskelaufbau, Regeneration, Nicht zugelassen]
 ---
 
 # PEG-MGF (Pegylierter Mechano Growth Factor)

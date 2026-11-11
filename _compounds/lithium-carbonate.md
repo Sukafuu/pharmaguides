@@ -2,7 +2,7 @@
 title: Lithiumcarbonat
 description: Stimmungsstabilisierer bei bipolarer Störung mit GSK-3-hemmender Wirkung.
 date: 2026-11-11
-labels: [Systemisch, Oral, ZNS, Stimmung, Knochen]
+labels: [Systemisch, Oral, ZNS, Stimmung, Knochen, Verschreibungspflichtig]
 ---
 
 # Lithiumcarbonat

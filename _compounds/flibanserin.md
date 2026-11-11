@@ -2,7 +2,7 @@
 title: Flibanserin
 description: Zentral wirksamer Serotonin-Rezeptor-Modulator (5-HT1A-Agonist / 5-HT2A-Antagonist) für die weibliche Libido.
 date: 2026-10-30
-labels: [Systemisch, Oral, Libido, ZNS]
+labels: [Systemisch, Oral, Libido, ZNS, Nicht zugelassen]
 ---
 
 # Flibanserin

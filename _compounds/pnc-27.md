@@ -2,7 +2,7 @@
 title: PNC-27
 description: Membranaktives Peptid, das selektiv an HDM-2-Proteine auf veränderten Zellmembranen bindet.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intravenös, Peptid, Forschung, Onkologie]
+labels: [Systemisch, Subkutan, Intravenös, Peptid, Forschung, Onkologie, Nicht zugelassen]
 ---
 
 # PNC-27

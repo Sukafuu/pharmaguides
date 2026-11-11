@@ -2,7 +2,7 @@
 title: PQQ (Pyrrolochinolinchinon)
 description: Redox-Cofaktor zur Unterstützung der mitochondrialen Neubildung und Energieproduktion.
 date: 2026-11-11
-labels: [Systemisch, Oral, Antioxidans, Nootropikum, Zellschutz, Anti-Aging]
+labels: [Systemisch, Oral, Antioxidans, Nootropikum, Zellschutz, Anti-Aging, Frei verkäuflich]
 ---
 
 # PQQ (Pyrrolochinolinchinon)

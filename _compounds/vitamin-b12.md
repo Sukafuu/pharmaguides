@@ -2,7 +2,7 @@
 title: Vitamin B12 (Cobalamin)
 description: Wasserlösliches Vitamin für Blutbildung, Nervenfunktion und Energiestoffwechsel.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Subkutan, Vitamine, Blutbildung, Stoffwechsel]
+labels: [Systemisch, Intramuskulär, Subkutan, Vitamine, Blutbildung, Stoffwechsel, Apothekenpflichtig]
 ---
 
 # Vitamin B12 (Cobalamin)

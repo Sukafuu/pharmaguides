@@ -2,7 +2,7 @@
 title: Acetylsalicylsäure (Aspirin / ASS)
 description: Irreversibler COX-Hemmer gegen Schmerz, Fieber und Entzündung sowie zur Thrombozytenhemmung.
 date: 2026-11-11
-labels: [Systemisch, Oral, Intravenös, Herz-Kreislauf, Schmerz, Entzündungshemmung]
+labels: [Systemisch, Oral, Intravenös, Herz-Kreislauf, Schmerz, Entzündungshemmung, Apothekenpflichtig]
 ---
 
 # Acetylsalicylsäure (Aspirin / ASS)

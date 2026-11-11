@@ -2,7 +2,7 @@
 title: Vitamin D3 (Cholecalciferol)
 description: Fettlösliches Prohormon für Knochenstoffwechsel, Immunsystem und Hormonbalance.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Oral, Vitamine, Knochen, Immunsystem, Hormonachse]
+labels: [Systemisch, Intramuskulär, Oral, Vitamine, Knochen, Immunsystem, Hormonachse, Frei verkäuflich]
 ---
 
 # Vitamin D3 (Cholecalciferol)

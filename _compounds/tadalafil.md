@@ -2,7 +2,7 @@
 title: Tadalafil (Cialis)
 description: Lang wirksamer PDE-5-Hemmer für Durchblutung, Erektionsfähigkeit und Blutdruckmodulation.
 date: 2026-10-30
-labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung, Potenz, Prostata, Herz-Kreislauf]
+labels: [Systemisch, Oral, PDE-5-Hemmer, Durchblutung, Potenz, Prostata, Herz-Kreislauf, Verschreibungspflichtig]
 ---
 
 # Tadalafil (Cialis)

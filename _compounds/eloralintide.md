@@ -2,7 +2,7 @@
 title: Eloralintide
 description: Selektiver Amylin-Rezeptor-Agonist zur Regulierung des Energiestoffwechsels.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Nicht zugelassen]
 ---
 
 # Eloralintide

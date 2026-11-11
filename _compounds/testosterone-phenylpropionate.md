@@ -2,7 +2,7 @@
 title: Testosterone Phenylpropionate (TPP)
 description: Mittellang wirksamer Testosteron-Ester (zwischen Propionat und Enantat).
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Hormonachse, Muskelaufbau, Libido]
+labels: [Systemisch, Intramuskulär, AAS, Hormonachse, Muskelaufbau, Libido, Verschreibungspflichtig]
 ---
 
 # Testosterone Phenylpropionate (TPP)

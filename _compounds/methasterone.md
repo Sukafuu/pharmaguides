@@ -2,7 +2,7 @@
 title: Methasterone (Superdrol)
 description: Stark anaboles, 17-alpha-alkyliertes Dihydrotestosteron-Derivat.
 date: 2026-10-30
-labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, Intramuskulär, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Methasterone (Superdrol)

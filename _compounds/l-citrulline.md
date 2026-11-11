@@ -2,7 +2,7 @@
 title: L-Citrullin (Citrullinmalat)
 description: Aminosäure, die effizienter als Arginin den NO-Spiegel hebt – für Durchblutung und Ausdauer.
 date: 2026-11-11
-labels: [Systemisch, Oral, Aminosäure, Durchblutung, Ausdauer, Potenz]
+labels: [Systemisch, Oral, Aminosäure, Durchblutung, Ausdauer, Potenz, Frei verkäuflich]
 ---
 
 # L-Citrullin (Citrullinmalat)

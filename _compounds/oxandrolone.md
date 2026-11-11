@@ -2,7 +2,7 @@
 title: Oxandrolone (Anavar)
 description: Oral wirksames, 17-alpha-alkyliertes DHT-Derivat mit stark anaboler und mild androgener Wirkung.
 date: 2026-10-30
-labels: [Systemisch, Oral, AAS, Muskelaufbau, Appetitsteigerung]
+labels: [Systemisch, Oral, AAS, Muskelaufbau, Appetitsteigerung, Nicht zugelassen]
 ---
 
 # Oxandrolone (Anavar)

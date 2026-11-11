@@ -2,7 +2,7 @@
 title: Testosterone Undecanoate
 description: Extrem lang wirksamer Depot-Ester von Testosteron.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, Oral, AAS, Hormonachse, Muskelaufbau, Libido]
+labels: [Systemisch, Intramuskulär, Oral, AAS, Hormonachse, Muskelaufbau, Libido, Verschreibungspflichtig]
 ---
 
 # Testosterone Undecanoate

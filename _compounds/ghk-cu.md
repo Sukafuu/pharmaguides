@@ -2,7 +2,7 @@
 title: GHK-Cu (Kupferpeptid)
 description: Natürlicher Kupfer-Peptid-Komplex für Hautverjüngung, Wundheilung und Entzündungshemmung.
 date: 2026-10-30
-labels: [Topisch, Systemisch, Subkutan, Peptid, Regeneration, Haut & Haare, Entzündungshemmung, Anti-Aging]
+labels: [Topisch, Systemisch, Subkutan, Peptid, Regeneration, Haut & Haare, Entzündungshemmung, Anti-Aging, Frei verkäuflich]
 ---
 
 # GHK-Cu (Kupferpeptid)

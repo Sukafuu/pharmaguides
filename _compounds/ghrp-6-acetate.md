@@ -2,7 +2,7 @@
 title: GHRP-6 Acetate
 description: Wachstumshormon-freisetzendes Peptid mit starker hungersteigernder Wirkung.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Appetitsteigerung]
+labels: [Systemisch, Subkutan, Peptid, Hormonachse, Muskelaufbau, Appetitsteigerung, Nicht zugelassen]
 ---
 
 # GHRP-6 Acetate

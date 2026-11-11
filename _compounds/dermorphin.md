@@ -2,7 +2,7 @@
 title: Dermorphin
 description: Hochpotentes hepta-Peptid und selektiver Agonist am Mu-Opioid-Rezeptor.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Schmerz]
+labels: [Systemisch, Subkutan, Peptid, Schmerz, Nicht zugelassen]
 ---
 
 # Dermorphin

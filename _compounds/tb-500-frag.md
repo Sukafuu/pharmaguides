@@ -2,7 +2,7 @@
 title: TB-500 Fragment
 description: Spezifisches bioaktives Peptidfragment von Thymosin Beta-4 zur Gewebereparatur.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Regeneration, Gelenke]
+labels: [Systemisch, Subkutan, Peptid, Regeneration, Gelenke, Nicht zugelassen]
 ---
 
 # TB-500 Fragment

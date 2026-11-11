@@ -2,7 +2,7 @@
 title: Dextromethorphan (DXM)
 description: Hustenstiller mit NMDA-antagonistischer und serotonerger Wirkung, auch in Antidepressiva-Kombinationen.
 date: 2026-11-11
-labels: [Systemisch, Oral, ZNS, Atemwege, Stimmung, Schmerz]
+labels: [Systemisch, Oral, ZNS, Atemwege, Stimmung, Schmerz, Apothekenpflichtig]
 ---
 
 # Dextromethorphan (DXM)

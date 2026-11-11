@@ -2,7 +2,7 @@
 title: Survodutide
 description: Dualer Glucagon/GLP-1-Rezeptor-Agonist zur Behandlung von Adipositas und Fettleber.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Leber]
+labels: [Systemisch, Subkutan, Peptid, Stoffwechsel, Fettabbau, Leber, Nicht zugelassen]
 ---
 
 # Survodutide

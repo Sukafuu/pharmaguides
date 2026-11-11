@@ -2,7 +2,7 @@
 title: Alprostadil (Prostaglandin E1)
 description: Stark gefäßerweiterndes Gewebehormon zur Förderung der lokalen Durchblutung.
 date: 2026-10-30
-labels: [Lokal, Intrakavernös, Topisch, Durchblutung, Potenz]
+labels: [Lokal, Intrakavernös, Topisch, Durchblutung, Potenz, Verschreibungspflichtig]
 ---
 
 # Alprostadil (Prostaglandin E1)

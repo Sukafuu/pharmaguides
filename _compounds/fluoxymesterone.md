@@ -2,7 +2,7 @@
 title: Fluoxymesterone (Halotestin)
 description: Extrem androgenes, 17-alpha-alkyliertes Steroid zur Steigerung von Maximalkraft und Aggressivität.
 date: 2026-10-30
-labels: [Systemisch, Oral, AAS, Muskelaufbau]
+labels: [Systemisch, Oral, AAS, Muskelaufbau, Nicht zugelassen]
 ---
 
 # Fluoxymesterone (Halotestin)

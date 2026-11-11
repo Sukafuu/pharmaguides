@@ -2,7 +2,7 @@
 title: Astaxanthin
 description: Rotes Carotinoid aus Mikroalgen mit starker antioxidativer und entzündungshemmender Wirkung.
 date: 2026-11-11
-labels: [Systemisch, Oral, Antioxidans, Haut & Haare, Zellschutz, Anti-Aging]
+labels: [Systemisch, Oral, Antioxidans, Haut & Haare, Zellschutz, Anti-Aging, Frei verkäuflich]
 ---
 
 # Astaxanthin

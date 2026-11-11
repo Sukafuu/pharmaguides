@@ -2,7 +2,7 @@
 title: Clenbuterol
 description: Lang wirksames Beta-2-Sympathomimetikum zur Bronchodilatation und Thermogenese.
 date: 2026-10-30
-labels: [Systemisch, Oral, Stoffwechsel, Atemwege, Fettabbau, Muskelaufbau]
+labels: [Systemisch, Oral, Stoffwechsel, Atemwege, Fettabbau, Muskelaufbau, Verschreibungspflichtig]
 ---
 
 # Clenbuterol

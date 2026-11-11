@@ -2,7 +2,7 @@
 title: Methylene Blue (Methylenblau)
 description: Redox-Farbstoff und alternativer Elektronenträger in der mitochondrialen Atmungskette.
 date: 2026-10-30
-labels: [Systemisch, Oral, Intravenös, Nootropikum, Zellschutz, Stimmung, Anti-Aging, Infektiologie]
+labels: [Systemisch, Oral, Intravenös, Nootropikum, Zellschutz, Stimmung, Anti-Aging, Infektiologie, Verschreibungspflichtig]
 ---
 
 # Methylene Blue (Methylenblau)

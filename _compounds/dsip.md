@@ -2,7 +2,7 @@
 title: DSIP (Delta Sleep-Inducing Peptide)
 description: Neuropeptid zur Regulierung des Schlaf-Wach-Rhythmus und der Stressantwort.
 date: 2026-10-30
-labels: [Systemisch, Subkutan, Intranasal, Peptid, Schlaf, Stimmung]
+labels: [Systemisch, Subkutan, Intranasal, Peptid, Schlaf, Stimmung, Nicht zugelassen]
 ---
 
 # DSIP (Delta Sleep-Inducing Peptide)

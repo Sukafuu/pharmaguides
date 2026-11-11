@@ -2,7 +2,7 @@
 title: OTR-AC (MK-2866 Ester)
 description: Mit einer Carbonat-Gruppe verestertes Derivat von Ostarine (MK-2866) für längere Wirkdauer.
 date: 2026-10-30
-labels: [Systemisch, Oral, SARM, Muskelaufbau]
+labels: [Systemisch, Oral, SARM, Muskelaufbau, Nicht zugelassen]
 ---
 
 # OTR-AC (MK-2866 Ester)

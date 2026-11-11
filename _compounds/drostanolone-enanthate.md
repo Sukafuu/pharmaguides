@@ -2,7 +2,7 @@
 title: Drostanolone Enanthate (Masteron E)
 description: Lang wirksamer Enanthate-Ester von Drostanolon für selteneres Injizieren.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Östrogenkontrolle]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Östrogenkontrolle, Nicht zugelassen]
 ---
 
 # Drostanolone Enanthate (Masteron E)

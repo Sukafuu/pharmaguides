@@ -2,7 +2,7 @@
 title: Beta-Carotin (Provitamin A)
 description: Pflanzenfarbstoff und Provitamin A für Lichtschutz und gebräunten Hautton.
 date: 2026-11-11
-labels: [Systemisch, Oral, Vitamine, Antioxidans, Haut & Haare]
+labels: [Systemisch, Oral, Vitamine, Antioxidans, Haut & Haare, Frei verkäuflich]
 ---
 
 # Beta-Carotin (Provitamin A)

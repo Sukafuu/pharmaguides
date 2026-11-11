@@ -2,7 +2,7 @@
 title: Telmisartan
 description: Angiotensin-II-Rezeptorblocker (AT1-Antagonist) und partieller PPAR-gamma-Modulator zur Blutdrucksenkung.
 date: 2026-10-30
-labels: [Systemisch, Oral, Herz-Kreislauf, Stoffwechsel]
+labels: [Systemisch, Oral, Herz-Kreislauf, Stoffwechsel, Verschreibungspflichtig]
 ---
 
 # Telmisartan

@@ -2,7 +2,7 @@
 title: Nandrolone Decanoate (Deca-Durabolin)
 description: Lang wirksames 19-Nor-Steroid für Muskelaufbau, Kollagensynthese und Gelenkentlastung.
 date: 2026-10-30
-labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Gelenke, Knochen, Blutbildung, Appetitsteigerung]
+labels: [Systemisch, Intramuskulär, AAS, Muskelaufbau, Gelenke, Knochen, Blutbildung, Appetitsteigerung, Verschreibungspflichtig]
 ---
 
 # Nandrolone Decanoate (Deca-Durabolin)

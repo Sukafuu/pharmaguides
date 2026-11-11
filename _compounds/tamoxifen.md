@@ -2,7 +2,7 @@
 title: Tamoxifen (Nolvadex)
 description: Selektiver Östrogenrezeptor-Modulator (SERM) zur Blockade von Östrogenrezeptoren im Brustgewebe.
 date: 2026-10-30
-labels: [Systemisch, Oral, SERM, Hormonachse, Östrogenkontrolle, Onkologie, PCT, Fruchtbarkeit]
+labels: [Systemisch, Oral, SERM, Hormonachse, Östrogenkontrolle, Onkologie, PCT, Fruchtbarkeit, Verschreibungspflichtig]
 ---
 
 # Tamoxifen (Nolvadex)
