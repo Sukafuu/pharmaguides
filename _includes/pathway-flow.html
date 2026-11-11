@@ -19,6 +19,7 @@
   <div class="flow-detail" data-flow-detail aria-live="polite"></div>
 
   {% if include.flow.note %}<p class="flow-note"><strong>Evidenz:</strong> {{ include.flow.note }}</p>{% endif %}
+  {% if include.slug %}<a class="flow-network-link" href="{{ '/compounds/netzwerk/' | relative_url }}?c={{ include.slug | uri_escape }}">Im Gesamtnetzwerk anzeigen →</a>{% endif %}
   <p class="flow-disclaimer">Vereinfachte Darstellung der wichtigsten bekannten Mechanismen. Sie ersetzt keine ärztliche Beratung; Wirkungen hängen von Dosis, Dauer und individuellen Faktoren ab.</p>
 
   <script type="application/json" data-flow-data>{{ include.flow.pathways | jsonify }}</script>

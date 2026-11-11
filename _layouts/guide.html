@@ -40,7 +40,7 @@ layout: default
     {% if page.collection == "compounds" %}
       {% assign flow = site.data.pathways[page.slug] %}
       {% if flow.same_as %}{% assign flow = site.data.pathways[flow.same_as] %}{% endif %}
-      {% if flow.pathways %}{% include pathway-flow.html flow=flow title=page.title %}{% endif %}
+      {% if flow.pathways %}{% include pathway-flow.html flow=flow title=page.title slug=page.slug %}{% endif %}
     {% endif %}
 
     <footer class="guide-footer-nav">

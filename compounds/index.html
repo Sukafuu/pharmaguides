@@ -34,7 +34,10 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
   </div>
   <div class="toolbar">
     <span id="compound-count" aria-live="polite">{{ site.compounds.size }} Wirkstoffe</span>
-    <button type="button" class="text-button" id="compound-reset">Filter zurücksetzen</button>
+    <span class="toolbar-actions">
+      <a class="text-button" href="{{ '/compounds/netzwerk/' | relative_url }}">Signalweg-Netzwerk</a>
+      <button type="button" class="text-button" id="compound-reset">Filter zurücksetzen</button>
+    </span>
   </div>
 </section>
 

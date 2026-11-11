@@ -35,6 +35,7 @@ labels: [Wirkstoffgruppe, Anwendungsweg]
 
 - Jeder Compound erhält einen Abgabestatus (Deutschland) als Label: `Frei verkäuflich`, `Apothekenpflichtig`, `Verschreibungspflichtig` oder `Nicht zugelassen` (kein zugelassenes Humanarzneimittel). Hängt der Status von der Darreichungsform ab (z. B. Minoxidil topisch/oral), sind mehrere erlaubt.
 - Facetten-Gruppen und ihre Reihenfolge stehen in `_data/compound_facets.yml`.
+- Signalwege stehen in `_data/pathways.yml` und speisen das Flowchart je Compound sowie das Gesamtnetzwerk unter `/compounds/netzwerk/` (`assets/js/pathway-network.js`, Auswahl teilbar per `?c=slug,slug`). Gleiche Bezeichnung = gleicher Knoten – für Schnittmengen Signalwege und Wirkungen einheitlich benennen.
 
 ## Suche
 

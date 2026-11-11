@@ -2813,6 +2813,207 @@ main.wrap:has(> .trust-panel) {
 }
 
 /* ==========================================================================
+   Globales Signalweg-Netzwerk (/compounds/netzwerk/)
+   Canvas-Zeichnung liest die Farbtokens; Legende und Details nutzen die Flowchart-Klassen.
+   ========================================================================== */
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-actions a.text-button {
+  text-decoration: none;
+}
+
+.network-controls {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.network-search {
+  margin: 0;
+  max-width: 560px;
+}
+
+.network-chips:empty {
+  display: none;
+}
+
+.network-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.network-swatch--effect {
+  background: var(--accent);
+}
+
+.network-swatch--pathway {
+  background: var(--surface);
+  border: 1.5px solid var(--secondary);
+}
+
+.network-swatch--risk {
+  width: 10px;
+  height: 10px;
+  border-radius: 1px;
+  background: var(--warn);
+  transform: rotate(45deg);
+}
+
+.network-line {
+  width: 22px;
+  border-top: 2px solid var(--secondary);
+}
+
+.network-line--hemmt {
+  border-top-style: dashed;
+}
+
+.network-line--moduliert {
+  border-top-style: dotted;
+}
+
+.network-stage {
+  position: relative;
+  height: clamp(420px, 72vh, 860px);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.network-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.network-canvas.is-dragging {
+  cursor: grabbing;
+}
+
+.network-canvas:focus-visible {
+  outline: 3px solid var(--accent-focus-ring);
+  outline-offset: -3px;
+}
+
+.network-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  gap: 2px;
+  max-width: 280px;
+  padding: 8px 11px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  pointer-events: none;
+  box-shadow: var(--card-shadow-hover);
+}
+
+.network-tooltip span {
+  color: var(--secondary);
+  font-size: 0.75rem;
+}
+
+.network-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.network-zoom .text-button {
+  min-width: 40px;
+  justify-content: center;
+  padding: 6px 12px;
+}
+
+.network-hint {
+  margin: 10px 0 0;
+  color: var(--tertiary);
+  font-size: 0.8125rem;
+}
+
+.network-hint kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--card-border);
+  border-radius: 4px;
+  background: var(--surface);
+  font: inherit;
+  font-size: 0.75rem;
+}
+
+.network .flow-detail-hint:not(:first-child) {
+  margin-top: 14px;
+}
+
+.network-pick {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.network-pick:hover {
+  text-decoration: underline;
+}
+
+.network-pick:focus-visible {
+  outline: 2px solid var(--accent-focus-ring);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+.network-guide-link {
+  margin-left: auto;
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.network-guide-link:hover {
+  text-decoration: underline;
+}
+
+.flow-network-link {
+  display: inline-block;
+  margin-top: 14px;
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.flow-network-link:hover {
+  text-decoration: underline;
+}
+
+@media (forced-colors: active) {
+  .network-stage {
+    border: 1px solid CanvasText;
+  }
+}
+
+/* ==========================================================================
    Druckoptimierung (Apothekenpraxis)
    ========================================================================== */
 
