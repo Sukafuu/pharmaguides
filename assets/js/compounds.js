@@ -75,16 +75,16 @@
   }
 
   function update() {
-    // Innerhalb einer Gruppe: ODER, zwischen Gruppen: UND
+    // Jeder gewählte Filter muss zutreffen (UND), auch innerhalb einer Gruppe
     const groups = {};
     buttons.filter((button) => button.getAttribute("aria-pressed") === "true")
       .forEach((button) => (groups[button.dataset.group] ||= []).push(button.dataset.filter));
-    const selected = Object.values(groups);
+    const selected = Object.values(groups).flat();
     const term = normalize(query.value.trim());
 
     const visibleCards = cards.filter((card) => {
       const labels = card.dataset.labels.split("|");
-      const matchesLabels = selected.every((group) => group.some((label) => labels.includes(label)));
+      const matchesLabels = selected.every((label) => labels.includes(label));
       const matchesQuery = !term || normalize(`${card.dataset.name} ${card.textContent}`).includes(term);
       return matchesLabels && matchesQuery;
     });

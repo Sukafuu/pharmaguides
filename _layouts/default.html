@@ -58,5 +58,16 @@
       </div>
     </div>
   </footer>
+  <a href="#top" class="scroll-top" id="scroll-top" aria-label="Nach oben springen" title="Nach oben">
+    <svg viewBox="0 0 14 8" aria-hidden="true"><path d="M1 7l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </a>
+  <script>
+    (function () {
+      const button = document.getElementById("scroll-top");
+      const toggle = () => button.classList.toggle("is-visible", window.scrollY > 600);
+      window.addEventListener("scroll", toggle, { passive: true });
+      toggle();
+    })();
+  </script>
 </body>
 </html>

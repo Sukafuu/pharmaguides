@@ -3388,3 +3388,40 @@ theophylline:
       mode: moduliert
       info: "Rauchen beschleunigt den Abbau; Ciprofloxacin oder Fluvoxamin bremsen ihn stark."
       risks: [Wechselwirkungen (CYP1A2)]
+
+# --- Neu: Face Gym – topische Hormone & Trägergrundlagen ----------------------
+topical-hormones:
+  pathways:
+    - name: Androgenrezeptor der Haut (DHT/Testosteron)
+      mode: aktiviert
+      info: "Lokal aufgetragenes DHT oder Testosteron aktiviert Androgenrezeptoren in Talgdrüsen und Haarfollikeln."
+      effects: [Bartwachstum ↑, Libido und Antrieb ↑]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch)]
+    - name: 5α-Reduktase und Aromatase (Testosteron)
+      mode: moduliert
+      info: "In der Haut wird Testosteron teilweise zu DHT und Östradiol umgewandelt; DHT selbst ist nicht aromatisierbar."
+      risks: [Gynäkomastie, Prostatawachstum]
+    - name: Östrogenrezeptoren der Haut (Östradiol)
+      mode: aktiviert
+      info: "Östradiol steigert in der Haut Kollagenbildung, Hautdicke und Wasserbindung."
+      effects: [Kollagen ↑, Hautfeuchtigkeit ↑, Feine Falten ↓]
+      risks: [Gynäkomastie]
+    - name: Systemische Aufnahme → HPG-Achse
+      mode: hemmt
+      info: "Ein großer Teil gelangt ins Blut und bremst LH und FSH; Hautkontakt kann das Hormon auf andere übertragen."
+      risks: [Eigenproduktion ↓, Fertilität ↓, Übertragung auf Partner und Kinder]
+  note: "Eine gezielte Veränderung der Gesichtsform ist nicht belegt; Hautalterungsdaten nur aus kleinen Studien."
+
+transdermal-bases:
+  pathways:
+    - name: Hornschicht (Lipidbarriere)
+      mode: hemmt
+      info: "Lecithin bzw. Phospholipide, Isopropylpalmitat und Lösungsvermittler lockern die Lipidschichten der Hornschicht."
+      effects: [Wirkstoffaufnahme ↑]
+      risks: [Hautreizung und Rötung, Aufnahme von Verunreinigungen ↑]
+    - name: Wirkstoffdepot in der Haut
+      mode: moduliert
+      info: "Die Gel- bzw. Lamellenstruktur hält den eingearbeiteten Wirkstoff und gibt ihn verzögert ab."
+      effects: [Verzögerte Freisetzung]
+      risks: [Schwankende Wirkstoffaufnahme]
+  note: "Die aufgenommene Menge hängt stark vom Wirkstoff ab und ist oft nicht untersucht."

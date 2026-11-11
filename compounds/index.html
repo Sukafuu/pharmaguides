@@ -5,7 +5,7 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
 ---
 <div class="page-header">
   <h1 class="large-title">Compounds</h1>
-  <p class="intro">Wirkstoffe gezielt einordnen: Filtern Sie nach dem medizinischen Einsatzgebiet, der Wirkstoffgruppe oder dem Anwendungsweg. Die Einträge verweisen auf passende Guides und Rechner.</p>
+  <p class="intro">Wirkstoffe gezielt einordnen: Filtern Sie nach dem medizinischen Einsatzgebiet, der Wirkstoffgruppe oder dem Anwendungsweg – angezeigt werden nur Wirkstoffe, die alle gewählten Filter erfüllen. Die Einträge verweisen auf passende Guides und Rechner.</p>
 </div>
 
 <section class="controls-panel" aria-label="Compounds durchsuchen und filtern">
@@ -61,7 +61,7 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
 </div>
 <div id="compound-empty" class="empty" hidden>
   <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
-  <p><strong>Keine Wirkstoffe gefunden</strong>Ändern Sie den Suchbegriff oder entfernen Sie einen Filter.</p>
+  <p><strong>Keine passenden Treffer</strong>Kein Wirkstoff erfüllt alle gewählten Filter. Ändern Sie den Suchbegriff oder entfernen Sie einen Filter.</p>
   <button type="button" class="text-button" id="compound-empty-reset">Suche und Filter zurücksetzen</button>
 </div>
 <script src="{{ '/assets/js/compounds.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
