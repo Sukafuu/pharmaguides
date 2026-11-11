@@ -2489,6 +2489,355 @@ main.wrap:has(> .trust-panel) {
 }
 
 /* ==========================================================================
+   Signalweg-Flowchart (Compound-Detailseite)
+   Drei Spalten: Wirkstoff → Signalwege → Folgen. Linien als SVG-Overlay.
+   ========================================================================== */
+
+.flow {
+  margin: 48px 0 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--separator);
+}
+
+.flow-title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+.flow-intro {
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  margin: 0 0 16px;
+  max-width: var(--measure);
+}
+
+.flow-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px;
+  font-size: 0.8125rem;
+  color: var(--secondary);
+}
+
+.flow-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+}
+
+.flow-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.flow-swatch--risk {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.flow-mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--fill);
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.flow-chart {
+  position: relative;
+}
+
+.flow-links {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.flow-links svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.flow-link {
+  fill: none;
+  stroke: var(--separator-strong);
+  stroke-width: 1.5;
+  transition: stroke 0.2s var(--ease), stroke-width 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+
+.flow-link--active {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.flow-link--muted {
+  opacity: 0.25;
+}
+
+.flow-link[data-mode="hemmt"] {
+  stroke-dasharray: 5 4;
+}
+
+.flow-link[data-mode="moduliert"] {
+  stroke-dasharray: 2 4;
+}
+
+.flow-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr) minmax(0, 1.15fr);
+  gap: 20px 52px;
+  align-items: stretch;
+}
+
+/* Kurze Spalten mittig: die Verbindungslinien fächern dadurch gleichmäßig. */
+.flow-col {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.flow-col--source,
+.flow-col--pathways {
+  justify-content: center;
+}
+
+.flow-col-heading {
+  margin: 0 0 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.flow-col-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  max-width: none;
+}
+
+.flow-col-list li {
+  margin: 0;
+}
+
+.flow-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 9px 12px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), opacity var(--transition-fast);
+}
+
+.flow-node:hover {
+  border-color: var(--separator-strong);
+  background: var(--surface-hover);
+}
+
+.flow-node-mode {
+  margin-left: auto;
+  flex: none;
+  color: var(--tertiary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.flow-node--compound {
+  font-weight: 600;
+  font-size: 0.9375rem;
+}
+
+.flow-node--effect {
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.flow-node--risk {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+}
+
+.flow-node.is-focus {
+  border-color: var(--accent);
+  background: var(--accent-soft-hover);
+  font-weight: 600;
+}
+
+.flow-node--risk.is-focus {
+  border-color: var(--warn);
+  background: var(--warn-soft);
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.flow-node[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.flow-node--risk[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--warn);
+}
+
+.flow-node.is-linked {
+  border-color: var(--accent);
+}
+
+.flow-node--risk.is-linked {
+  border-color: var(--warn);
+}
+
+.flow-node.is-dimmed {
+  opacity: 0.4;
+}
+
+.flow-detail {
+  margin-top: 20px;
+  padding: 16px 18px;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+}
+
+.flow-detail-hint {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 0.875rem;
+}
+
+.flow-detail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 8px;
+  font-size: 1.0625rem;
+}
+
+.flow-detail-mode {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--fill);
+  color: var(--secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.flow-detail-mode--effect {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.flow-detail-mode--risk {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.flow-detail-info {
+  margin: 0;
+  color: var(--secondary);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.flow-detail-label {
+  margin: 14px 0 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tertiary);
+}
+
+.flow-detail-list {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 0.9375rem;
+}
+
+.flow-detail-list li {
+  margin-bottom: 4px;
+}
+
+.flow-detail-list--effect li::marker {
+  color: var(--accent);
+}
+
+.flow-detail-list--risk li::marker {
+  color: var(--warn);
+}
+
+.flow-note,
+.flow-disclaimer {
+  margin: 14px 0 0;
+  color: var(--secondary);
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  max-width: var(--measure);
+}
+
+/* Gestapeltes Layout: Linien entfallen, Verknüpfung bleibt über Hervorhebung lesbar */
+@media (max-width: 760px) {
+  .flow-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .flow-links {
+    display: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .flow-node {
+    border: 1px solid ButtonBorder;
+  }
+
+  .flow-node[aria-pressed="true"] {
+    border-color: Highlight;
+  }
+
+  .flow-node.is-dimmed {
+    opacity: 1;
+  }
+
+  .flow-link {
+    stroke: CanvasText;
+  }
+}
+
+/* ==========================================================================
    Druckoptimierung (Apothekenpraxis)
    ========================================================================== */
 
@@ -2529,5 +2878,26 @@ main.wrap:has(> .trust-panel) {
 
   .content th, .content td {
     border-color: #ccc !important;
+  }
+
+  /* Flowchart: alles sichtbar, keine Hervorhebung */
+  .flow-node,
+  .flow-detail {
+    background: #ffffff !important;
+    border-color: #ccc !important;
+    color: #000000 !important;
+  }
+
+  .flow-node.is-dimmed,
+  .flow-link {
+    opacity: 1 !important;
+  }
+
+  .flow-link {
+    stroke: #999999 !important;
+  }
+
+  .flow {
+    break-inside: avoid;
   }
 }

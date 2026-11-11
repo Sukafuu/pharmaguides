@@ -37,6 +37,12 @@ layout: default
       {{ content }}
     </div>
 
+    {% if page.collection == "compounds" %}
+      {% assign flow = site.data.pathways[page.slug] %}
+      {% if flow.same_as %}{% assign flow = site.data.pathways[flow.same_as] %}{% endif %}
+      {% if flow.pathways %}{% include pathway-flow.html flow=flow title=page.title %}{% endif %}
+    {% endif %}
+
     <footer class="guide-footer-nav">
       <a class="back" href="{{ '/guides/' | relative_url }}">
         <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

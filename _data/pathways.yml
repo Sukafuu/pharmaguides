@@ -1,0 +1,2275 @@
+# Signalweg-Flowcharts der Compounds (/compounds/<slug>/).
+# Schlüssel = Dateiname in _compounds/. Pro Signalweg:
+#   name    – Zielstruktur bzw. Signalweg
+#   mode    – aktiviert | hemmt | moduliert
+#   info    – ein Satz zum Mechanismus
+#   effects – erwünschte Folgen, risks – unerwünschte Folgen
+#            (gleiche Bezeichnung = gleicher Knoten im Flowchart)
+# Optional: note (Evidenzhinweis), same_as (identische Pharmakodynamik, z. B. andere Ester).
+
+# --- Testosteron & Ester ---------------------------------------------------
+testosterone-enanthate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Testosteron bindet an den Androgenrezeptor in Muskel-, Knochen- und Nervenzellen und verändert dort die Genexpression."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs, Knochendichte ↑, Libido und Antrieb ↑]
+      risks: [Akne und fettige Haut, HDL-Cholesterin ↓]
+    - name: Aromatase → Östradiol
+      mode: moduliert
+      info: "Ein Teil des Testosterons wird durch das Enzym Aromatase zu Östradiol umgewandelt, das über Östrogenrezeptoren wirkt."
+      effects: [Knochendichte ↑, Libido und Antrieb ↑]
+      risks: [Wassereinlagerungen, Gynäkomastie]
+    - name: 5α-Reduktase → DHT
+      mode: moduliert
+      info: "In Haut, Haarfollikeln und Prostata entsteht das stärkere Androgen Dihydrotestosteron (DHT)."
+      effects: [Libido und Antrieb ↑]
+      risks: [Haarausfall (genetisch), Prostatawachstum, Akne und fettige Haut]
+    - name: Erythropoese (EPO ↑, Hepcidin ↓)
+      mode: aktiviert
+      info: "Androgene steigern die EPO-Bildung der Niere und die Eisenverfügbarkeit – es entstehen mehr rote Blutkörperchen."
+      effects: [Sauerstofftransport ↑]
+      risks: [Hämatokrit ↑ (Thromboserisiko)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Hohe Androgenspiegel bremsen GnRH, LH und FSH – Hoden und Eigenproduktion fahren herunter."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+testosterone-base: {same_as: testosterone-enanthate}
+testosterone-cypionate: {same_as: testosterone-enanthate}
+testosterone-decanoate: {same_as: testosterone-enanthate}
+testosterone-isocaproate: {same_as: testosterone-enanthate}
+testosterone-phenylpropionate: {same_as: testosterone-enanthate}
+testosterone-propionate: {same_as: testosterone-enanthate}
+testosterone-undecanoate: {same_as: testosterone-enanthate}
+
+1-testosterone-cypionate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "1-Testosteron (DHB) ist bereits 5α-reduziert und bindet sehr stark an den Androgenrezeptor; es wird nicht zu Östrogen umgewandelt."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs, Stickstoffretention ↑]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch), HDL-Cholesterin ↓]
+    - name: Erythropoese
+      mode: aktiviert
+      info: "Wie andere Androgene steigert DHB die Bildung roter Blutkörperchen."
+      effects: [Sauerstofftransport ↑]
+      risks: [Hämatokrit ↑ (Thromboserisiko), Blutdruck ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+# --- Boldenon --------------------------------------------------------------
+boldenone-undecylenate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Boldenon (Δ1-Testosteron) aktiviert den Androgenrezeptor moderat und mit geringerer androgener Hautwirkung als Testosteron."
+      effects: [Muskelproteinsynthese ↑, Stickstoffretention ↑]
+      risks: [Akne und fettige Haut, HDL-Cholesterin ↓]
+    - name: Erythropoese (renales EPO ↑)
+      mode: aktiviert
+      info: "Ausgeprägte Steigerung der Bildung roter Blutkörperchen – der Grund für den Ruf als „Ausdauer-Steroid“."
+      effects: [Sauerstofftransport ↑, Ausdauer ↑]
+      risks: [Hämatokrit ↑ (Thromboserisiko), Blutdruck ↑]
+    - name: Aromatase (schwach)
+      mode: moduliert
+      info: "Wird nur zu einem kleinen Teil zu Östrogen umgewandelt."
+      risks: [Wassereinlagerungen, Gynäkomastie]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+boldenone-cypionate: {same_as: boldenone-undecylenate}
+
+# --- Nandrolon -------------------------------------------------------------
+nandrolone-decanoate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Nandrolon (19-Nortestosteron) aktiviert den Androgenrezeptor im Muskel stark und fördert zusätzlich die Kollagensynthese."
+      effects: [Muskelproteinsynthese ↑, Stickstoffretention ↑, Kollagensynthese ↑, Gelenkbeschwerden ↓]
+      risks: [HDL-Cholesterin ↓]
+    - name: 5α-Reduktase → DHN
+      mode: moduliert
+      info: "In Haut und Prostata wird Nandrolon zum schwächeren Dihydronandrolon reduziert – deshalb geringere androgene Hautwirkung."
+      effects: [Geringere androgene Hautwirkung]
+      risks: [Erektionsstörung]
+    - name: Progesteronrezeptor
+      mode: aktiviert
+      info: "Als 19-Nor-Steroid bindet Nandrolon zusätzlich am Progesteronrezeptor."
+      risks: [Libido ↓, Gynäkomastie, Prolaktin ↑]
+    - name: Aromatase (gering)
+      mode: moduliert
+      info: "Wird nur in geringem Maß zu Östrogen umgewandelt."
+      risks: [Wassereinlagerungen]
+    - name: Erythropoese
+      mode: aktiviert
+      info: "Steigert die Bildung roter Blutkörperchen; früher zur Anämiebehandlung eingesetzt."
+      effects: [Sauerstofftransport ↑]
+      risks: [Hämatokrit ↑ (Thromboserisiko)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Besonders starke und lang anhaltende Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+nandrolone-phenylpropionate: {same_as: nandrolone-decanoate}
+
+# --- Trenbolon -------------------------------------------------------------
+trenbolone-acetate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Trenbolon bindet mit sehr hoher Affinität an den Androgenrezeptor und wird nicht aromatisiert."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs, Nährstoffverwertung ↑]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch), HDL-Cholesterin ↓]
+    - name: Glukokortikoidrezeptor
+      mode: hemmt
+      info: "Soll die katabole (muskelabbauende) Wirkung von Cortisol abschwächen – vor allem tierexperimentell belegt."
+      effects: [Muskelabbau ↓]
+    - name: Progesteronrezeptor
+      mode: aktiviert
+      info: "Als 19-Nor-Steroid wirkt Trenbolon zusätzlich progestagen."
+      risks: [Libido ↓, Gynäkomastie, Prolaktin ↑]
+    - name: Zentrales Nervensystem
+      mode: moduliert
+      info: "Starke zentrale Androgenwirkung mit Einfluss auf Schlaf, Thermoregulation und Stimmung."
+      risks: [Schlafstörungen, Nachtschweiß, Reizbarkeit/Aggressivität]
+    - name: Erythropoese
+      mode: aktiviert
+      info: "Steigert die Bildung roter Blutkörperchen."
+      risks: [Hämatokrit ↑ (Thromboserisiko), Blutdruck ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Sehr starke Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+trenbolone-base: {same_as: trenbolone-acetate}
+trenbolone-enanthate: {same_as: trenbolone-acetate}
+trenbolone-hexahydrobenzylcarbonate: {same_as: trenbolone-acetate}
+
+# --- Trestolon (MENT) ------------------------------------------------------
+trestolone-acetate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Trestolon ist ein vielfach stärkerer AR-Agonist als Testosteron und wird nicht 5α-reduziert."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs]
+      risks: [Akne und fettige Haut, HDL-Cholesterin ↓]
+    - name: Aromatase → 7α-Methylöstradiol
+      mode: moduliert
+      info: "Wird zu einem stark wirksamen Östrogen umgewandelt."
+      effects: [Knochendichte ↑]
+      risks: [Wassereinlagerungen, Gynäkomastie]
+    - name: Progesteronrezeptor
+      mode: aktiviert
+      info: "Zusätzliche progestagene Wirkung als 19-Nor-Steroid."
+      risks: [Gynäkomastie, Libido ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "So stark suppressiv, dass Trestolon als männliches Verhütungsmittel untersucht wurde."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+trestolone-enanthate: {same_as: trestolone-acetate}
+
+# --- DHT-Derivate ----------------------------------------------------------
+drostanolone-propionate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Das 2α-methylierte DHT-Derivat aktiviert den Androgenrezeptor und wird nicht aromatisiert."
+      effects: [Muskelhärte ↑, Kraftzuwachs]
+      risks: [Haarausfall (genetisch), Akne und fettige Haut, HDL-Cholesterin ↓]
+    - name: Östrogenwirkung im Brustgewebe
+      mode: hemmt
+      info: "Wirkt im Brustgewebe androgen-antiöstrogen; früher in der Brustkrebstherapie eingesetzt."
+      effects: [Geringe Wassereinlagerung, Östrogen-Nebenwirkungen ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+drostanolone-enanthate: {same_as: drostanolone-propionate}
+
+methenolone-enanthate:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Methenolon ist ein mildes DHT-Derivat ohne Aromatisierung und ohne 17α-Alkylierung."
+      effects: [Muskelproteinsynthese ↑, Muskelerhalt in der Diät]
+      risks: [Haarausfall (genetisch), HDL-Cholesterin ↓]
+    - name: Erythropoese
+      mode: aktiviert
+      info: "Steigert moderat die Bildung roter Blutkörperchen."
+      effects: [Sauerstofftransport ↑]
+      risks: [Hämatokrit ↑ (Thromboserisiko)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Moderate Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+methenolone-acetate: {same_as: methenolone-enanthate}
+
+mesterolone:
+  pathways:
+    - name: SHBG-Bindung
+      mode: hemmt
+      info: "Bindet sehr stark an das Transportprotein SHBG und verdrängt Testosteron daraus."
+      effects: [Freies Testosteron ↑]
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Wirkt als DHT-Derivat androgen, aber nur schwach anabol im Muskel."
+      effects: [Libido und Antrieb ↑, Sexualfunktion ↑]
+      risks: [Haarausfall (genetisch), Akne und fettige Haut, Prostatawachstum]
+    - name: Aromatase (schwach)
+      mode: hemmt
+      info: "In-vitro-Hinweise auf eine leichte Hemmung der Östrogenbildung."
+      effects: [Östradiol ↓ (leicht)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "In üblichen Dosen nur geringe Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓]
+
+stanolone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "DHT ist das stärkste natürliche Androgen und wird nicht zu Östrogen umgewandelt."
+      effects: [Kraftzuwachs, Libido und Antrieb ↑, Sexualfunktion ↑]
+      risks: [Haarausfall (genetisch), Akne und fettige Haut, Prostatawachstum, HDL-Cholesterin ↓]
+    - name: 3α-HSD → 3α-Androstandiol
+      mode: moduliert
+      info: "Der Metabolit 3α-Androstandiol moduliert GABA-A-Rezeptoren im Gehirn."
+      effects: [Angstlösung (präklinisch)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+stanozolol:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Nicht aromatisierbares DHT-Derivat mit anaboler Wirkung im Muskel."
+      effects: [Muskelhärte ↑, Kraftzuwachs]
+      risks: [Haarausfall (genetisch), Akne und fettige Haut]
+    - name: SHBG-Synthese der Leber
+      mode: hemmt
+      info: "Senkt die SHBG-Produktion der Leber deutlich."
+      effects: [Freies Testosteron ↑]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Die 17α-Methylgruppe macht den Wirkstoff oral verfügbar, belastet aber Leber und Fettstoffwechsel."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung (Cholestase), HDL-Cholesterin ↓, LDL-Cholesterin ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+oxandrolone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Stark anabol bei nur milder androgener Wirkung; klinisch bei Auszehrung und Verbrennungen eingesetzt."
+      effects: [Muskelproteinsynthese ↑, Gewichtszunahme bei Auszehrung, Wundheilung ↑ (Verbrennungen)]
+      risks: [Haarausfall (genetisch)]
+    - name: SHBG-Synthese der Leber
+      mode: hemmt
+      info: "Senkt die SHBG-Produktion der Leber."
+      effects: [Freies Testosteron ↑]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Oral verfügbar durch 17α-Alkylierung, mit Wirkung auf Leber und Blutfette."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung, HDL-Cholesterin ↓, LDL-Cholesterin ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Geringe bis moderate Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓]
+
+oxymetholone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Stark anaboles DHT-Derivat; zugelassen zur Behandlung bestimmter Anämien."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs, Gewichtszunahme]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch)]
+    - name: Erythropoese (EPO ↑)
+      mode: aktiviert
+      info: "Steigert ausgeprägt die Bildung roter Blutkörperchen."
+      effects: [Hämoglobin ↑ (Anämie)]
+      risks: [Hämatokrit ↑ (Thromboserisiko)]
+    - name: Östrogenrezeptor (direkt, vermutet)
+      mode: aktiviert
+      info: "Wird nicht aromatisiert, verursacht aber östrogenartige Effekte – vermutlich durch direkte Rezeptorwirkung."
+      risks: [Wassereinlagerungen, Gynäkomastie, Blutdruck ↑]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Oral verfügbar, aber ausgeprägt leberbelastend."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung, HDL-Cholesterin ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+methandrostenolone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Aktiviert den Androgenrezeptor und fördert Proteinsynthese und Glykogenspeicherung."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs, Glykogenspeicherung ↑]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch)]
+    - name: Aromatase → 17α-Methylöstradiol
+      mode: moduliert
+      info: "Wird zu einem besonders potenten, langlebigen Östrogen umgewandelt."
+      risks: [Wassereinlagerungen, Gynäkomastie, Blutdruck ↑]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Oral verfügbar, aber leber- und lipidbelastend."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung, HDL-Cholesterin ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+turinabol:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Die 4-Chlor-Gruppe verhindert die Aromatisierung; anabole Wirkung bei geringer Androgenität."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs, Muskelqualität ↑]
+      risks: [Akne und fettige Haut]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Oral verfügbar, aber leber- und lipidbelastend."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung, HDL-Cholesterin ↓, LDL-Cholesterin ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+methasterone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Sehr stark anaboles, nicht aromatisierbares DHT-Derivat."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch)]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Ausgeprägt leberbelastend; Fälle schwerer cholestatischer Leberschäden sind dokumentiert."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung (Cholestase), HDL-Cholesterin ↓, LDL-Cholesterin ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Starke Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+methylstenbolone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Nicht aromatisierbares, stark anaboles DHT-Derivat."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch)]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Oral verfügbar, aber leber- und lipidbelastend."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung, HDL-Cholesterin ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Starke Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+methyl-1-testosterone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "17α-methyliertes DHB mit extrem hoher androgener und anaboler Potenz."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch), Reizbarkeit/Aggressivität]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Stark leberbelastend."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung, HDL-Cholesterin ↓, Blutdruck ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Starke Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+metribolone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Methyltrenbolon gehört zu den stärksten bekannten AR-Agonisten und dient im Labor als Referenzligand."
+      effects: [Muskelproteinsynthese ↑, Kraftzuwachs]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch), Reizbarkeit/Aggressivität]
+    - name: Progesteron- und Glukokortikoidrezeptor
+      mode: aktiviert
+      info: "Bindet zusätzlich mit hoher Affinität an weitere Steroidrezeptoren."
+      risks: [Libido ↓, Gynäkomastie]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Bereits in sehr kleinen Dosen extrem lebertoxisch."
+      risks: [Leberbelastung (Cholestase), HDL-Cholesterin ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Sehr starke Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+fluoxymesterone:
+  pathways:
+    - name: Androgenrezeptor (AR)
+      mode: aktiviert
+      info: "Stark androgenes, nicht aromatisierbares Steroid mit vergleichsweise geringer Muskelaufbauwirkung."
+      effects: [Kraftzuwachs, Antrieb ↑]
+      risks: [Reizbarkeit/Aggressivität, Akne und fettige Haut, Haarausfall (genetisch)]
+    - name: 11β-HSD2
+      mode: hemmt
+      info: "Hemmt die Inaktivierung von Cortisol – Cortisol wirkt dadurch verstärkt am Mineralokortikoidrezeptor."
+      risks: [Blutdruck ↑, Wassereinlagerungen]
+    - name: Leberstoffwechsel (17α-Alkylierung)
+      mode: moduliert
+      info: "Oral verfügbar, aber leber- und lipidbelastend."
+      effects: [Orale Verfügbarkeit]
+      risks: [Leberbelastung, HDL-Cholesterin ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH und damit die körpereigene Testosteronbildung."
+      risks: [Eigenproduktion ↓, Hodenatrophie, Fertilität ↓]
+
+# --- SARMs -----------------------------------------------------------------
+lgd-4033:
+  note: "Humandaten nur aus kleinen Phase-I/II-Studien; keine Zulassung."
+  pathways:
+    - name: Androgenrezeptor (gewebeselektiv)
+      mode: aktiviert
+      info: "Aktiviert den Androgenrezeptor bevorzugt in Muskel und Knochen, weniger in Prostata und Haut."
+      effects: [Muskelmasse ↑, Kraftzuwachs, Knochendichte ↑ (präklinisch)]
+      risks: [HDL-Cholesterin ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Senkt dosisabhängig LH, FSH, SHBG und Gesamt-Testosteron."
+      risks: [Eigenproduktion ↓]
+    - name: Leber
+      mode: moduliert
+      info: "Fallberichte zu medikamentenbedingten Leberschäden."
+      risks: [Leberwerte ↑ (Fallberichte)]
+
+mk-2866:
+  note: "In Phase-II-Studien untersucht; keine Zulassung."
+  pathways:
+    - name: Androgenrezeptor (gewebeselektiv)
+      mode: aktiviert
+      info: "Partieller, gewebeselektiver AR-Agonist mit Wirkung vor allem auf Muskel und Knochen."
+      effects: [Muskelmasse ↑, Muskelerhalt in der Diät, Insulinsensitivität ↑ (Studien)]
+      risks: [HDL-Cholesterin ↓]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "In höheren Dosen Senkung von LH, FSH und Testosteron."
+      risks: [Eigenproduktion ↓]
+    - name: Leber
+      mode: moduliert
+      info: "Vereinzelte Fallberichte zu Leberschäden."
+      risks: [Leberwerte ↑ (Fallberichte)]
+otr-ac: {same_as: mk-2866}
+
+rad-140:
+  note: "Humandaten fast nur aus einer Phase-I-Studie bei Brustkrebs; keine Zulassung."
+  pathways:
+    - name: Androgenrezeptor (gewebeselektiv)
+      mode: aktiviert
+      info: "Potenter AR-Agonist mit hoher Muskel- und geringer Prostataselektivität."
+      effects: [Muskelmasse ↑, Kraftzuwachs]
+      risks: [HDL-Cholesterin ↓, Haarausfall (genetisch)]
+    - name: AR in Brustkrebszellen
+      mode: aktiviert
+      info: "Bremst in ER-positiven Brustkrebszellen das Wachstum (präklinisch und Phase I)."
+      effects: [Tumorwachstum ↓ (Brustkrebs, präklinisch)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Deutliche Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓, Fertilität ↓]
+    - name: Leber
+      mode: moduliert
+      info: "Mehrere Fallberichte zu medikamentenbedingten Leberschäden."
+      risks: [Leberwerte ↑ (Fallberichte)]
+rad-150: {same_as: rad-140}
+
+s23:
+  note: "Nur präklinisch untersucht (u. a. als männliches Verhütungsmittel)."
+  pathways:
+    - name: Androgenrezeptor (gewebeselektiv)
+      mode: aktiviert
+      info: "Sehr hohe Bindungsaffinität am Androgenrezeptor in Muskel und Knochen."
+      effects: [Muskelmasse ↑, Knochendichte ↑ (präklinisch)]
+      risks: [HDL-Cholesterin ↓, Haarausfall (genetisch)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "So starke Unterdrückung von LH und FSH, dass S23 als Verhütungsmittel erforscht wurde."
+      risks: [Eigenproduktion ↓, Fertilität ↓, Hodenatrophie]
+
+andarine-s4:
+  note: "Nur präklinisch und in frühen Studien untersucht; keine Zulassung."
+  pathways:
+    - name: Androgenrezeptor (partiell)
+      mode: aktiviert
+      info: "Partieller AR-Agonist mit Wirkung auf Muskel und Knochen."
+      effects: [Muskelhärte ↑, Knochendichte ↑ (präklinisch)]
+      risks: [HDL-Cholesterin ↓]
+    - name: Netzhaut (Mechanismus unklar)
+      mode: moduliert
+      info: "S4 lagert sich vermutlich in der Netzhaut an und stört das Sehen bei Dunkelheit."
+      risks: [Sehstörungen (Gelbstich und Nachtsicht)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Dosisabhängige Unterdrückung von LH und FSH."
+      risks: [Eigenproduktion ↓]
+
+yk-11:
+  note: "Daten fast ausschließlich aus Zellkulturen."
+  pathways:
+    - name: Androgenrezeptor (partiell)
+      mode: aktiviert
+      info: "Steroidaler, partieller AR-Agonist."
+      effects: [Muskelproteinsynthese ↑]
+      risks: [Akne und fettige Haut, Haarausfall (genetisch)]
+    - name: Follistatin → Myostatin
+      mode: hemmt
+      info: "Steigert in Muskelzellen die Follistatin-Bildung, das Myostatin bindet und so eine Wachstumsbremse löst (in vitro)."
+      effects: [Myostatin ↓, Muskelwachstum ↑ (in vitro)]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt LH und FSH."
+      risks: [Eigenproduktion ↓, Fertilität ↓]
+    - name: Leber
+      mode: moduliert
+      info: "Fallberichte zu Leberschäden."
+      risks: [Leberwerte ↑ (Fallberichte)]
+
+# --- Östrogenachse: Aromatasehemmer & SERMs ---------------------------------
+anastrozole:
+  pathways:
+    - name: Aromatase (CYP19A1)
+      mode: hemmt
+      info: "Blockiert reversibel das Enzym, das Androgene in Östrogene umwandelt."
+      effects: [Östradiol ↓, Gynäkomastie-Vorbeugung, Brustkrebs-Therapie (ER-positiv)]
+      risks: [Gelenkschmerzen, Knochendichte ↓, HDL-Cholesterin ↓, Libido ↓ (bei zu wenig Östrogen)]
+    - name: HPG-Achse (weniger Östrogen-Feedback)
+      mode: aktiviert
+      info: "Weniger Östrogen bremst die Hypophyse weniger – beim Mann steigen LH, FSH und Testosteron."
+      effects: [LH und FSH ↑, Testosteron ↑ (Männer)]
+
+letrozole:
+  pathways:
+    - name: Aromatase (CYP19A1)
+      mode: hemmt
+      info: "Sehr potenter, reversibler Hemmer – senkt die Östrogenbildung um über 95 %."
+      effects: [Östradiol ↓, Gynäkomastie-Vorbeugung, Brustkrebs-Therapie (ER-positiv), Ovulationsinduktion]
+      risks: [Gelenkschmerzen, Knochendichte ↓, HDL-Cholesterin ↓, Libido ↓ (bei zu wenig Östrogen), Stimmungstief]
+    - name: HPG-Achse (weniger Östrogen-Feedback)
+      mode: aktiviert
+      info: "Weniger Östrogen-Rückkopplung steigert LH und FSH."
+      effects: [LH und FSH ↑, Testosteron ↑ (Männer)]
+
+exemestane:
+  pathways:
+    - name: Aromatase (irreversibel)
+      mode: hemmt
+      info: "Steroidaler Suizid-Inhibitor: bindet dauerhaft an das Enzym, das neu gebildet werden muss."
+      effects: [Östradiol ↓, Gynäkomastie-Vorbeugung, Brustkrebs-Therapie (ER-positiv)]
+      risks: [Gelenkschmerzen, Knochendichte ↓, Libido ↓ (bei zu wenig Östrogen)]
+    - name: Androgenrezeptor (Metabolit)
+      mode: aktiviert
+      info: "Der Metabolit 17-Hydroexemestan wirkt schwach androgen."
+      effects: [Leichte androgene Wirkung]
+    - name: HPG-Achse (weniger Östrogen-Feedback)
+      mode: aktiviert
+      info: "Weniger Östrogen-Rückkopplung steigert LH und FSH."
+      effects: [LH und FSH ↑, Testosteron ↑ (Männer)]
+
+clomiphene:
+  pathways:
+    - name: Östrogenrezeptor im Hypothalamus
+      mode: hemmt
+      info: "Blockiert die Östrogen-Rückmeldung im Hypothalamus – das Gehirn „sieht“ zu wenig Östrogen und steigert GnRH."
+      effects: [GnRH ↑, LH und FSH ↑, Testosteron ↑ (Männer), Ovulationsinduktion]
+    - name: Zuclomifen-Anteil (ER-agonistisch)
+      mode: aktiviert
+      info: "Das langlebige cis-Isomer wirkt teils östrogenartig und reichert sich an."
+      risks: [Stimmungsschwankungen, Sehstörungen, Libido ↓]
+    - name: Östrogenrezeptor im Auge
+      mode: moduliert
+      info: "Seltene, meist reversible Sehstörungen; bei Auftreten absetzen."
+      risks: [Sehstörungen]
+
+enclomiphene:
+  pathways:
+    - name: Östrogenrezeptor im Hypothalamus
+      mode: hemmt
+      info: "Das reine trans-Isomer blockiert die Östrogen-Rückmeldung ohne den östrogenartigen Zuclomifen-Anteil."
+      effects: [LH und FSH ↑, Testosteron ↑ (Männer), Spermatogenese erhalten]
+    - name: Aromatase (sekundär)
+      mode: moduliert
+      info: "Mehr Testosteron bedeutet auch mehr Substrat für die Östrogenbildung."
+      risks: [Östradiol ↑ (sekundär)]
+    - name: Östrogenrezeptor im Auge
+      mode: moduliert
+      info: "Sehstörungen sind seltener als bei Clomifen, aber möglich."
+      risks: [Sehstörungen (selten)]
+
+tamoxifen:
+  pathways:
+    - name: Östrogenrezeptor im Brustgewebe
+      mode: hemmt
+      info: "Blockiert Östrogenrezeptoren im Brustgewebe."
+      effects: [Gynäkomastie ↓, Brustkrebs-Therapie (ER-positiv)]
+    - name: Östrogenrezeptor im Hypothalamus
+      mode: hemmt
+      info: "Hebt die Östrogen-Rückkopplung auf und steigert LH und FSH."
+      effects: [LH und FSH ↑, Testosteron ↑ (Männer)]
+    - name: Östrogenrezeptor in Knochen, Leber und Gebärmutter
+      mode: aktiviert
+      info: "Wirkt in diesen Geweben partiell östrogenartig (SERM-Prinzip)."
+      effects: [Knochendichte erhalten, LDL-Cholesterin ↓]
+      risks: [Thromboserisiko ↑, Endometriumveränderungen, IGF-1 ↓]
+
+# --- Hormonachsen ----------------------------------------------------------
+estradiol-cypionate:
+  pathways:
+    - name: Östrogenrezeptoren (ERα/ERβ)
+      mode: aktiviert
+      info: "17β-Östradiol aktiviert Östrogenrezeptoren in Knochen, Gehirn, Gefäßen, Brust und Haut."
+      effects: [Knochendichte ↑, Wechseljahresbeschwerden ↓, Feminisierung (Hormontherapie)]
+      risks: [Wassereinlagerungen, Gynäkomastie]
+    - name: Leber (Proteinsynthese)
+      mode: aktiviert
+      info: "Steigert in der Leber SHBG und Gerinnungsfaktoren."
+      effects: [SHBG ↑]
+      risks: [Thromboserisiko ↑]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Östradiol bremst stark LH und FSH."
+      effects: [LH und FSH ↓ (gewollt bei Hormontherapie)]
+      risks: [Testosteron ↓ (Männer), Fertilität ↓]
+
+hcg:
+  pathways:
+    - name: LH-Rezeptor der Leydig-Zellen
+      mode: aktiviert
+      info: "hCG ahmt LH nach und regt die Hoden direkt zur Testosteronbildung an."
+      effects: [Testosteron ↑, Intratestikuläres Testosteron ↑, Hodenvolumen erhalten]
+      risks: [Leydig-Zell-Desensibilisierung (hohe Dosen)]
+    - name: Aromatase in den Hoden
+      mode: aktiviert
+      info: "Mit der Testosteronbildung steigt auch die Östrogenbildung in den Hoden."
+      risks: [Östradiol ↑, Gynäkomastie]
+    - name: LH-Rezeptor im Eierstock
+      mode: aktiviert
+      info: "Löst die finale Eizellreifung und den Eisprung aus."
+      effects: [Ovulationsauslösung]
+      risks: [Ovarielles Überstimulationssyndrom]
+    - name: HPG-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Der Testosteronanstieg drosselt die körpereigene LH-Ausschüttung."
+      risks: [Körpereigenes LH ↓]
+
+hmg:
+  pathways:
+    - name: FSH-Rezeptor (Sertoli- und Granulosazellen)
+      mode: aktiviert
+      info: "Stimuliert die Spermienbildung bzw. die Follikelreifung."
+      effects: [Spermatogenese ↑, Follikelreifung]
+      risks: [Ovarielles Überstimulationssyndrom, Mehrlingsschwangerschaft]
+    - name: LH-Rezeptor (Leydig- und Thekazellen)
+      mode: aktiviert
+      info: "Der LH-Anteil fördert die Bildung von Testosteron bzw. Androgen-Vorstufen."
+      effects: [Testosteron ↑]
+      risks: [Östradiol ↑]
+
+gonadorelin:
+  pathways:
+    - name: GnRH-Rezeptor der Hypophyse (pulsatil)
+      mode: aktiviert
+      info: "Kurzzeitige Gabe ahmt den natürlichen GnRH-Puls nach und setzt LH und FSH frei."
+      effects: [LH und FSH ↑, Testosteron ↑, Hodenvolumen erhalten]
+    - name: GnRH-Rezeptor (Dauerreiz)
+      mode: hemmt
+      info: "Bei dauerhafter Stimulation werden die Rezeptoren herunterreguliert."
+      risks: [LH und FSH ↓ (bei Dauergabe)]
+
+kisspeptin-10:
+  pathways:
+    - name: KISS1R (GPR54) an GnRH-Neuronen
+      mode: aktiviert
+      info: "Kisspeptin ist der oberste Taktgeber der Fortpflanzungsachse und löst die GnRH-Ausschüttung aus."
+      effects: [GnRH ↑, LH und FSH ↑, Testosteron ↑]
+    - name: Rezeptor-Desensibilisierung
+      mode: hemmt
+      info: "Bei Dauergabe lässt die Wirkung nach (Tachyphylaxie)."
+      risks: [Wirkverlust bei Dauergabe]
+
+triptorelin:
+  pathways:
+    - name: GnRH-Rezeptor (Flare)
+      mode: aktiviert
+      info: "Zu Beginn löst der Agonist einen kräftigen LH- und FSH-Anstieg aus."
+      effects: [LH und FSH ↑ (kurzfristig), Testosteron ↑ (kurzfristig)]
+    - name: GnRH-Rezeptor (Downregulation)
+      mode: hemmt
+      info: "Bei Dauergabe werden die Rezeptoren abgeschaltet – die Sexualhormone fallen auf Kastrationsniveau."
+      effects: [Prostatakrebs-Therapie, Endometriose-Therapie]
+      risks: [Testosteron ↓ (Kastrationsniveau), Hitzewallungen, Knochendichte ↓, Libido ↓]
+
+cabergoline:
+  pathways:
+    - name: D2-Rezeptor der Hypophyse
+      mode: aktiviert
+      info: "Dopamin-Agonist an den prolaktinbildenden Zellen."
+      effects: [Prolaktin ↓, Libido ↑ (bei Hyperprolaktinämie), Abstillen]
+    - name: D2-Rezeptor im Gehirn
+      mode: aktiviert
+      info: "Zentrale dopaminerge Wirkung."
+      risks: [Übelkeit, Schwindel, Impulskontrollstörungen]
+    - name: 5-HT2B-Rezeptor
+      mode: aktiviert
+      info: "In hohen Dauerdosen (Parkinson) Aktivierung an Herzklappen."
+      risks: [Herzklappenfibrose (hohe Dosen)]
+
+t3-liothyronine:
+  pathways:
+    - name: Schilddrüsenhormonrezeptoren (TRα/TRβ)
+      mode: aktiviert
+      info: "T3 ist die aktive Hormonform und steigert die Stoffwechselrate fast aller Zellen."
+      effects: [Grundumsatz ↑, Fettabbau ↑, Wärmeproduktion ↑]
+      risks: [Herzrasen/Rhythmusstörungen, Muskelabbau, Knochendichte ↓]
+    - name: HPT-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Senkt TSH und damit die eigene Schilddrüsenproduktion."
+      risks: [TSH ↓, Eigenproduktion ↓]
+
+t4-levothyroxine:
+  pathways:
+    - name: Deiodinasen (T4 → T3)
+      mode: aktiviert
+      info: "T4 ist ein Prohormon und wird im Gewebe bedarfsgerecht zu aktivem T3 umgewandelt."
+      effects: [Hypothyreose ausgeglichen]
+    - name: Schilddrüsenhormonrezeptoren (TRα/TRβ)
+      mode: aktiviert
+      info: "Das entstandene T3 reguliert Energiestoffwechsel, Herz und Wärmeproduktion."
+      effects: [Grundumsatz normalisiert, Antrieb ↑]
+      risks: [Herzrasen/Rhythmusstörungen (Überdosis), Knochendichte ↓ (Überdosis)]
+    - name: HPT-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Senkt TSH – Grundlage der Dosissteuerung."
+      effects: [TSH normalisiert]
+      risks: [TSH ↓ (Überdosis)]
+
+teriparatide:
+  pathways:
+    - name: PTH1-Rezeptor (intermittierend)
+      mode: aktiviert
+      info: "Tägliche Pulse aktivieren Osteoblasten (u. a. über Wnt und Sklerostin ↓) – anders als dauerhaft erhöhtes PTH."
+      effects: [Knochenneubildung ↑, Knochendichte ↑, Frakturrisiko ↓]
+      risks: [Osteosarkom (Ratte, hohe Dosen)]
+    - name: Calciumhaushalt (Niere, Darm)
+      mode: aktiviert
+      info: "Erhöht Calcium-Rückresorption und Vitamin-D-Aktivierung."
+      risks: [Hyperkalzämie, Schwindel (Orthostase)]
+
+prednisone:
+  pathways:
+    - name: Glukokortikoidrezeptor (Transrepression)
+      mode: hemmt
+      info: "Unterdrückt die Entzündungsschalter NF-κB und AP-1."
+      effects: [Entzündung ↓, Immunsuppression, Allergische Reaktionen ↓]
+      risks: [Infektanfälligkeit ↑]
+    - name: Glukokortikoidrezeptor (Transaktivierung)
+      mode: aktiviert
+      info: "Schaltet Stoffwechselgene an – Ursache vieler Langzeit-Nebenwirkungen."
+      risks: [Blutzucker ↑, Muskelabbau, Osteoporose, Gewichtszunahme]
+    - name: Mineralokortikoidrezeptor (gering)
+      mode: aktiviert
+      info: "Geringe aldosteronartige Wirkung."
+      risks: [Wassereinlagerungen, Blutdruck ↑]
+    - name: HPA-Achse (Rückkopplung)
+      mode: hemmt
+      info: "Unterdrückt ACTH und die eigene Cortisolproduktion."
+      risks: [Nebenniereninsuffizienz bei abruptem Absetzen]
+
+# --- Wachstumshormon-Achse -------------------------------------------------
+cjc-1295-without-dac:
+  pathways:
+    - name: GHRH-Rezeptor der Hypophyse
+      mode: aktiviert
+      info: "Das GHRH-Analogon verstärkt kurz und pulsatil die natürliche GH-Ausschüttung."
+      effects: [GH-Ausschüttung ↑]
+      risks: [Flush nach Injektion]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Das freigesetzte Wachstumshormon regt die Leber zur IGF-1-Bildung an."
+      effects: [IGF-1 ↑, Gewebereparatur ↑, Lipolyse ↑, Schlafqualität ↑]
+      risks: [Wassereinlagerungen, Insulinsensitivität ↓, Karpaltunnel-Symptome]
+sermorelin-acetate: {same_as: cjc-1295-without-dac}
+
+cjc-1295-with-dac:
+  pathways:
+    - name: GHRH-Rezeptor der Hypophyse (anhaltend)
+      mode: aktiviert
+      info: "Durch die Bindung an Albumin wirkt das Peptid über Tage und hebt den GH-Grundspiegel dauerhaft an."
+      effects: [GH-Ausschüttung ↑ (dauerhaft)]
+      risks: [Verlust der natürlichen Pulsatilität]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Anhaltend erhöhtes GH steigert IGF-1 deutlich und langanhaltend."
+      effects: [IGF-1 ↑, Gewebereparatur ↑, Lipolyse ↑]
+      risks: [Wassereinlagerungen, Insulinsensitivität ↓, Karpaltunnel-Symptome]
+
+tesamorelin:
+  pathways:
+    - name: GHRH-Rezeptor der Hypophyse
+      mode: aktiviert
+      info: "Stabilisiertes GHRH-Analogon, zugelassen gegen viszerales Fett bei HIV-Lipodystrophie."
+      effects: [GH-Ausschüttung ↑]
+    - name: GH → Lipolyse im viszeralen Fett
+      mode: aktiviert
+      info: "GH und IGF-1 bauen bevorzugt Bauch- und Leberfett ab."
+      effects: [IGF-1 ↑, Viszerales Fett ↓, Leberfett ↓]
+      risks: [Insulinsensitivität ↓, Gelenkschmerzen, Wassereinlagerungen]
+
+ipamorelin:
+  pathways:
+    - name: Ghrelin-Rezeptor (GHSR-1a)
+      mode: aktiviert
+      info: "Selektives Sekretagogum: setzt GH frei, ohne Cortisol oder Prolaktin nennenswert zu erhöhen."
+      effects: [GH-Ausschüttung ↑]
+      risks: [Hungergefühl (gering)]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Das freigesetzte GH steigert IGF-1."
+      effects: [IGF-1 ↑, Gewebereparatur ↑, Lipolyse ↑]
+      risks: [Wassereinlagerungen, Insulinsensitivität ↓]
+
+ghrp-2-acetate:
+  pathways:
+    - name: Ghrelin-Rezeptor (GHSR-1a)
+      mode: aktiviert
+      info: "Starkes GH-Sekretagogum mit moderater Hungerwirkung."
+      effects: [GH-Ausschüttung ↑, Appetit ↑]
+    - name: HPA-Achse und Prolaktin
+      mode: aktiviert
+      info: "Steigert zusätzlich ACTH/Cortisol und Prolaktin."
+      risks: [Cortisol ↑, Prolaktin ↑]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Das freigesetzte GH steigert IGF-1."
+      effects: [IGF-1 ↑, Gewebereparatur ↑]
+      risks: [Wassereinlagerungen, Insulinsensitivität ↓]
+
+ghrp-6-acetate:
+  pathways:
+    - name: Ghrelin-Rezeptor (GHSR-1a)
+      mode: aktiviert
+      info: "Setzt GH frei und wirkt besonders stark appetitanregend."
+      effects: [GH-Ausschüttung ↑, Appetit ↑ (stark), Magenentleerung ↑]
+    - name: HPA-Achse und Prolaktin
+      mode: aktiviert
+      info: "Steigert zusätzlich ACTH/Cortisol und Prolaktin."
+      risks: [Cortisol ↑, Prolaktin ↑]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Das freigesetzte GH steigert IGF-1."
+      effects: [IGF-1 ↑, Gewebereparatur ↑]
+      risks: [Wassereinlagerungen, Insulinsensitivität ↓]
+
+hexarelin:
+  pathways:
+    - name: Ghrelin-Rezeptor (GHSR-1a)
+      mode: aktiviert
+      info: "Eines der potentesten GHRPs; die Wirkung lässt bei Dauergabe nach."
+      effects: [GH-Ausschüttung ↑ (stark)]
+      risks: [Wirkverlust bei Dauergabe]
+    - name: CD36-Rezeptor (Herz)
+      mode: aktiviert
+      info: "Bindet zusätzlich an CD36 im Herzmuskel."
+      effects: [Kardioprotektion (präklinisch)]
+    - name: HPA-Achse und Prolaktin
+      mode: aktiviert
+      info: "Steigert Cortisol und Prolaktin."
+      risks: [Cortisol ↑, Prolaktin ↑]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Das freigesetzte GH steigert IGF-1."
+      effects: [IGF-1 ↑, Gewebereparatur ↑]
+      risks: [Wassereinlagerungen]
+
+mk-677:
+  pathways:
+    - name: Ghrelin-Rezeptor (GHSR-1a)
+      mode: aktiviert
+      info: "Oral wirksames Ghrelin-Mimetikum mit 24-Stunden-Wirkung."
+      effects: [GH-Ausschüttung ↑, Appetit ↑, Schlafqualität ↑]
+      risks: [Cortisol ↑ (leicht)]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Hebt IGF-1 anhaltend an."
+      effects: [IGF-1 ↑, Fettfreie Masse ↑]
+      risks: [Wassereinlagerungen, Insulinsensitivität ↓, Nüchternblutzucker ↑]
+
+hgh-191aa:
+  pathways:
+    - name: GH-Rezeptor (JAK2/STAT5)
+      mode: aktiviert
+      info: "Rekombinantes GH wirkt direkt auf Fett-, Muskel- und Knochenzellen."
+      effects: [Lipolyse ↑, Proteinsynthese ↑, Längenwachstum (Kinder)]
+    - name: GH → IGF-1 (Leber)
+      mode: aktiviert
+      info: "Ein Großteil der Wachstumswirkung läuft über das in der Leber gebildete IGF-1."
+      effects: [IGF-1 ↑, Gewebereparatur ↑, Fettfreie Masse ↑]
+      risks: [Wassereinlagerungen, Karpaltunnel-Symptome, Akromegalie (Langzeit/hochdosiert)]
+    - name: Glukosestoffwechsel
+      mode: hemmt
+      info: "GH wirkt insulinantagonistisch (diabetogen)."
+      risks: [Insulinsensitivität ↓, Blutzucker ↑]
+    - name: Somatostatin-Rückkopplung
+      mode: hemmt
+      info: "Exogenes GH bremst die eigene GH-Ausschüttung."
+      risks: [Eigene GH-Produktion ↓]
+
+hgh-fragment-176-191:
+  note: "Klinische Studien zur Gewichtsreduktion verliefen ohne überzeugenden Effekt."
+  pathways:
+    - name: Lipolyse in Fettzellen
+      mode: aktiviert
+      info: "Das C-terminale GH-Fragment soll die Fettspaltung anregen, ohne den GH-Rezeptor oder IGF-1 zu beeinflussen."
+      effects: [Fettabbau ↑ (präklinisch)]
+    - name: Lipogenese
+      mode: hemmt
+      info: "Bremst im Tiermodell die Neubildung von Fett."
+      effects: [Fettneubildung ↓ (präklinisch)]
+
+aod9604:
+  note: "Phase-IIb-Studien zur Gewichtsreduktion zeigten keinen relevanten Effekt."
+  pathways:
+    - name: Lipolyse in Fettzellen
+      mode: aktiviert
+      info: "Modifiziertes GH-Fragment, das im Tiermodell den Fettabbau anregt – ohne IGF-1-Anstieg."
+      effects: [Fettabbau ↑ (präklinisch)]
+    - name: Lipogenese
+      mode: hemmt
+      info: "Hemmt im Tiermodell die Fettneubildung."
+      effects: [Fettneubildung ↓ (präklinisch)]
+    - name: Knorpelstoffwechsel
+      mode: aktiviert
+      info: "Hinweise auf Knorpelregeneration im Tiermodell."
+      effects: [Knorpelreparatur (präklinisch)]
+
+igf-1-lr3:
+  pathways:
+    - name: IGF-1-Rezeptor (PI3K/Akt/mTOR)
+      mode: aktiviert
+      info: "Das Analogon bindet kaum an IGF-Bindeproteine und wirkt dadurch lange und stark."
+      effects: [Muskelproteinsynthese ↑, Satellitenzell-Proliferation (präklinisch), Glukoseaufnahme ↑]
+      risks: [Unterzuckerung]
+    - name: MAPK/ERK (Zellteilung)
+      mode: aktiviert
+      info: "Fördert generell Zellwachstum und -teilung."
+      effects: [Zellproliferation ↑]
+      risks: [Förderung bestehender Tumoren (theoretisch)]
+
+mgf:
+  note: "Daten überwiegend aus Zell- und Tierstudien."
+  pathways:
+    - name: E-Domäne (IGF-1Ec)
+      mode: aktiviert
+      info: "Die mechanisch induzierte IGF-1-Spleißvariante aktiviert ruhende Muskel-Satellitenzellen."
+      effects: [Satellitenzellen aktiviert, Muskelregeneration ↑ (präklinisch)]
+    - name: Neuronaler Zellschutz
+      mode: aktiviert
+      info: "Neuroprotektive Effekte in Tiermodellen."
+      effects: [Neuroprotektion (präklinisch)]
+peg-mgf: {same_as: mgf}
+
+# --- Inkretine & Appetit ---------------------------------------------------
+semaglutide:
+  pathways:
+    - name: GLP-1-Rezeptor im Pankreas
+      mode: aktiviert
+      info: "Steigert glukoseabhängig die Insulinausschüttung und bremst Glucagon."
+      effects: [Insulinsekretion ↑ (glukoseabhängig), Glucagon ↓, Blutzucker ↓]
+      risks: [Pankreatitis (selten)]
+    - name: GLP-1-Rezeptor in Hypothalamus und Hirnstamm
+      mode: aktiviert
+      info: "Verstärkt Sättigungssignale und dämpft das Belohnungssystem für Essen."
+      effects: [Appetit ↓, Gewicht ↓]
+      risks: [Übelkeit]
+    - name: GLP-1-Rezeptor im Magen-Darm-Trakt
+      mode: aktiviert
+      info: "Verlangsamt die Magenentleerung."
+      effects: [Magenentleerung verzögert, Sättigung ↑]
+      risks: [Übelkeit, Erbrechen, Verstopfung oder Durchfall, Gallensteine]
+    - name: Herz-Kreislauf-System
+      mode: moduliert
+      info: "In Studien (SELECT) weniger schwere kardiovaskuläre Ereignisse."
+      effects: [Kardiovaskuläres Risiko ↓]
+      risks: [Herzfrequenz ↑ (leicht)]
+liraglutide:
+  pathways:
+    - name: GLP-1-Rezeptor im Pankreas
+      mode: aktiviert
+      info: "Steigert glukoseabhängig die Insulinausschüttung und bremst Glucagon."
+      effects: [Insulinsekretion ↑ (glukoseabhängig), Glucagon ↓, Blutzucker ↓]
+      risks: [Pankreatitis (selten)]
+    - name: GLP-1-Rezeptor im Gehirn
+      mode: aktiviert
+      info: "Verstärkt Sättigungssignale."
+      effects: [Appetit ↓, Gewicht ↓]
+      risks: [Übelkeit]
+    - name: GLP-1-Rezeptor im Magen-Darm-Trakt
+      mode: aktiviert
+      info: "Verlangsamt die Magenentleerung."
+      effects: [Magenentleerung verzögert, Sättigung ↑]
+      risks: [Übelkeit, Erbrechen, Verstopfung oder Durchfall, Gallensteine]
+    - name: Herz-Kreislauf-System
+      mode: moduliert
+      info: "In der LEADER-Studie weniger kardiovaskuläre Ereignisse bei Typ-2-Diabetes."
+      effects: [Kardiovaskuläres Risiko ↓]
+      risks: [Herzfrequenz ↑ (leicht)]
+orforglipron:
+  pathways:
+    - name: GLP-1-Rezeptor (kleinmolekular)
+      mode: aktiviert
+      info: "Nicht-peptidischer Agonist, der als Tablette ohne Nüchtern-Regeln aufgenommen wird."
+      effects: [Insulinsekretion ↑ (glukoseabhängig), Blutzucker ↓, Appetit ↓, Gewicht ↓]
+    - name: GLP-1-Rezeptor im Magen-Darm-Trakt
+      mode: aktiviert
+      info: "Verlangsamt die Magenentleerung."
+      effects: [Sättigung ↑]
+      risks: [Übelkeit, Erbrechen, Verstopfung oder Durchfall]
+
+tirzepatide:
+  pathways:
+    - name: GLP-1-Rezeptor
+      mode: aktiviert
+      info: "Insulin ↑, Glucagon ↓, Sättigung ↑ und verzögerte Magenentleerung."
+      effects: [Insulinsekretion ↑ (glukoseabhängig), Blutzucker ↓, Appetit ↓, Gewicht ↓]
+      risks: [Übelkeit, Erbrechen, Verstopfung oder Durchfall]
+    - name: GIP-Rezeptor
+      mode: aktiviert
+      info: "Verstärkt die Insulinantwort und verbessert die Fettspeicherung im Fettgewebe."
+      effects: [Insulinsekretion ↑ (glukoseabhängig), Insulinsensitivität ↑, Gewicht ↓]
+    - name: Gallenblase und Pankreas
+      mode: moduliert
+      info: "Wie bei allen Inkretin-Agonisten seltene Komplikationen an Gallenblase und Pankreas."
+      risks: [Gallensteine, Pankreatitis (selten)]
+
+retatrutide:
+  note: "Phase-III-Studien laufen; noch nicht zugelassen."
+  pathways:
+    - name: GLP-1-Rezeptor
+      mode: aktiviert
+      info: "Sättigung ↑, Insulin ↑ und verzögerte Magenentleerung."
+      effects: [Appetit ↓, Blutzucker ↓, Gewicht ↓]
+      risks: [Übelkeit, Erbrechen]
+    - name: GIP-Rezeptor
+      mode: aktiviert
+      info: "Verstärkt die Insulinantwort."
+      effects: [Insulinsensitivität ↑, Blutzucker ↓]
+    - name: Glucagon-Rezeptor
+      mode: aktiviert
+      info: "Erhöht den Energieverbrauch und die Fettverbrennung in der Leber."
+      effects: [Energieverbrauch ↑, Leberfett ↓, Gewicht ↓]
+      risks: [Herzfrequenz ↑]
+
+mazdutide:
+  note: "In China zugelassen; international in Studien."
+  pathways:
+    - name: GLP-1-Rezeptor
+      mode: aktiviert
+      info: "Sättigung ↑, Insulin ↑ und verzögerte Magenentleerung."
+      effects: [Appetit ↓, Blutzucker ↓, Gewicht ↓]
+      risks: [Übelkeit, Erbrechen, Durchfall]
+    - name: Glucagon-Rezeptor
+      mode: aktiviert
+      info: "Steigert Energieverbrauch und Fettabbau in der Leber."
+      effects: [Energieverbrauch ↑, Leberfett ↓]
+      risks: [Herzfrequenz ↑]
+
+survodutide:
+  note: "In Phase-III-Studien (Adipositas, MASH)."
+  pathways:
+    - name: Glucagon-Rezeptor
+      mode: aktiviert
+      info: "Steigert Fettverbrennung in der Leber und den Energieverbrauch."
+      effects: [Leberfett ↓ (MASH), Energieverbrauch ↑]
+      risks: [Herzfrequenz ↑]
+    - name: GLP-1-Rezeptor
+      mode: aktiviert
+      info: "Sättigung ↑, Insulin ↑ und verzögerte Magenentleerung."
+      effects: [Appetit ↓, Blutzucker ↓, Gewicht ↓]
+      risks: [Übelkeit, Erbrechen, Durchfall]
+
+cagrilintide:
+  note: "In Studien meist mit Semaglutid kombiniert (CagriSema)."
+  pathways:
+    - name: Amylin-Rezeptoren (AMY1–3)
+      mode: aktiviert
+      info: "Amylin-Analogon, das im Hirnstamm Sättigungssignale verstärkt."
+      effects: [Sättigung ↑, Appetit ↓, Gewicht ↓]
+      risks: [Übelkeit]
+    - name: Calcitonin-Rezeptor
+      mode: aktiviert
+      info: "Nicht-selektive Mitaktivierung des Calcitonin-Rezeptors."
+      effects: [Magenentleerung verzögert, Glucagon ↓ (nach dem Essen)]
+      risks: [Erbrechen, Verstopfung]
+
+eloralintide:
+  note: "In klinischer Entwicklung (Phase II/III)."
+  pathways:
+    - name: Amylin-Rezeptor (selektiv)
+      mode: aktiviert
+      info: "Selektiver Amylin-Agonist ohne nennenswerte Calcitonin-Rezeptor-Wirkung."
+      effects: [Sättigung ↑, Appetit ↓, Gewicht ↓]
+      risks: [Übelkeit, Erbrechen]
+    - name: Magen-Darm-Motilität
+      mode: hemmt
+      info: "Verlangsamt die Magenentleerung."
+      effects: [Magenentleerung verzögert]
+      risks: [Verstopfung]
+
+tesofensine:
+  note: "Zulassung nur in Mexiko; in der EU nicht zugelassen."
+  pathways:
+    - name: Noradrenalin-Transporter (NET)
+      mode: hemmt
+      info: "Mehr Noradrenalin im synaptischen Spalt aktiviert Sympathikus und Sättigungszentren."
+      effects: [Appetit ↓, Energieverbrauch ↑]
+      risks: [Herzfrequenz ↑, Blutdruck ↑, Mundtrockenheit, Schlafstörungen]
+    - name: Dopamin-Transporter (DAT)
+      mode: hemmt
+      info: "Mehr Dopamin dämpft das Belohnungsverlangen nach Essen."
+      effects: [Appetit ↓, Belohnungsessen ↓]
+      risks: [Stimmungsveränderungen]
+    - name: Serotonin-Transporter (SERT)
+      mode: hemmt
+      info: "Mehr Serotonin verstärkt das Sättigungsgefühl."
+      effects: [Sättigung ↑]
+      risks: [Übelkeit]
+
+orlistat:
+  pathways:
+    - name: Magen- und Pankreaslipase
+      mode: hemmt
+      info: "Blockiert im Darm die fettspaltenden Enzyme – rund 30 % des Nahrungsfetts werden unverdaut ausgeschieden."
+      effects: [Fettaufnahme ↓, Gewicht ↓, LDL-Cholesterin ↓]
+      risks: [Fettstühle und Stuhldrang, Blähungen]
+    - name: Aufnahme fettlöslicher Vitamine
+      mode: hemmt
+      info: "Mit dem Fett gehen auch fettlösliche Vitamine verloren."
+      risks: [Vitamin A/D/E/K ↓]
+
+adipotide:
+  note: "Nur in Tier- und Primatenstudien untersucht; Entwicklung wegen Nierentoxizität gestoppt."
+  pathways:
+    - name: Prohibitin am Fettgewebs-Endothel
+      mode: aktiviert
+      info: "Das Peptid bindet gezielt an Gefäßzellen im weißen Fettgewebe."
+      effects: [Durchblutung des Fettgewebes ↓]
+    - name: Mitochondriale Apoptose (KLAKLAK-Motiv)
+      mode: aktiviert
+      info: "Zerstört die Mitochondrien der Zielzellen und löst deren Zelltod aus."
+      effects: [Fettmasse ↓ (Primaten)]
+      risks: [Nierenschädigung, Dehydrierung]
+
+# --- Mitochondrien & Energiestoffwechsel -----------------------------------
+5-amino-1mq:
+  note: "Daten aus Zell- und Tierstudien."
+  pathways:
+    - name: NNMT (Nicotinamid-N-Methyltransferase)
+      mode: hemmt
+      info: "Weniger Nicotinamid wird methyliert und abgebaut – mehr bleibt für die NAD+-Synthese."
+      effects: [NAD+ ↑, SAM-Spiegel stabilisiert]
+    - name: NAD+ → Sirtuine (SIRT1)
+      mode: aktiviert
+      info: "Mehr NAD+ aktiviert Sirtuine und den Energiestoffwechsel der Fettzellen."
+      effects: [Energieverbrauch ↑, Fettzellgröße ↓ (präklinisch)]
+
+aicar:
+  note: "Kein Arzneimittel; Ausdauereffekte nur im Tiermodell."
+  pathways:
+    - name: AMPK
+      mode: aktiviert
+      info: "Wird zu ZMP umgewandelt, das AMP nachahmt und den Energiesensor AMPK einschaltet."
+      effects: [Glukoseaufnahme ↑, Fettsäureoxidation ↑, Ausdauer ↑ (präklinisch)]
+    - name: PGC-1α
+      mode: aktiviert
+      info: "AMPK fördert die Bildung neuer Mitochondrien."
+      effects: [Mitochondrien-Biogenese ↑]
+    - name: mTOR
+      mode: hemmt
+      info: "AMPK bremst den Wachstumsschalter mTOR."
+      risks: [Muskelproteinsynthese ↓]
+    - name: Purinstoffwechsel
+      mode: moduliert
+      info: "Als Adenosin-Analogon greift AICAR in den Purinstoffwechsel ein."
+      risks: [Harnsäure ↑]
+
+bam15:
+  note: "Nur präklinisch untersucht."
+  pathways:
+    - name: Mitochondriale Entkopplung
+      mode: aktiviert
+      info: "Lässt Protonen an der ATP-Synthase vorbei zurückfließen – Energie wird ohne ATP-Bildung verbraucht, ohne die Zellmembran zu depolarisieren."
+      effects: [Energieverbrauch ↑, Fettmasse ↓ (präklinisch), Insulinsensitivität ↑ (präklinisch)]
+      risks: [Langzeitsicherheit unbekannt]
+
+dnp:
+  note: "Nicht für den Menschen zugelassen; zahlreiche Todesfälle dokumentiert."
+  pathways:
+    - name: Mitochondriale Entkopplung
+      mode: aktiviert
+      info: "Transportiert Protonen unkontrolliert durch Membranen – Energie geht als Wärme verloren."
+      effects: [Energieverbrauch ↑, Fettabbau ↑]
+      risks: [Hyperthermie (lebensgefährlich), Herzrasen/Rhythmusstörungen, Tod bei Überdosierung]
+    - name: ATP-Synthese
+      mode: hemmt
+      info: "Weniger ATP pro Sauerstoff – die Zellen geraten in Energienot."
+      risks: [Erschöpfung und Muskelschwäche, Katarakt]
+
+gw-501516:
+  note: "Entwicklung wegen Krebsbefunden im Tierversuch gestoppt; im Sport verboten."
+  pathways:
+    - name: PPAR-δ
+      mode: aktiviert
+      info: "Schaltet im Muskel Gene der Fettsäureverbrennung an."
+      effects: [Fettsäureoxidation ↑, Ausdauer ↑, HDL-Cholesterin ↑, Triglyceride ↓]
+      risks: [Krebsrisiko (Tierstudien)]
+    - name: AMPK (sekundär)
+      mode: aktiviert
+      info: "Verstärkt die Glukoseaufnahme und die Energieumstellung im Muskel."
+      effects: [Glukoseaufnahme ↑]
+gw-0742: {same_as: gw-501516}
+
+slu-pp-332:
+  note: "Nur in Zell- und Mausstudien untersucht."
+  pathways:
+    - name: Estrogen-Related Receptors (ERRα/β/γ)
+      mode: aktiviert
+      info: "Aktiviert ein „Trainingsprogramm“ im Muskel, ohne an Östrogenrezeptoren zu binden."
+      effects: [Fettsäureoxidation ↑, Ausdauer ↑ (Maus), Typ-I-Muskelfasern ↑]
+    - name: PGC-1α
+      mode: aktiviert
+      info: "Fördert die Neubildung von Mitochondrien."
+      effects: [Mitochondrien-Biogenese ↑]
+slu-pp-915: {same_as: slu-pp-332}
+
+sr9009:
+  note: "Sehr geringe orale Bioverfügbarkeit; Wirkungen teils Rev-Erb-unabhängig; nur präklinisch."
+  pathways:
+    - name: Rev-ErbA/β
+      mode: aktiviert
+      info: "Verstärkt einen Kernrezeptor der inneren Uhr."
+      effects: [Zirkadiane Genexpression moduliert, Fettsäureoxidation ↑ (Maus)]
+      risks: [Schlaf-Wach-Rhythmus verändert]
+    - name: BMAL1/CLOCK
+      mode: hemmt
+      info: "Rev-Erb unterdrückt die zentralen Uhr-Gene."
+      effects: [Lipogenese ↓ (Maus), Mitochondrien ↑ (Maus)]
+
+mots-c:
+  note: "Überwiegend präklinische Daten."
+  pathways:
+    - name: Folatzyklus
+      mode: hemmt
+      info: "Hemmung des Folatzyklus lässt AICAR ansteigen."
+      effects: [AICAR ↑ (endogen)]
+    - name: AMPK
+      mode: aktiviert
+      info: "Das angestaute AICAR schaltet den Energiesensor AMPK ein."
+      effects: [Glukoseaufnahme ↑, Insulinsensitivität ↑ (präklinisch), Fettsäureoxidation ↑]
+    - name: Zellkern-Stressantwort (NRF2)
+      mode: aktiviert
+      info: "Unter Stress wandert MOTS-c in den Zellkern und aktiviert Schutzgene."
+      effects: [Stressresistenz ↑]
+
+l-carnitine:
+  pathways:
+    - name: CPT1-Fettsäuretransport
+      mode: aktiviert
+      info: "Carnitin schleust langkettige Fettsäuren in die Mitochondrien."
+      effects: [Fettsäureoxidation ↑, Carnitinmangel ausgeglichen]
+    - name: Acetyl-CoA-Puffer
+      mode: moduliert
+      info: "Bindet überschüssiges Acetyl-CoA als Acetylcarnitin."
+      effects: [Muskelerholung ↑ (begrenzte Evidenz)]
+    - name: Darmbakterien → TMAO
+      mode: aktiviert
+      info: "Darmbakterien bauen Carnitin zu Trimethylamin um, das in der Leber zu TMAO wird."
+      risks: [TMAO ↑ (kardiovaskulär diskutiert), Fischartiger Körpergeruch]
+
+nad-plus:
+  pathways:
+    - name: Atmungskette (Elektronenträger)
+      mode: aktiviert
+      info: "NAD+ nimmt Elektronen aus dem Stoffwechsel auf und liefert sie an die Atmungskette."
+      effects: [ATP-Produktion ↑]
+    - name: Sirtuine
+      mode: aktiviert
+      info: "NAD+-abhängige Enzyme, die Stoffwechsel und Stressantwort regulieren."
+      effects: [Stoffwechselregulation, Stressresistenz ↑]
+    - name: PARP-Enzyme
+      mode: aktiviert
+      info: "Verbrauchen NAD+ für die DNA-Reparatur."
+      effects: [DNA-Reparatur ↑]
+    - name: Infusion (Applikation)
+      mode: moduliert
+      info: "Zu schnelle Infusion verursacht typische Beschwerden."
+      risks: [Flush und Druckgefühl, Übelkeit]
+
+methylene-blue:
+  pathways:
+    - name: Atmungskette (Elektronen-Shunt)
+      mode: aktiviert
+      info: "Überbrückt Komplex I/III und übergibt Elektronen direkt an Cytochrom c."
+      effects: [ATP-Produktion ↑, Mitochondriale Funktion ↑ (präklinisch)]
+    - name: Methämoglobin-Reduktion
+      mode: aktiviert
+      info: "Reduziert Methämoglobin zurück zu funktionsfähigem Hämoglobin."
+      effects: [Methämoglobinämie-Therapie]
+      risks: [Hämolyse bei G6PD-Mangel]
+    - name: MAO-A
+      mode: hemmt
+      info: "Potenter MAO-A-Hemmer – gefährlich mit serotonergen Medikamenten."
+      risks: [Serotonin-Syndrom (mit SSRI)]
+    - name: NO/Guanylatzyklase
+      mode: hemmt
+      info: "Hemmt die NO-vermittelte Gefäßerweiterung."
+      effects: [Blutdruck ↑ (vasoplegischer Schock)]
+      risks: [Blaugrüner Urin]
+
+ss-31:
+  pathways:
+    - name: Cardiolipin der inneren Mitochondrienmembran
+      mode: aktiviert
+      info: "Elamipretid bindet Cardiolipin und stabilisiert die Atmungskettenkomplexe."
+      effects: [Atmungskette effizienter, ATP-Produktion ↑]
+    - name: Mitochondriale ROS
+      mode: hemmt
+      info: "Weniger Elektronenlecks bedeuten weniger reaktive Sauerstoffspezies."
+      effects: [Oxidativer Stress ↓, Zellschutz (Herz, Niere, Muskel)]
+      risks: [Reaktionen an der Einstichstelle]
+
+humanin:
+  note: "Überwiegend präklinische Daten."
+  pathways:
+    - name: Rezeptorkomplex (CNTFR/WSX-1/gp130 → STAT3)
+      mode: aktiviert
+      info: "Aktiviert Überlebenssignale in Nervenzellen."
+      effects: [Neuroprotektion, Zellüberleben ↑]
+    - name: Bax (Apoptose)
+      mode: hemmt
+      info: "Bindet das Apoptose-Protein Bax und verhindert dessen Wanderung zu den Mitochondrien."
+      effects: [Apoptose ↓]
+    - name: IGFBP-3 / Insulin-Signal
+      mode: moduliert
+      info: "Verbessert im Tiermodell die Insulinwirkung."
+      effects: [Insulinsensitivität ↑ (präklinisch)]
+
+glutathione:
+  pathways:
+    - name: Glutathion-Peroxidase (Redox)
+      mode: aktiviert
+      info: "Neutralisiert Peroxide und freie Radikale."
+      effects: [Oxidativer Stress ↓]
+    - name: Glutathion-S-Transferasen (Phase-II-Entgiftung)
+      mode: aktiviert
+      info: "Koppelt Giftstoffe und Medikamentenreste an Glutathion zur Ausscheidung."
+      effects: [Entgiftung ↑]
+    - name: Tyrosinase / Melaninbildung
+      mode: hemmt
+      info: "Verschiebt die Pigmentbildung zum helleren Phäomelanin."
+      effects: [Hautaufhellung (begrenzte Evidenz)]
+    - name: Aufnahme und Applikation
+      mode: moduliert
+      info: "Oral nur gering verfügbar; inhalativ kann es die Atemwege reizen."
+      risks: [Geringe orale Bioverfügbarkeit, Bronchospasmus (inhalativ)]
+
+foxo4-dri:
+  note: "Nur in Zell- und Mausstudien untersucht."
+  pathways:
+    - name: FOXO4–p53-Interaktion
+      mode: hemmt
+      info: "Das Peptid verdrängt p53 von FOXO4 in seneszenten Zellen."
+      effects: [p53 freigesetzt]
+    - name: p53-vermittelte Apoptose
+      mode: aktiviert
+      info: "Freies p53 löst gezielt den Zelltod gealterter (seneszenter) Zellen aus."
+      effects: [Seneszente Zellen ↓ (Maus), Organfunktion ↑ (Maus)]
+      risks: [Langzeitsicherheit unbekannt]
+
+epitalon:
+  note: "Evidenz überwiegend aus russischen Zell-, Tier- und Kleinstudien."
+  pathways:
+    - name: Telomerase (hTERT)
+      mode: aktiviert
+      info: "Soll die Telomerase-Expression steigern und Telomere verlängern (in vitro)."
+      effects: [Telomerlänge ↑ (in vitro)]
+    - name: Zirbeldrüse / Melatonin
+      mode: aktiviert
+      info: "Normalisiert im Tiermodell die Melatoninrhythmik."
+      effects: [Melatonin ↑, Schlafrhythmus normalisiert]
+    - name: Antioxidative Abwehr
+      mode: aktiviert
+      info: "Steigert antioxidative Enzyme."
+      effects: [Oxidativer Stress ↓]
+n-acetyl-epitalon-amidate: {same_as: epitalon}
+
+# --- Sexualfunktion & Gefäße -----------------------------------------------
+sildenafil:
+  pathways:
+    - name: PDE-5 (cGMP-Abbau)
+      mode: hemmt
+      info: "Hemmt den Abbau von cGMP in glatter Gefäßmuskulatur – das NO-Signal wirkt länger, die Gefäße erweitern sich."
+      effects: [Erektionsfähigkeit ↑, Durchblutung ↑, Lungengefäße erweitert (PAH)]
+      risks: [Kopfschmerzen, Flush, Verstopfte Nase, Blutdruck ↓ (gefährlich mit Nitraten)]
+    - name: PDE-6 (Netzhaut)
+      mode: hemmt
+      info: "Geringe Mithemmung des Enzyms in den Photorezeptoren."
+      risks: [Blau-Sehen (vorübergehend)]
+
+tadalafil:
+  pathways:
+    - name: PDE-5 (cGMP-Abbau)
+      mode: hemmt
+      info: "Lang wirksame Hemmung (~17,5 h Halbwertszeit) verstärkt das NO/cGMP-Signal."
+      effects: [Erektionsfähigkeit ↑, Durchblutung ↑, Prostatabeschwerden (BPH) ↓, Lungengefäße erweitert (PAH)]
+      risks: [Kopfschmerzen, Flush, Verstopfte Nase, Blutdruck ↓ (gefährlich mit Nitraten)]
+    - name: PDE-11 (Skelettmuskel)
+      mode: hemmt
+      info: "Geringe Mithemmung im Muskel."
+      risks: [Rücken- und Muskelschmerzen]
+
+vardenafil:
+  pathways:
+    - name: PDE-5 (cGMP-Abbau)
+      mode: hemmt
+      info: "Sehr potente Hemmung des cGMP-Abbaus in den Schwellkörpern."
+      effects: [Erektionsfähigkeit ↑, Durchblutung ↑]
+      risks: [Kopfschmerzen, Flush, Verstopfte Nase, Blutdruck ↓ (gefährlich mit Nitraten)]
+    - name: PDE-6 (Netzhaut)
+      mode: hemmt
+      info: "Geringe Mithemmung in den Photorezeptoren."
+      risks: [Sehstörungen (vorübergehend)]
+    - name: Kardiale Ionenkanäle
+      mode: moduliert
+      info: "Leichte Verlängerung der QT-Zeit."
+      risks: [QT-Verlängerung (gering)]
+
+alprostadil:
+  pathways:
+    - name: EP-Rezeptoren (cAMP ↑)
+      mode: aktiviert
+      info: "Prostaglandin E1 entspannt direkt die glatte Muskulatur der Gefäße und Schwellkörper."
+      effects: [Erektion (lokal), Durchblutung ↑, Ductus arteriosus offen gehalten (Neugeborene)]
+      risks: [Penisschmerz, Priapismus, Fibrose an der Injektionsstelle]
+    - name: Thrombozyten
+      mode: hemmt
+      info: "Hemmt die Verklumpung der Blutplättchen."
+      effects: [Thrombozytenaggregation ↓]
+
+dapoxetine:
+  pathways:
+    - name: Serotonin-Transporter (SERT)
+      mode: hemmt
+      info: "Mehr Serotonin im synaptischen Spalt verzögert den spinalen Ejakulationsreflex."
+      effects: [Ejakulation verzögert, Kontrollgefühl ↑]
+      risks: [Übelkeit, Schwindel, Kopfschmerzen, Ohnmacht (selten)]
+
+flibanserin:
+  pathways:
+    - name: 5-HT1A-Rezeptor
+      mode: aktiviert
+      info: "Agonismus dämpft die serotonerge Hemmung im präfrontalen Kortex."
+      effects: [Serotonin-Hemmung ↓]
+      risks: [Müdigkeit, Schwindel]
+    - name: 5-HT2A-Rezeptor
+      mode: hemmt
+      info: "Antagonismus verstärkt diesen Effekt."
+      effects: [Serotonin-Hemmung ↓]
+    - name: Dopamin und Noradrenalin (präfrontal)
+      mode: aktiviert
+      info: "Netto steigen die erregenden Botenstoffe für sexuelles Verlangen."
+      effects: [Sexuelles Verlangen ↑]
+      risks: [Blutdruckabfall mit Alkohol, Übelkeit]
+
+pt-141:
+  pathways:
+    - name: MC4R im Hypothalamus
+      mode: aktiviert
+      info: "Bremelanotid aktiviert zentrale Melanocortin-Rezeptoren, die sexuelle Erregung steuern."
+      effects: [Sexuelle Erregung ↑, Libido ↑]
+      risks: [Übelkeit, Flush, Blutdruck ↑ (vorübergehend)]
+    - name: MC1R (Melanozyten)
+      mode: aktiviert
+      info: "Nebenwirkung an pigmentbildenden Zellen."
+      risks: [Hyperpigmentierung (fokal)]
+
+mt-2:
+  pathways:
+    - name: MC1R (Melanozyten)
+      mode: aktiviert
+      info: "Regt die Bildung von dunklem Eumelanin an."
+      effects: [Hautbräunung]
+      risks: [Neue oder dunklere Muttermale, Fleckige Pigmentierung]
+    - name: MC4R im Hypothalamus
+      mode: aktiviert
+      info: "Zentrale Melanocortin-Wirkung auf Sexualität und Appetit."
+      effects: [Libido ↑, Spontanerektionen, Appetit ↓]
+      risks: [Übelkeit, Flush, Gähnen und Müdigkeit]
+
+mt-1:
+  pathways:
+    - name: MC1R (Melanozyten)
+      mode: aktiviert
+      info: "Afamelanotid aktiviert selektiv die Eumelaninbildung; zugelassen bei erythropoetischer Protoporphyrie."
+      effects: [Hautbräunung, UV-Toleranz ↑ (EPP)]
+      risks: [Neue oder dunklere Muttermale, Übelkeit]
+
+oxytocin-acetate:
+  pathways:
+    - name: Oxytocin-Rezeptor (zentral)
+      mode: aktiviert
+      info: "Wirkt im limbischen System auf Bindung und soziales Verhalten."
+      effects: [Soziale Bindung ↑, Vertrauen ↑]
+    - name: Oxytocin-Rezeptor (Uterus, Brust)
+      mode: aktiviert
+      info: "Löst Kontraktionen der Gebärmutter und den Milchspendereflex aus."
+      effects: [Uteruskontraktion, Milchejektion]
+      risks: [Wehen in der Schwangerschaft]
+    - name: HPA-Achse
+      mode: hemmt
+      info: "Dämpft die Stressachse."
+      effects: [Cortisol ↓, Angst ↓]
+    - name: Vasopressin-Rezeptoren (Kreuzreaktion)
+      mode: aktiviert
+      info: "Bei hohen Dosen antidiuretische Wirkung."
+      risks: [Wasserretention/Hyponatriämie (hohe Dosen)]
+
+minoxidil:
+  pathways:
+    - name: SULT1A1 → Minoxidilsulfat
+      mode: aktiviert
+      info: "Im Haarfollikel wird Minoxidil durch Sulfotransferase aktiviert – deren Aktivität bestimmt das Ansprechen."
+      effects: [Aktiver Metabolit im Follikel]
+    - name: KATP-Kaliumkanäle
+      mode: aktiviert
+      info: "Öffnet Kaliumkanäle in Gefäßmuskelzellen."
+      effects: [Gefäßerweiterung, Blutdruck ↓ (oral)]
+      risks: [Herzrasen (Reflextachykardie), Wassereinlagerungen]
+    - name: Haarfollikel (Anagen, VEGF ↑)
+      mode: aktiviert
+      info: "Verlängert die Wachstumsphase und vergrößert miniaturisierte Follikel."
+      effects: [Haarwachstum ↑, Haardichte ↑]
+      risks: [Initialer Haarausfall (Shedding), Hypertrichose]
+
+# --- Haarausfall / Androgene in der Haut -----------------------------------
+finasteride:
+  pathways:
+    - name: 5α-Reduktase Typ II
+      mode: hemmt
+      info: "Senkt die Umwandlung von Testosteron zu DHT um etwa 70 %."
+      effects: [DHT ↓, Haarausfall gestoppt, Prostatavolumen ↓, Testosteron ↑ (leicht)]
+      risks: [Libido ↓, Erektionsstörung]
+    - name: Neurosteroid-Synthese
+      mode: hemmt
+      info: "Hemmt auch die Bildung neuroaktiver Steroide wie Allopregnanolon."
+      risks: [Stimmungstief (selten)]
+
+dutasteride:
+  pathways:
+    - name: 5α-Reduktase Typ I und II
+      mode: hemmt
+      info: "Senkt das Serum-DHT um über 90 % – stärker als Finasterid."
+      effects: [DHT ↓, Haarausfall gestoppt, Prostatavolumen ↓, Testosteron ↑ (leicht)]
+      risks: [Libido ↓, Erektionsstörung, Ejakulationsstörungen]
+    - name: Neurosteroid-Synthese
+      mode: hemmt
+      info: "Hemmt auch die Bildung neuroaktiver Steroide."
+      risks: [Stimmungstief (selten)]
+
+ru58841:
+  note: "Keine Zulassung; Humandaten sehr begrenzt."
+  pathways:
+    - name: Androgenrezeptor im Haarfollikel
+      mode: hemmt
+      info: "Blockiert topisch den Androgenrezeptor, sodass DHT im Follikel nicht wirken kann."
+      effects: [Lokale DHT-Wirkung ↓, Haarausfall gebremst]
+      risks: [Kopfhautreizung]
+    - name: Systemische Aufnahme
+      mode: moduliert
+      info: "Ein Teil gelangt in den Kreislauf und kann systemisch antiandrogen wirken."
+      risks: [Libido ↓ (möglich)]
+
+ptd-dbm:
+  note: "Nur in Zell- und Mausstudien untersucht."
+  pathways:
+    - name: CXXC5–Dishevelled-Interaktion
+      mode: hemmt
+      info: "Löst die Bremse CXXC5 vom Wnt-Signalprotein Dishevelled."
+      effects: [Wnt-Bremse gelöst]
+    - name: Wnt/β-Catenin
+      mode: aktiviert
+      info: "Reaktiviert den Signalweg, der Haarfollikel-Neubildung steuert."
+      effects: [Haarfollikel-Neubildung (Maus), Wundheilung ↑ (Maus)]
+
+ahk-cu:
+  note: "Daten überwiegend aus Zellstudien."
+  pathways:
+    - name: Dermale Papillenzellen (VEGF ↑)
+      mode: aktiviert
+      info: "Fördert Proliferation der Papillenzellen und Gefäßneubildung um den Follikel."
+      effects: [Haarfollikelgröße ↑ (in vitro), Haarwachstum ↑]
+    - name: Apoptose der Papillenzellen
+      mode: hemmt
+      info: "Schützt Follikelzellen vor programmiertem Zelltod."
+      effects: [Anagenphase verlängert]
+    - name: Kollagensynthese
+      mode: aktiviert
+      info: "Kupferpeptide fördern die Matrixbildung der Haut."
+      effects: [Kollagen ↑]
+
+ghk-cu:
+  pathways:
+    - name: Kupferabhängige Enzyme (Lysyloxidase)
+      mode: aktiviert
+      info: "Liefert Kupfer für die Quervernetzung von Kollagen und Elastin."
+      effects: [Kollagen ↑, Elastin ↑, Wundheilung ↑]
+    - name: Genexpression (TGF-β, antioxidative Gene)
+      mode: moduliert
+      info: "Verschiebt die Expression vieler Gene in Richtung Reparatur."
+      effects: [Entzündung ↓, Oxidativer Stress ↓]
+    - name: Matrix-Metalloproteinasen
+      mode: moduliert
+      info: "Reguliert den Abbau geschädigter Matrix."
+      effects: [Hautumbau und Verjüngung]
+    - name: Haarfollikel
+      mode: aktiviert
+      info: "Hinweise auf größere Follikel (begrenzte Evidenz)."
+      effects: [Haarwachstum ↑ (begrenzt)]
+      risks: [Hautreizung (topisch)]
+
+ghk-basic:
+  pathways:
+    - name: Kupferbindung (körpereigenes Kupfer)
+      mode: moduliert
+      info: "Das freie Tripeptid bindet Kupfer aus dem Gewebe und bildet so selbst GHK-Cu."
+      effects: [Kollagen ↑, Wundheilung ↑]
+    - name: Genexpression (Reparatur, antioxidativ)
+      mode: moduliert
+      info: "Moduliert Reparatur- und Schutzgene."
+      effects: [Entzündung ↓, Oxidativer Stress ↓]
+
+matrixyl:
+  pathways:
+    - name: Matrikin-Signal (TGF-β-ähnlich)
+      mode: aktiviert
+      info: "Palmitoyl-Pentapeptid-4 imitiert Kollagen-Bruchstücke, die Fibroblasten Reparaturbedarf melden."
+      effects: [Kollagen I/III ↑, Fibronektin ↑, Falten ↓]
+
+snap-8:
+  pathways:
+    - name: SNARE-Komplex (SNAP-25-Mimetikum)
+      mode: hemmt
+      info: "Konkurriert mit SNAP-25 und dämpft so die Acetylcholin-Freisetzung an der Gesichtsmuskulatur – deutlich schwächer als Botulinumtoxin."
+      effects: [Mimikfalten ↓ (gering)]
+
+botulinum-toxin:
+  pathways:
+    - name: SNAP-25-Spaltung (motorische Endplatte)
+      mode: hemmt
+      info: "Spaltet ein SNARE-Protein und blockiert so die Acetylcholin-Freisetzung für 3–6 Monate."
+      effects: [Muskelentspannung (lokal), Falten ↓, Spastik ↓]
+      risks: [Lidptose, Schluckstörung, Muskelschwäche außerhalb des Ziels]
+    - name: Cholinerge Schweißdrüsen
+      mode: hemmt
+      info: "Blockiert die Nervensignale an Schweißdrüsen."
+      effects: [Schwitzen ↓ (Hyperhidrose)]
+    - name: Sensorische Neuropeptide (CGRP)
+      mode: hemmt
+      info: "Hemmt die Freisetzung schmerzvermittelnder Botenstoffe."
+      effects: [Migräneprophylaxe]
+    - name: Immunsystem
+      mode: moduliert
+      info: "Häufige hohe Dosen können neutralisierende Antikörper auslösen."
+      risks: [Antikörperbildung (Wirkverlust)]
+
+hyaluronic-acid:
+  pathways:
+    - name: Wasserbindung in der Extrazellulärmatrix
+      mode: aktiviert
+      info: "Bindet ein Vielfaches ihres Gewichts an Wasser."
+      effects: [Hautfeuchtigkeit ↑, Volumenaufbau (Filler), Gelenkschmierung ↑ (intraartikulär)]
+      risks: [Gefäßverschluss (Filler), Schwellung und Hämatome]
+    - name: CD44-Rezeptor
+      mode: moduliert
+      info: "Steuert Zellmigration und Entzündung im Gewebe."
+      effects: [Entzündung ↓ (Gelenk), Wundheilung ↑]
+
+isotretinoin:
+  pathways:
+    - name: Retinsäure-Rezeptoren (RAR)
+      mode: aktiviert
+      info: "Löst in Talgdrüsenzellen Zellzyklus-Stopp und Apoptose aus (u. a. über FoxO1)."
+      effects: [Talgproduktion ↓, Akne ↓ (dauerhaft), Talgdrüsen verkleinert]
+      risks: [Fruchtschädigung (stark teratogen), Trockene Haut und Lippen]
+    - name: Keratinisierung des Follikels
+      mode: moduliert
+      info: "Normalisiert die Verhornung am Follikelausgang."
+      effects: [Komedonen ↓]
+    - name: Leber- und Fettstoffwechsel
+      mode: moduliert
+      info: "Beeinflusst Lipoproteine und Leberenzyme."
+      risks: [Triglyceride ↑, Leberwerte ↑]
+    - name: Zentrales Nervensystem
+      mode: moduliert
+      info: "Zusammenhang mit Stimmungsveränderungen wird diskutiert."
+      risks: [Stimmungsveränderungen (diskutiert)]
+
+# --- Regeneration ----------------------------------------------------------
+bpc-157:
+  note: "Evidenz überwiegend aus Tierstudien; kaum kontrollierte Humanstudien."
+  pathways:
+    - name: VEGFR2 / Angiogenese
+      mode: aktiviert
+      info: "Fördert die Bildung neuer Blutgefäße im verletzten Gewebe."
+      effects: [Angiogenese ↑, Sehnen- und Bandheilung (präklinisch)]
+      risks: [Tumorangiogenese (theoretisch)]
+    - name: NO-System
+      mode: moduliert
+      info: "Stabilisiert die Stickstoffmonoxid-Signalgebung von Gefäßen und Schleimhaut."
+      effects: [Gefäßschutz, Magenschleimhautschutz]
+    - name: FAK/Paxillin und GH-Rezeptor in Fibroblasten
+      mode: aktiviert
+      info: "Verstärkt Migration und Wachstum von Sehnenfibroblasten."
+      effects: [Fibroblastenmigration ↑, Sehnen- und Bandheilung (präklinisch)]
+    - name: Entzündung im Magen-Darm-Trakt
+      mode: hemmt
+      info: "Schützt die Darmschleimhaut in Kolitis- und Ulkusmodellen."
+      effects: [Schleimhautheilung ↑, Entzündung ↓ (Darm)]
+
+tb-500:
+  note: "Humandaten begrenzt."
+  pathways:
+    - name: G-Aktin-Bindung (Thymosin β4)
+      mode: aktiviert
+      info: "Bindet Aktin-Monomere und fördert die Beweglichkeit von Reparaturzellen."
+      effects: [Zellmigration ↑, Wundheilung ↑]
+    - name: Angiogenese
+      mode: aktiviert
+      info: "Fördert Gefäßneubildung im verletzten Gewebe."
+      effects: [Angiogenese ↑]
+      risks: [Tumorangiogenese (theoretisch)]
+    - name: NF-κB (Entzündung)
+      mode: hemmt
+      info: "Dämpft entzündliche Signalkaskaden."
+      effects: [Entzündung ↓]
+tb-500-frag: {same_as: tb-500}
+
+ara-290:
+  pathways:
+    - name: Innate Repair Receptor (EPOR/CD131)
+      mode: aktiviert
+      info: "Aktiviert den gewebeschützenden EPO-Rezeptorkomplex, nicht aber den blutbildenden."
+      effects: [Gewebeschutz, Entzündung ↓]
+    - name: Small-Fiber-Neuropathie
+      mode: moduliert
+      info: "In Studien (Sarkoidose, Diabetes) Linderung neuropathischer Schmerzen und Nervenregeneration."
+      effects: [Neuropathischer Schmerz ↓, Nervenfaserdichte ↑]
+    - name: Erythropoese
+      mode: moduliert
+      info: "Keine Stimulation der Blutbildung – anders als EPO."
+      effects: [Kein Hämatokrit-Anstieg]
+
+b7-33:
+  note: "Nur präklinisch untersucht."
+  pathways:
+    - name: RXFP1 (Relaxin-Rezeptor, cAMP-selektiv)
+      mode: aktiviert
+      info: "Aktiviert bevorzugt den antifibrotischen cAMP-Zweig des Relaxin-Signals."
+      effects: [Fibrose ↓ (Herz, Lunge – präklinisch), Gefäßerweiterung]
+    - name: Matrix-Metalloproteinasen
+      mode: aktiviert
+      info: "Fördert den Abbau überschüssigen Kollagens."
+      effects: [Kollagenabbau ↑]
+
+ace-031:
+  note: "Klinische Studie wegen Gefäß-Nebenwirkungen abgebrochen."
+  pathways:
+    - name: Myostatin / Activin (Liganden-Falle)
+      mode: hemmt
+      info: "Der lösliche ActRIIB-Rezeptor fängt Myostatin und verwandte Wachstumsbremsen ab."
+      effects: [Muskelmasse ↑, Knochendichte ↑]
+    - name: BMP9/BMP10 (Gefäße)
+      mode: hemmt
+      info: "Fängt auch Gefäßfaktoren ab – Ursache des Studienabbruchs."
+      risks: [Nasenbluten, Teleangiektasien]
+
+epo:
+  pathways:
+    - name: EPO-Rezeptor (JAK2/STAT5)
+      mode: aktiviert
+      info: "Lässt Vorläuferzellen im Knochenmark zu roten Blutkörperchen ausreifen."
+      effects: [Erythrozyten ↑, Hämoglobin ↑, Sauerstofftransport ↑]
+      risks: [Hämatokrit ↑ (Thromboserisiko), Blutdruck ↑, Schlaganfall/Thrombose]
+    - name: Eisenstoffwechsel
+      mode: aktiviert
+      info: "Der gesteigerte Blutaufbau verbraucht Eisen."
+      risks: [Eisenmangel]
+    - name: Immunsystem
+      mode: moduliert
+      info: "Sehr selten Antikörper gegen EPO."
+      risks: [Erythroblastopenie (Antikörper, sehr selten)]
+
+
+# --- Neuro & Psyche --------------------------------------------------------
+semax:
+  note: "Nur in Russland als Arzneimittel zugelassen."
+  pathways:
+    - name: BDNF / TrkB
+      mode: aktiviert
+      info: "Steigert rasch die Expression von BDNF im Hippocampus und Kortex."
+      effects: [BDNF ↑, Fokus und Kognition ↑, Neuroprotektion (Schlaganfall)]
+    - name: Melanocortin-Rezeptoren
+      mode: moduliert
+      info: "ACTH(4-10)-Fragment ohne hormonelle Cortisol-Wirkung."
+      effects: [Kein Cortisol-Anstieg]
+    - name: Dopamin- und Serotoninsystem
+      mode: moduliert
+      info: "Moduliert monoaminerge Botenstoffe."
+      effects: [Antrieb ↑]
+      risks: [Reizbarkeit, Kopfschmerzen (selten)]
+    - name: Enkephalin-Abbau
+      mode: hemmt
+      info: "Hemmt Enzyme, die körpereigene Enkephaline abbauen."
+      effects: [Stressresistenz ↑]
+na-semax-amidate: {same_as: semax}
+adamax: {same_as: semax}
+
+selank:
+  note: "Nur in Russland als Arzneimittel zugelassen."
+  pathways:
+    - name: GABA-A-Rezeptor (allosterisch)
+      mode: moduliert
+      info: "Moduliert das GABA-System ähnlich wie Benzodiazepine, aber ohne Sedierung und Abhängigkeit."
+      effects: [Angst ↓, Keine Sedierung]
+    - name: Enkephalin-Abbau
+      mode: hemmt
+      info: "Erhöht die Halbwertszeit körpereigener Enkephaline."
+      effects: [Stimmung ↑, Stressresistenz ↑]
+    - name: Immunmodulation (Tuftsin-Anteil)
+      mode: moduliert
+      info: "Beeinflusst IL-6 und andere Zytokine."
+      effects: [Immunmodulation]
+    - name: BDNF (Hippocampus)
+      mode: aktiviert
+      info: "Steigert im Tiermodell BDNF."
+      effects: [Gedächtnis ↑ (präklinisch)]
+      risks: [Müdigkeit (selten)]
+na-selank-amidate: {same_as: selank}
+
+cerebrolysin:
+  pathways:
+    - name: Neurotrophe Signalwege (BDNF-, GDNF-, CNTF-ähnlich)
+      mode: aktiviert
+      info: "Das Peptidgemisch ahmt körpereigene Nervenwachstumsfaktoren nach."
+      effects: [Neuroplastizität ↑, Neurogenese ↑]
+    - name: Sonic Hedgehog
+      mode: aktiviert
+      info: "Fördert Regeneration nach Schlaganfall im Tiermodell."
+      effects: [Funktionelle Erholung nach Schlaganfall]
+    - name: Calpain / Apoptose
+      mode: hemmt
+      info: "Schützt Nervenzellen vor Untergang."
+      effects: [Neuroprotektion]
+      risks: [Schwindel, Kopfschmerzen, Krampfanfälle (selten), Allergische Reaktion]
+
+dihexa:
+  note: "Nur in Zell- und Tierstudien untersucht."
+  pathways:
+    - name: HGF / c-Met
+      mode: aktiviert
+      info: "Verstärkt die Bindung von HGF an seinen Rezeptor c-Met und damit die Synapsenbildung."
+      effects: [Synaptogenese ↑, Gedächtnis ↑ (Ratte)]
+      risks: [Tumorförderung (theoretisch – c-Met ist ein Onkogen)]
+    - name: AT4-Rezeptor / IRAP
+      mode: moduliert
+      info: "Ursprünglich aus Angiotensin IV entwickelt."
+      effects: [Kognitive Leistung ↑ (präklinisch)]
+
+p21:
+  note: "Nur in Tierstudien untersucht."
+  pathways:
+    - name: BDNF-Expression
+      mode: aktiviert
+      info: "Das CNTF-abgeleitete Peptid steigert BDNF im Hippocampus."
+      effects: [Neurogenese ↑ (Hippocampus), Gedächtnis ↑ (Maus)]
+    - name: LIF-Signalweg / GSK-3β
+      mode: hemmt
+      info: "Hemmt Signale, die die Tau-Phosphorylierung fördern."
+      effects: [Tau-Hyperphosphorylierung ↓ (Maus)]
+p21-adamantane: {same_as: p21}
+
+pe-22-28:
+  note: "Nur in Tierstudien untersucht."
+  pathways:
+    - name: TREK-1-Kaliumkanal
+      mode: hemmt
+      info: "Das Spadin-Analogon blockiert den Kanal, dessen Ausschaltung in Mäusen antidepressiv wirkt."
+      effects: [Antidepressive Wirkung (Maus), Schneller Wirkeintritt (Maus)]
+    - name: Hippocampale Neurogenese
+      mode: aktiviert
+      info: "Fördert die Neubildung von Nervenzellen."
+      effects: [Neurogenese ↑ (Maus)]
+
+dsip:
+  note: "Rezeptor und Mechanismus sind nicht geklärt; Studienlage widersprüchlich."
+  pathways:
+    - name: Schlafregulation (unklarer Rezeptor)
+      mode: moduliert
+      info: "Soll den Tiefschlaf (Delta-Wellen) fördern."
+      effects: [Tiefschlaf ↑ (inkonsistent)]
+    - name: HPA-Achse
+      mode: hemmt
+      info: "Senkt in Studien ACTH und Stressreaktionen."
+      effects: [Stresshormone ↓]
+
+dermorphin:
+  note: "Kein zugelassenes Arzneimittel; im Pferdesport als Doping nachgewiesen."
+  pathways:
+    - name: μ-Opioid-Rezeptor
+      mode: aktiviert
+      info: "Ein vielfach stärkerer Agonist als Morphin."
+      effects: [Starke Schmerzlinderung]
+      risks: [Atemdepression, Abhängigkeit, Sedierung, Verstopfung]
+
+pinealon:
+  note: "Evidenz überwiegend aus russischen Zell- und Tierstudien."
+  pathways:
+    - name: Genexpression in Nervenzellen
+      mode: moduliert
+      info: "Das Tripeptid (EDR) soll in Nervenzellen Schutzgene modulieren."
+      effects: [Neuroprotektion]
+    - name: Oxidativer Stress
+      mode: hemmt
+      info: "Senkt ROS in Neuronen unter Stress (Zellmodelle)."
+      effects: [Oxidativer Stress ↓]
+
+# --- Immunsystem & Infektion -----------------------------------------------
+kpv:
+  note: "Daten überwiegend aus Zell- und Tierstudien."
+  pathways:
+    - name: PepT1-Aufnahme in Darm- und Immunzellen
+      mode: aktiviert
+      info: "Das Tripeptid wird über den Transporter PepT1 in die Zellen aufgenommen."
+      effects: [Lokale Wirkung im Darm]
+    - name: NF-κB-Signalweg
+      mode: hemmt
+      info: "Dämpft im Zellinneren den zentralen Entzündungsschalter."
+      effects: [Entzündung ↓, Zytokine (TNF-α und IL-6) ↓, Kolitis-Symptome ↓ (präklinisch)]
+
+ll-37:
+  pathways:
+    - name: Bakterienmembran
+      mode: hemmt
+      info: "Das kationische Peptid durchlöchert Membranen von Bakterien, Pilzen und behüllten Viren."
+      effects: [Antimikrobielle Wirkung, Biofilm ↓]
+    - name: FPR2 / P2X7 (Wundheilung)
+      mode: aktiviert
+      info: "Lockt Immunzellen an und fördert Gefäßneubildung."
+      effects: [Wundheilung ↑, Angiogenese ↑]
+    - name: Toll-like-Rezeptoren
+      mode: moduliert
+      info: "Moduliert die angeborene Immunantwort."
+      effects: [Immunmodulation]
+      risks: [Entzündung ↑ (Psoriasis/Rosazea), Zytotoxizität (hohe Dosen)]
+
+thymosin-alpha-1:
+  pathways:
+    - name: TLR2/TLR9 auf dendritischen Zellen
+      mode: aktiviert
+      info: "Aktiviert antigenpräsentierende Zellen."
+      effects: [Infektabwehr ↑, Impfansprechen ↑]
+    - name: T-Zell-Reifung (Th1)
+      mode: aktiviert
+      info: "Fördert die Ausreifung von T-Zellen und Th1-Zytokine wie IL-2 und IFN-γ."
+      effects: [T-Zell-Funktion ↑, Antivirale Abwehr ↑]
+
+thymalin:
+  note: "Evidenz überwiegend aus russischen Studien."
+  pathways:
+    - name: T-Zell-Differenzierung
+      mode: aktiviert
+      info: "Thymus-Peptidkomplex, der die Reifung von T-Lymphozyten fördert."
+      effects: [T-Zell-Funktion ↑, Immunbalance]
+    - name: Zytokin-Gleichgewicht
+      mode: moduliert
+      info: "Normalisiert das Verhältnis von Helfer- zu Suppressorzellen."
+      effects: [Infektabwehr ↑]
+
+vip:
+  pathways:
+    - name: VPAC1/VPAC2 (cAMP ↑)
+      mode: aktiviert
+      info: "Entspannt glatte Muskulatur in Gefäßen, Bronchien und Darm."
+      effects: [Gefäßerweiterung, Bronchodilatation]
+      risks: [Blutdruck ↓, Flush]
+    - name: Immunzellen (Th1/Th17)
+      mode: hemmt
+      info: "Dämpft entzündliche T-Zell-Antworten."
+      effects: [Entzündung ↓]
+    - name: Darmsekretion
+      mode: aktiviert
+      info: "Fördert Wasser- und Elektrolytsekretion im Darm."
+      risks: [Durchfall]
+
+hydroxychloroquine:
+  pathways:
+    - name: Lysosomen (pH ↑)
+      mode: hemmt
+      info: "Reichert sich in Lysosomen an und stört Autophagie und Antigenpräsentation."
+      effects: [Antigenpräsentation ↓]
+    - name: TLR7/TLR9
+      mode: hemmt
+      info: "Hemmt Rezeptoren, die bei Autoimmunerkrankungen Interferon auslösen."
+      effects: [Interferon ↓, Autoimmunaktivität ↓ (Lupus, RA)]
+    - name: Häm-Polymerisation (Plasmodium)
+      mode: hemmt
+      info: "Malariaerreger können toxisches Häm nicht mehr entgiften."
+      effects: [Malaria-Therapie/Prophylaxe]
+    - name: Netzhaut und Herz
+      mode: moduliert
+      info: "Langzeit-Nebenwirkungen erfordern augenärztliche Kontrollen."
+      risks: [Retinopathie (Langzeit), QT-Verlängerung, Unterzuckerung]
+
+ivermectin:
+  pathways:
+    - name: Glutamat-gesteuerte Chloridkanäle (Parasiten)
+      mode: aktiviert
+      info: "Lähmt Nerven- und Muskelzellen von Würmern und Milben."
+      effects: [Parasiten gelähmt/abgetötet, Krätze- und Strongyloides-Therapie]
+    - name: GABA-A-Rezeptor (Säugetier)
+      mode: moduliert
+      info: "Normalerweise durch die Blut-Hirn-Schranke geschützt – bei Überdosis neurotoxisch."
+      risks: [Neurotoxizität (Überdosis), Schwindel]
+
+fenbendazole:
+  note: "Tierarzneimittel; keine Humanzulassung. Antitumor-Effekte nur präklinisch."
+  pathways:
+    - name: β-Tubulin (Parasiten)
+      mode: hemmt
+      info: "Verhindert den Aufbau von Mikrotubuli in Wurmzellen."
+      effects: [Wurmbefall beseitigt (Tiermedizin)]
+    - name: Mikrotubuli und Glukoseaufnahme in Tumorzellen
+      mode: hemmt
+      info: "Zell- und Tierstudien zeigen Effekte auf Krebszellen."
+      effects: [Antitumorwirkung (präklinisch)]
+    - name: Leber
+      mode: moduliert
+      info: "Fallberichte zu Leberschäden bei Selbstanwendung."
+      risks: [Leberwerte ↑ (Fallberichte)]
+
+pnc-27:
+  note: "Nur in vitro und im Tiermodell untersucht."
+  pathways:
+    - name: HDM-2 an Tumorzellmembranen
+      mode: aktiviert
+      info: "Bindet an HDM-2, das sich bei vielen Krebszellen in der Zellmembran befindet."
+      effects: [Selektive Bindung an Tumorzellen]
+    - name: Membranporen → Nekrose
+      mode: aktiviert
+      info: "Bildet Poren in der Membran und zerstört die Zelle."
+      effects: [Tumorzell-Lyse (in vitro)]
+
+# --- Atemwege & Sympathikus ------------------------------------------------
+salbutamol:
+  pathways:
+    - name: β2-Adrenozeptor (cAMP ↑)
+      mode: aktiviert
+      info: "Entspannt die Bronchialmuskulatur innerhalb von Minuten."
+      effects: [Bronchodilatation, Lipolyse ↑ (gering)]
+      risks: [Zittern, Kalium ↓]
+    - name: β1-Adrenozeptor (Restaktivität)
+      mode: aktiviert
+      info: "In höheren Dosen Mitreaktion am Herzen."
+      risks: [Herzfrequenz ↑]
+
+clenbuterol:
+  note: "In der EU nur als Tierarzneimittel zugelassen."
+  pathways:
+    - name: β2-Adrenozeptor (lang wirksam)
+      mode: aktiviert
+      info: "Lang anhaltende Aktivierung in Bronchien, Fett- und Muskelgewebe."
+      effects: [Bronchodilatation, Thermogenese ↑, Lipolyse ↑, Muskelanabolie (Tiermodell)]
+      risks: [Zittern, Schlafstörungen, Krämpfe (Kalium und Taurin ↓)]
+    - name: Herz (β1/β2)
+      mode: aktiviert
+      info: "Steigert Herzfrequenz und kann das Herz umbauen."
+      risks: [Herzrasen/Rhythmusstörungen, Herzhypertrophie]
+    - name: Rezeptor-Downregulation
+      mode: hemmt
+      info: "Bei Dauergabe werden β2-Rezeptoren abgebaut."
+      risks: [Wirkverlust (Toleranz)]
+
+telmisartan:
+  pathways:
+    - name: AT1-Rezeptor
+      mode: hemmt
+      info: "Blockiert die gefäßverengende und aldosteronfördernde Wirkung von Angiotensin II."
+      effects: [Blutdruck ↓, Aldosteron ↓, Nierenschutz]
+      risks: [Kalium ↑, Schwindel, Fruchtschädigung]
+    - name: PPAR-γ (partiell)
+      mode: aktiviert
+      info: "Als einziger Sartan nennenswerter partieller PPAR-γ-Agonismus."
+      effects: [Insulinsensitivität ↑, Lipidprofil leicht verbessert]
+
+# --- Vitamine --------------------------------------------------------------
+vitamin-b12:
+  pathways:
+    - name: Methionin-Synthase
+      mode: aktiviert
+      info: "Wandelt Homocystein zu Methionin um und recycelt Folat."
+      effects: [Homocystein ↓, Blutbildung (DNA-Synthese), Methylierung ↑]
+    - name: Methylmalonyl-CoA-Mutase
+      mode: aktiviert
+      info: "Nötig für den Abbau bestimmter Fett- und Aminosäuren in den Mitochondrien."
+      effects: [Myelinbildung/Nervenfunktion, Energiestoffwechsel]
+    - name: Hochdosis-Gabe
+      mode: moduliert
+      info: "Sehr hohe Dosen sind meist harmlos, können aber die Haut beeinflussen."
+      risks: [Akne (hochdosiert)]
+
+vitamin-d3:
+  pathways:
+    - name: Aktivierung (Leber → Niere)
+      mode: aktiviert
+      info: "Cholecalciferol wird zu 25-OH-D und schließlich zu aktivem Calcitriol umgewandelt."
+      effects: [Calcitriol ↑]
+    - name: Vitamin-D-Rezeptor in Darm und Knochen
+      mode: aktiviert
+      info: "Steigert die Calciumaufnahme und reguliert den Knochenumbau."
+      effects: [Calciumaufnahme ↑, Knochendichte ↑, PTH ↓]
+      risks: [Hyperkalzämie (Überdosierung), Nierensteine (Überdosierung)]
+    - name: Vitamin-D-Rezeptor in Immunzellen
+      mode: moduliert
+      info: "Reguliert angeborene und erworbene Immunantwort."
+      effects: [Immunmodulation, Infektabwehr ↑]
+
+# --- Khavinson-Bioregulatoren ----------------------------------------------
+bronchogen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression im Bronchialepithel
+      mode: moduliert
+      info: "Das Tetrapeptid soll in den Zellkern gelangen und die Genaktivität der Atemwegsschleimhaut normalisieren."
+      effects: [Schleimhautregeneration ↑, Atemwegsfunktion ↑]
+    - name: Lokale Entzündung
+      mode: hemmt
+      info: "Hinweise auf weniger entzündliche Marker im Tiermodell."
+      effects: [Entzündung ↓]
+cardiogen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression in Herzmuskel und Fibroblasten
+      mode: moduliert
+      info: "Soll die Erneuerung von Kardiomyozyten fördern und überschießende Fibroblastenaktivität bremsen."
+      effects: [Herzmuskelregeneration ↑, Fibrose ↓]
+cartalax:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression in Chondrozyten
+      mode: moduliert
+      info: "Soll die Erneuerung von Knorpelzellen und den Matrixaufbau fördern."
+      effects: [Knorpelregeneration ↑, Gelenkbeschwerden ↓]
+    - name: Matrix-Abbau (MMP)
+      mode: hemmt
+      info: "Hinweise auf geringere Abbauaktivität im Knorpel."
+      effects: [Knorpelabbau ↓]
+chonluten:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression in Bronchial- und Magenschleimhaut
+      mode: moduliert
+      info: "Soll die Regeneration der Schleimhäute von Atemwegen und Magen unterstützen."
+      effects: [Schleimhautregeneration ↑]
+    - name: Entzündungsmediatoren
+      mode: hemmt
+      info: "Hinweise auf weniger TNF-α in Zellmodellen."
+      effects: [Entzündung ↓]
+cortagen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression in Kortex-Neuronen
+      mode: moduliert
+      info: "Soll Regeneration und Funktion der Großhirnrinde fördern."
+      effects: [Neuroprotektion, Nervenregeneration ↑]
+crystagen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression in Immunzellen
+      mode: moduliert
+      info: "Soll die Funktion von T-Zellen und Makrophagen normalisieren."
+      effects: [Immunbalance, Infektabwehr ↑]
+livagen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Chromatin-Dekondensation
+      mode: aktiviert
+      info: "Lockert in alternden Lymphozyten verdichtetes Chromatin und reaktiviert stillgelegte Gene."
+      effects: [Genaktivität reaktiviert]
+    - name: Genexpression in Leberzellen
+      mode: moduliert
+      info: "Soll Leberfunktion und Regeneration unterstützen."
+      effects: [Leberregeneration ↑]
+ovagen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression in Leber und Darmschleimhaut
+      mode: moduliert
+      info: "Soll Regeneration von Leberzellen und Darmepithel unterstützen."
+      effects: [Leberregeneration ↑, Schleimhautregeneration ↑]
+pancragen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression im Pankreas
+      mode: moduliert
+      info: "Soll die Differenzierung von Insel- und Azinuszellen unterstützen."
+      effects: [Insulinfunktion ↑ (Tiermodell), Verdauungsenzyme normalisiert]
+prostamax:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression im Prostatagewebe
+      mode: moduliert
+      info: "Soll Funktion und Durchblutung des Prostatagewebes normalisieren."
+      effects: [Prostatafunktion ↑, Entzündung ↓]
+testagen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression im Hodengewebe
+      mode: moduliert
+      info: "Soll Leydig- und Sertoli-Zellen in ihrer Funktion unterstützen."
+      effects: [Hodenfunktion ↑, Testosteron ↑ (Tiermodell)]
+vesugen:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Genexpression im Gefäßendothel
+      mode: moduliert
+      info: "Soll die Erneuerung der Gefäßinnenwand und die Mikrozirkulation fördern."
+      effects: [Endothelfunktion ↑, Mikrozirkulation ↑]
+vilon:
+  note: "Evidenz überwiegend aus russischen Zell- und Kleinstudien."
+  pathways:
+    - name: Chromatin in Lymphozyten
+      mode: aktiviert
+      info: "Das Dipeptid (KE) soll Chromatin lockern und die Thymusfunktion stärken."
+      effects: [T-Zell-Funktion ↑, Geweberegeneration ↑]

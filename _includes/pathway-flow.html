@@ -1,0 +1,26 @@
+{% comment %}
+  Interaktives Signalweg-Flowchart eines Compounds.
+  Parameter: flow (Eintrag aus _data/pathways.yml), title (Name des Compounds).
+  Die Knoten und Linien baut assets/js/pathway-flow.js aus dem JSON-Block.
+{% endcomment %}
+<section class="flow" aria-labelledby="flow-title" data-flow data-compound="{{ include.title | escape }}">
+  <h2 id="flow-title" class="flow-title">Signalwege im Überblick</h2>
+  <p class="flow-intro">Wähle einen Signalweg, um zu sehen, was er auslöst – oder eine Wirkung, um zu sehen, woher sie kommt.</p>
+
+  <ul class="flow-legend" aria-label="Legende">
+    <li><span class="flow-swatch flow-swatch--effect" aria-hidden="true"></span>Erwünschte Wirkung</li>
+    <li><span class="flow-swatch flow-swatch--risk" aria-hidden="true"></span>Risiko / Nebenwirkung</li>
+    <li><span class="flow-mode" data-mode="aktiviert">↑</span>aktiviert</li>
+    <li><span class="flow-mode" data-mode="hemmt">↓</span>hemmt</li>
+    <li><span class="flow-mode" data-mode="moduliert">⇄</span>moduliert</li>
+  </ul>
+
+  <div class="flow-chart" data-flow-chart></div>
+  <div class="flow-detail" data-flow-detail aria-live="polite"></div>
+
+  {% if include.flow.note %}<p class="flow-note"><strong>Evidenz:</strong> {{ include.flow.note }}</p>{% endif %}
+  <p class="flow-disclaimer">Vereinfachte Darstellung der wichtigsten bekannten Mechanismen. Sie ersetzt keine ärztliche Beratung; Wirkungen hängen von Dosis, Dauer und individuellen Faktoren ab.</p>
+
+  <script type="application/json" data-flow-data>{{ include.flow.pathways | jsonify }}</script>
+</section>
+<script src="{{ '/assets/js/pathway-flow.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
