@@ -722,6 +722,51 @@ main.wrap:has(> .trust-panel) {
   font-weight: 600;
 }
 
+/* Compound-Liste: Kategorien mit Sprungleiste und mitlaufender Überschrift */
+.compound-jump {
+  margin: 0 0 24px;
+}
+
+.compound-group {
+  margin-bottom: clamp(32px, 4vw, 48px);
+  scroll-margin-top: 75px;
+}
+
+.compound-group-title {
+  position: sticky;
+  top: 75px;
+  z-index: 10;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: var(--bar-bg);
+  border-bottom: 1px solid var(--separator);
+}
+
+.compound-group-count {
+  color: var(--secondary);
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (max-width: 640px) {
+  .compound-group {
+    scroll-margin-top: 67px;
+  }
+
+  .compound-group-title {
+    top: 67px;
+  }
+}
+
 #iso-start-date {
   padding-right: 16px;
 }

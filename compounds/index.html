@@ -38,13 +38,16 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
   </div>
 </section>
 
-<ul class="list" id="compound-list">
+{% assign class_facet = site.data.compound_facets | where: "name", "Wirkstoffklasse" | first %}
+<nav class="tokens compound-jump" id="compound-jump" aria-label="Zu Kategorie springen" hidden></nav>
+<div id="compound-list" data-class-order="{{ class_facet.labels | join: '|' | escape }}" data-facet-labels="{{ grouped_labels | join: '|' | escape }}">
+<ul class="list">
   {% assign compounds = site.compounds | sort: "title" %}
   {% for compound in compounds %}
   <li class="row card compound-entry" data-name="{{ compound.title | escape }}" data-labels="{{ compound.labels | join: '|' | escape }}">
     <article class="card-inner">
       <div class="card-body">
-        <h2 class="row-title">{{ compound.title }}</h2>
+        <h3 class="row-title">{{ compound.title }}</h3>
         {% if compound.description %}<p class="row-text">{{ compound.description }}</p>{% endif %}
       </div>
       <div class="card-footer">
@@ -55,6 +58,7 @@ description: Wirkstoffübersicht nach Anwendungsgebiet, Wirkstoffgruppe und Anwe
   </li>
   {% endfor %}
 </ul>
+</div>
 <div id="compound-empty" class="empty" hidden>
   <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
   <p><strong>Keine Wirkstoffe gefunden</strong>Ändern Sie den Suchbegriff oder entfernen Sie einen Filter.</p>
