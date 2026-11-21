@@ -50,15 +50,15 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
     <div class="field">
       <div class="field-label-row">
         <label class="field-label" for="pep-syringe">Spritzeneinheiten (U-100)</label>
-        <output class="field-value" id="pep-syringe-out" for="pep-syringe">100&nbsp;IE · 1&nbsp;ml</output>
+        <output class="field-value" id="pep-syringe-out" for="pep-syringe">100&nbsp;IE</output>
       </div>
       <div class="glass-slider" data-glass-slider>
         <div class="glass-slider-track" aria-hidden="true"><div class="glass-slider-fill"></div></div>
-        <input id="pep-syringe" name="syringe" type="range" min="30" max="100" step="1" value="100" aria-valuetext="100 IE, 1 ml">
+        <input id="pep-syringe" name="syringe" type="range" min="10" max="100" step="10" value="100" aria-valuetext="100 IE">
         <div class="glass-slider-thumb" aria-hidden="true"></div>
       </div>
       <div class="glass-slider-scale" aria-hidden="true">
-        {%- for i in (0..7) %}<span style="--r: {{ i | divided_by: 7.0 }}">{{ i | times: 10 | plus: 30 }}</span>{% endfor %}
+        {%- for i in (1..10) %}<span style="--r: {{ i | minus: 1 | divided_by: 9.0 }}">{{ i | times: 10 }}</span>{% endfor %}
       </div>
     </div>
 
@@ -69,11 +69,11 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
       </div>
       <div class="glass-slider" data-glass-slider>
         <div class="glass-slider-track" aria-hidden="true"><div class="glass-slider-fill"></div></div>
-        <input id="pep-syringe-volume" name="syringeVolume" type="range" min="0.3" max="1" step="0.01" value="1" aria-valuetext="1 ml">
+        <input id="pep-syringe-volume" name="syringeVolume" type="range" min="0" max="4" step="1" value="4" aria-valuetext="1 ml">
         <div class="glass-slider-thumb" aria-hidden="true"></div>
       </div>
       <div class="glass-slider-scale" aria-hidden="true">
-        <span style="--r: 0">0,3 ml</span><span style="--r: 0.285714">0,5 ml</span><span style="--r: 1">1 ml</span>
+        <span style="--r: 0">0,3 ml</span><span style="--r: 0.5">0,5 ml</span><span style="--r: 1">1 ml</span>
       </div>
     </div>
   </form>
