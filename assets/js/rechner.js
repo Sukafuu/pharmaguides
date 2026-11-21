@@ -50,94 +50,42 @@
   }
 
   /* --- Glas-Slider ---------------------------------------------------
-     Natives <input type="range"> übernimmt Wert, Rasten, Tastatur und Screenreader.
-     Darüber liegt ein Glas-Knopf, der per Feder dem Wert folgt, beim Ziehen
-     elastisch in Zugrichtung nachgibt und sich mit der Geschwindigkeit dehnt. */
+     Das native range-Input bestimmt Wert, Rastschritte, Tastaturbedienung und
+     Screenreader-Ausgabe. Der Glas-Knopf folgt exakt seiner eingerasteten Position. */
   function initGlassSlider(root) {
     const input = root.querySelector('input[type="range"]');
     const thumb = root.querySelector(".glass-slider-thumb");
     const fill = root.querySelector(".glass-slider-fill");
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const min = Number(input.min);
     const max = Number(input.max);
-    const MAX_GIVE = 14; // px, so weit gibt der Knopf höchstens nach
-    let x = 0, velocity = 0, press = 0, give = 0, dragging = false, frame = 0;
 
-    const restX = () => {
+    function position() {
       const width = root.clientWidth;
       const thumbWidth = thumb.offsetWidth;
       return thumbWidth / 2 + ((input.value - min) / (max - min)) * (width - thumbWidth);
-    };
+    }
 
-    function render(stretch) {
-      const base = 1 + 0.25 * press;
-      thumb.style.transform = `translateX(${x}px) scale(${base * (1 + stretch)}, ${base * (1 - stretch * 0.45)})`;
+    function render() {
+      const x = position();
+      thumb.style.transform = `translateX(${x}px)`;
       fill.style.width = `${Math.max(x, 0)}px`;
     }
 
-    function step() {
-      const target = restX() + (dragging ? give : 0);
-      const pressTarget = dragging ? 1 : 0;
-      if (reducedMotion.matches) {
-        x = target;
-        velocity = 0;
-        press = pressTarget;
-      } else {
-        velocity = (velocity + (target - x) * 0.2) * 0.7;
-        x += velocity;
-        press += (pressTarget - press) * 0.25;
-      }
-      const stretch = reducedMotion.matches ? 0 : Math.min(Math.abs(velocity) * 0.03 + Math.abs(give) / 70, 0.4);
-      render(stretch);
-
-      const settled = Math.abs(target - x) < 0.1 && Math.abs(velocity) < 0.05 && Math.abs(pressTarget - press) < 0.01;
-      if (settled) {
-        x = target;
-        press = pressTarget;
-        render(Math.abs(give) / 70);
-        frame = 0;
-      } else {
-        frame = requestAnimationFrame(step);
-      }
-    }
-
-    const kick = () => {
-      if (!frame) frame = requestAnimationFrame(step);
-    };
-
-    function onMove(event) {
-      // Abstand Zeiger ↔ eingerastete Position, weich begrenzt (Gummiband)
-      const offset = event.clientX - root.getBoundingClientRect().left - restX();
-      give = Math.sign(offset) * MAX_GIVE * (1 - Math.exp(-Math.abs(offset) / (MAX_GIVE * 2.5)));
-      kick();
-    }
-
     function release() {
-      dragging = false;
-      give = 0;
       root.classList.remove("is-active");
-      window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerup", release);
       window.removeEventListener("pointercancel", release);
-      kick();
     }
 
-    input.addEventListener("pointerdown", (event) => {
-      dragging = true;
+    input.addEventListener("pointerdown", () => {
       root.classList.add("is-active");
-      window.addEventListener("pointermove", onMove);
       window.addEventListener("pointerup", release);
       window.addEventListener("pointercancel", release);
-      onMove(event);
     });
-    input.addEventListener("input", kick);
-    new ResizeObserver(() => {
-      x = restX();
-      render(0);
-    }).observe(root);
+    input.addEventListener("input", render);
+    new ResizeObserver(render).observe(root);
 
-    x = restX();
-    render(0);
+    render();
   }
 
   document.querySelectorAll("[data-glass-slider]").forEach(initGlassSlider);

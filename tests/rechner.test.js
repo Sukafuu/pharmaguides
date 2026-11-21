@@ -151,3 +151,51 @@ test('peptide calculator labels independent stepped syringe sliders', () => {
   assert.match(html, /0,3 ml<\/span><span style="--r: 0\.5">0,5 ml<\/span><span[^>]*>1 ml/);
   assert.equal((html.match(/data-glass-slider/g) || []).length, 2);
 });
+
+test('glass slider thumb jumps directly to each native range step', () => {
+  function makeSlider(min, max, value) {
+    const input = createElement(String(value));
+    input.min = String(min);
+    input.max = String(max);
+    const thumb = createElement();
+    thumb.offsetWidth = 20;
+    const fill = createElement();
+    const root = createElement();
+    root.clientWidth = 100;
+    root.querySelector = (selector) => ({
+      'input[type="range"]': input,
+      '.glass-slider-thumb': thumb,
+      '.glass-slider-fill': fill
+    }[selector]);
+    return { root, input, thumb, fill };
+  }
+
+  const units = makeSlider(10, 100, 10);
+  const volume = makeSlider(0, 2, 0);
+  const document = {
+    querySelectorAll: () => [units.root, volume.root],
+    getElementById: () => null
+  };
+  class MockResizeObserver {
+    constructor(callback) {
+      this.callback = callback;
+    }
+    observe() {
+      this.callback();
+    }
+  }
+  const script = fs.readFileSync(path.join(__dirname, '..', 'assets', 'js', 'rechner.js'), 'utf8');
+  vm.runInNewContext(script, {
+    document,
+    window: { addEventListener() {}, removeEventListener() {} },
+    ResizeObserver: MockResizeObserver
+  });
+
+  units.input.value = '20';
+  units.input.dispatchEvent(new Event('input'));
+  assert.equal(units.thumb.style.transform, 'translateX(18.88888888888889px)');
+
+  volume.input.value = '1';
+  volume.input.dispatchEvent(new Event('input'));
+  assert.equal(volume.thumb.style.transform, 'translateX(50px)');
+});
