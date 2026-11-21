@@ -146,19 +146,39 @@
   const peptide = document.getElementById("peptide-calc");
   if (peptide) {
     const doseUnitLabel = peptide.querySelector("[data-dose-unit]");
+    const syringeInput = peptide.elements.syringe;
+    const syringeVolumeInput = peptide.elements.syringeVolume;
+
+    function syncSyringeControl(source, target, convert) {
+      const sync = () => {
+        const value = convert(source.value);
+        if (target.value !== value) {
+          target.value = value;
+          target.dispatchEvent(new Event("input"));
+        }
+      };
+      source.addEventListener("input", sync);
+      source.addEventListener("change", sync);
+    }
+
+    syncSyringeControl(syringeInput, syringeVolumeInput, (value) => (Number(value) / 100).toFixed(2));
+    syncSyringeControl(syringeVolumeInput, syringeInput, (value) => String(Math.round(Number(value) * 100)));
 
     bind(peptide, function () {
       const amountMg = readNumber(peptide.elements.amount);
       const waterMl = readNumber(peptide.elements.water);
       const doseInput = readNumber(peptide.elements.dose);
       const doseUnit = checked(peptide, "doseUnit");
-      const syringeInput = peptide.elements.syringe;
       const syringeUnits = Number(syringeInput.value);
-      const syringeLabel = `${syringeUnits} IE · ${fmt(syringeUnits / 100, 1)} ml`;
+      const syringeVolume = Number(syringeVolumeInput.value);
+      const syringeVolumeLabel = `${fmt(syringeVolume, 2)} ml`;
+      const syringeLabel = `${syringeUnits} IE · ${syringeVolumeLabel}`;
 
       doseUnitLabel.textContent = doseUnit;
       setText("pep-syringe-out", syringeLabel);
+      setText("pep-syringe-volume-out", syringeVolumeLabel);
       syringeInput.setAttribute("aria-valuetext", syringeLabel.replace(" ·", ","));
+      syringeVolumeInput.setAttribute("aria-valuetext", syringeVolumeLabel);
       setText("pep-meter-max", `${syringeUnits} IE`);
 
       if (amountMg === null || waterMl === null || doseInput === null) {
