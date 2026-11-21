@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Peptid-Rechner
-description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehendes Volumen und Einheiten auf der U-100-Insulinspritze.
+description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehendes Volumen und Spritzeneinheiten passend zur gewählten Spritze.
 ---
 <a class="back" href="{{ '/rechner/' | relative_url }}">
   <svg viewBox="0 0 10 17" aria-hidden="true"><path d="M8.5 1.5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -10,7 +10,7 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
 
 <div class="page-header">
   <h1 class="large-title">Peptid-Rechner</h1>
-  <p class="intro">Geben Sie die Peptidmenge im Vial, das zugegebene bakteriostatische Wasser und Ihre Zieldosis ein. Der Rechner zeigt, wie viele Einheiten Sie auf einer U-100-Insulinspritze aufziehen.</p>
+  <p class="intro">Geben Sie die Peptidmenge im Vial, das zugegebene bakteriostatische Wasser und Ihre Zieldosis ein. Der Rechner zeigt, wie viele Spritzeneinheiten Sie für die Dosis aufziehen.</p>
 </div>
 
 <div class="calc-layout">
@@ -49,7 +49,7 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
 
     <div class="field">
       <div class="field-label-row">
-        <label class="field-label" for="pep-syringe">Spritzeneinheiten (U-100)</label>
+        <label class="field-label" for="pep-syringe">Spritzeneinheiten</label>
         <output class="field-value" id="pep-syringe-out" for="pep-syringe">100&nbsp;IE</output>
       </div>
       <div class="glass-slider" data-glass-slider>
@@ -69,7 +69,7 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
       </div>
       <div class="glass-slider" data-glass-slider>
         <div class="glass-slider-track" aria-hidden="true"><div class="glass-slider-fill"></div></div>
-        <input id="pep-syringe-volume" name="syringeVolume" type="range" min="0" max="4" step="1" value="4" aria-valuetext="1 ml">
+        <input id="pep-syringe-volume" name="syringeVolume" type="range" min="0" max="2" step="1" value="2" aria-valuetext="1 ml">
         <div class="glass-slider-thumb" aria-hidden="true"></div>
       </div>
       <div class="glass-slider-scale" aria-hidden="true">
@@ -84,7 +84,7 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
       <p class="result-primary">
         <span class="result-label">Aufziehen bis</span>
         <span class="result-value"><output id="pep-units">–</output> <small>IE</small></span>
-        <span class="result-sub"><output id="pep-volume">–</output>&nbsp;ml auf der U-100-Spritze</span>
+        <span class="result-sub"><output id="pep-volume">–</output>&nbsp;ml auf der gewählten Spritze</span>
       </p>
 
       <div class="meter" aria-hidden="true">
@@ -105,7 +105,7 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
       <summary>Rechenweg</summary>
       <p>Konzentration = Peptidmenge ÷ Wasser<br>
       Volumen (ml) = Dosis ÷ Konzentration<br>
-      Einheiten (IE) = Volumen × 100</p>
+      Einheiten (IE) = Volumen × (Spritzeneinheiten ÷ Spritzenvolumen)</p>
       <p class="formula-live" id="pep-formula"></p>
     </details>
   </section>
@@ -114,7 +114,7 @@ description: Rekonstitution von Peptiden berechnen – Konzentration, aufzuziehe
 <div class="content calc-info">
   <h2>Gut zu wissen</h2>
   <ul>
-    <li><strong>U-100-Spritze:</strong> 100 Einheiten (IE) entsprechen genau 1&nbsp;ml. Der Rechner gilt nur für U-100-Insulinspritzen, nicht für U-40.</li>
+    <li><strong>Spritzenkapazität:</strong> Spritzeneinheiten und Volumen geben die Gesamtkapazität der gewählten Spritze an. Ihr Verhältnis bestimmt, wie viele IE einem Milliliter entsprechen.</li>
     <li><strong>Zu wenige Einheiten?</strong> Mehr Wasser verdünnt die Lösung – die Dosis verteilt sich dann auf mehr Einheiten und lässt sich genauer abmessen.</li>
     <li><strong>Zu viele Einheiten?</strong> Weniger Wasser oder eine größere Spritze verwenden.</li>
     <li><strong>Hygiene:</strong> Gummistopfen vor jedem Einstich mit Alkohol desinfizieren, Wasser langsam an der Glaswand entlang einlaufen lassen, nicht schütteln. Rekonstituierte Peptide in der Regel gekühlt (2–8&nbsp;°C) lagern.</li>

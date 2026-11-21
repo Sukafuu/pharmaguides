@@ -148,7 +148,7 @@
     const doseUnitLabel = peptide.querySelector("[data-dose-unit]");
     const syringeInput = peptide.elements.syringe;
     const syringeVolumeInput = peptide.elements.syringeVolume;
-    const syringeVolumes = [0.3, 0.4, 0.5, 0.75, 1];
+    const syringeVolumes = [0.3, 0.5, 1];
 
     bind(peptide, function () {
       const amountMg = readNumber(peptide.elements.amount);
@@ -157,7 +157,7 @@
       const doseUnit = checked(peptide, "doseUnit");
       const syringeUnits = Number(syringeInput.value);
       const syringeVolume = syringeVolumes[Number(syringeVolumeInput.value)];
-      const syringeVolumeLabel = `${fmt(syringeVolume, 2)} ml`;
+      const syringeVolumeLabel = `${fmt(syringeVolume, 1)} ml`;
       const syringeLabel = `${syringeUnits} IE`;
 
       doseUnitLabel.textContent = doseUnit;
@@ -178,8 +178,9 @@
       const doseMcg = doseUnit === "mg" ? doseInput * 1000 : doseInput;
       const concMgPerMl = amountMg / waterMl;
       const volumeMl = doseMcg / 1000 / concMgPerMl;
-      const units = volumeMl * 100;
-      const mcgPerUnit = (concMgPerMl * 1000) / 100;
+      const syringeUnitsPerMl = syringeUnits / syringeVolume;
+      const units = volumeMl * syringeUnitsPerMl;
+      const mcgPerUnit = (concMgPerMl * 1000) / syringeUnitsPerMl;
       const doses = (amountMg * 1000) / doseMcg;
 
       setText("pep-units", fmt(units));
@@ -192,7 +193,7 @@
         "pep-formula",
         `${fmt(amountMg, 2)} mg ÷ ${fmt(waterMl, 2)} ml = ${fmt(concMgPerMl, 2)} mg/ml · ` +
         `${fmt(doseMcg / 1000, 3)} mg ÷ ${fmt(concMgPerMl, 2)} mg/ml = ${fmt(volumeMl, 3)} ml · ` +
-        `${fmt(volumeMl, 3)} ml × 100 = ${fmt(units)} IE`
+        `${fmt(volumeMl, 3)} ml × ${fmt(syringeUnitsPerMl, 2)} IE/ml = ${fmt(units)} IE`
       );
 
       let warning = "";
