@@ -90,34 +90,49 @@ function loadPeptideCalculator() {
   };
 }
 
-test('peptide syringe sliders stay in sync and update the displayed U-100 capacity', () => {
+test('peptide syringe controls remain independent and show their separate values', () => {
   const { elements, syringe, syringeVolume, update } = loadPeptideCalculator();
 
-  syringeVolume.value = '0.5';
+  syringeVolume.value = '2';
   syringeVolume.dispatchEvent(new Event('input'));
   update();
 
-  assert.equal(syringe.value, '50');
-  assert.equal(elements['pep-syringe-out'].textContent, '50 IE · 0,5 ml');
+  assert.equal(syringe.value, '100');
+  assert.equal(elements['pep-syringe-out'].textContent, '100 IE');
   assert.equal(elements['pep-syringe-volume-out'].textContent, '0,5 ml');
-  assert.equal(elements['pep-meter-max'].textContent, '50 IE');
+  assert.equal(elements['pep-meter-max'].textContent, '100 IE');
 
-  syringe.value = '37';
+  syringe.value = '30';
   syringe.dispatchEvent(new Event('input'));
   update();
 
-  assert.equal(syringeVolume.value, '0.37');
-  assert.equal(elements['pep-syringe-out'].textContent, '37 IE · 0,37 ml');
-  assert.equal(elements['pep-syringe-volume-out'].textContent, '0,37 ml');
-  assert.equal(syringeVolume.attributes['aria-valuetext'], '0,37 ml');
+  assert.equal(syringeVolume.value, '2');
+  assert.equal(elements['pep-syringe-out'].textContent, '30 IE');
+  assert.equal(elements['pep-syringe-volume-out'].textContent, '0,5 ml');
+  assert.equal(elements['pep-meter-max'].textContent, '30 IE');
+  assert.equal(syringeVolume.attributes['aria-valuetext'], '0,5 ml');
 });
 
-test('peptide calculator labels the unit slider and offers a continuous volume slider', () => {
+test('peptide volume slider snaps through centered values between its labeled sizes', () => {
+  const { elements, syringeVolume, update } = loadPeptideCalculator();
+  const steps = ['0,3 ml', '0,4 ml', '0,5 ml', '0,75 ml', '1 ml'];
+
+  steps.forEach((value, index) => {
+    syringeVolume.value = String(index);
+    syringeVolume.dispatchEvent(new Event('input'));
+    update();
+    assert.equal(elements['pep-syringe-volume-out'].textContent, value);
+    assert.equal(syringeVolume.attributes['aria-valuetext'], value);
+  });
+});
+
+test('peptide calculator labels independent stepped syringe sliders', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'rechner', 'peptide', 'index.html'), 'utf8');
 
   assert.match(html, /Spritzeneinheiten \(U-100\)/);
   assert.doesNotMatch(html, /Spritzengröße/);
-  assert.match(html, /id="pep-syringe-volume" name="syringeVolume" type="range" min="0\.3" max="1" step="0\.01"/);
-  assert.match(html, /0,3 ml<\/span><span[^>]*>0,5 ml<\/span><span[^>]*>1 ml/);
+  assert.match(html, /id="pep-syringe" name="syringe" type="range" min="10" max="100" step="10"/);
+  assert.match(html, /id="pep-syringe-volume" name="syringeVolume" type="range" min="0" max="4" step="1"/);
+  assert.match(html, /0,3 ml<\/span><span style="--r: 0\.5">0,5 ml<\/span><span[^>]*>1 ml/);
   assert.equal((html.match(/data-glass-slider/g) || []).length, 2);
 });
